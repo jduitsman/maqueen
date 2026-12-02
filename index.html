@@ -342,7 +342,7 @@
       // van de browser of van een tussenliggende server, ook al blijft de link na opnieuw trainen gelijk.
       var stamp = '?t=' + Date.now();
       var fresh = { cache: 'no-store' };
-      var metaText = await fetch(base + 'metadata.json' + stamp, fresh).then(function (r) {
+      var metaText = await getFresh(base, 'metadata.json', stamp, fresh).then(function (r) {
         if (!r.ok) throw new Error('niet gevonden');
         return r.text();
       });
@@ -373,22 +373,47 @@
     }
   }
 
+  // Teachable Machine stuurt de link door naar storage.googleapis.com, en bij die doorverwijzing gaat het getal
+  // achter de link verloren. Daarom halen we de bestanden rechtstreeks daar op: met een uniek getal erachter
+  // krijg je dan echt de nieuwste versie en niet een kopie die tot een uur bewaard mag worden.
+  function directBase(base) {
+    var m = /\/models\/([A-Za-z0-9_-]+)\//.exec(base);
+    return m ? 'https://storage.googleapis.com/tm-model/' + m[1] + '/' : null;
+  }
+
+  async function getFresh(base, name, stamp, fresh) {
+    var direct = directBase(base);
+    if (direct) {
+      try {
+        var r = await fetch(direct + name + stamp, fresh);
+        if (r.ok) return r;
+      } catch (e) { /* dan de gewone link */ }
+    }
+    return fetch(base + name + stamp, fresh);
+  }
+
   // Haalt model.json en de gewichten vers op en laadt het model uit die bestanden.
   // Lukt dat niet, dan laden we op de gewone manier via de link.
   async function loadFresh(base, stamp, fresh, metaText) {
     try {
-      var topologyText = await fetch(base + 'model.json' + stamp, fresh).then(function (r) { return r.text(); });
+      var topologyText = await getFresh(base, 'model.json', stamp, fresh).then(function (r) {
+        if (!r.ok) throw new Error('model.json ontbreekt');
+        return r.text();
+      });
       var topology = JSON.parse(topologyText);
       var paths = [];
       (topology.weightsManifest || []).forEach(function (group) { paths = paths.concat(group.paths || []); });
       if (paths.length === 1) {
-        var weights = await fetch(base + paths[0] + stamp, fresh).then(function (r) {
+        var weights = await getFresh(base, paths[0].replace(/^\.\//, ''), stamp, fresh).then(function (r) {
           if (!r.ok) throw new Error('gewichten ontbreken');
           return r.arrayBuffer();
         });
+        // Zet de bestandsnaam in model.json gelijk aan de naam van het weights-bestand.
+        var weightsName = paths[0].replace(/^.*\//, '');
+        topology.weightsManifest.forEach(function (group) { group.paths = [weightsName]; });
         var files = [
-          new File([topologyText], 'model.json', { type: 'application/json' }),
-          new File([weights], paths[0], { type: 'application/octet-stream' }),
+          new File([JSON.stringify(topology)], 'model.json', { type: 'application/json' }),
+          new File([weights], weightsName, { type: 'application/octet-stream' }),
           new File([metaText], 'metadata.json', { type: 'application/json' })
         ];
         return await tmImage.loadFromFiles(files[0], files[1], files[2]);
