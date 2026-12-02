@@ -56,7 +56,8 @@
     <tr><td>1 USB-kabel</td><td>Een datakabel. Sommige oplaadkabels geven alleen stroom door.</td></tr>
     <tr><td>Laptop of Chromebook</td><td>Met camera en <strong>Chrome of Edge</strong>. iPads en telefoons werken niet: die kunnen niet via de browser met de USB-poort praten.</td></tr>
     <tr><td>Pijlkaarten</td><td>Eén set per team: print <span class="blk">kaarten/een-set/pijlkaarten-een-set-A4.pdf</span> (één A4 met vier kaarten: vooruit groen, links blauw, rechts geel, stop rood) en knip ze uit. Lamineren maakt ze duurzamer. Voor les 5 een stift in een andere kleur, plus tape of boeken voor het parcours.</td></tr>
-    <tr><td>Leerlingenboekje</td><td>23 bladzijden. Dubbelzijdig op A4 (12 vellen).</td></tr>
+    <tr><td>HuskyLens 2 (alleen extra les 6)</td><td>Eén camera per robot, met de bijbehorende kabel. Zie “Extra les 6: de camera” hieronder voor aansluiten, instellen en kans op problemen.</td></tr>
+    <tr><td>Leerlingenboekje</td><td>27 bladzijden, inclusief de extra camera-les. Dubbelzijdig op A4 (14 vellen). Zonder les 6 is het 23 bladzijden: print dan alleen die.</td></tr>
   </table>
 
   <h2 class="plain">Voorbereiding</h2>
@@ -97,6 +98,7 @@
     <tr class="lpijl"><td><strong>3</strong></td><td>Een programma maken dat een woord van de seriële poort omzet in een pijl op de micro:bit (met een variabele en <em>als … anders</em>). Daarna de AI-afstandsbediening verbinden en elke kaart testen.</td><td>Alleen de losse micro:bit, de robot blijft in de kast. Dezelfde klassen en woorden als in les 4. Nieuw voor leerlingen: een variabele. Loopt een team vast bij “Verbind met micro:bit”? Dan houdt het MakeCode-tabblad de poort bezet. Klopt het woord op de pagina niet, dan ligt het aan de AI. Klopt het woord wel maar de pijl niet, dan ligt het aan het programma. Dat onderscheid is de winst van deze les.</td></tr>
     <tr class="l3"><td><strong>4</strong></td><td>Zender programmeren, robot programmeren (eerst alleen vooruit), verbinden en testen, daarna links en rechts toevoegen.</td><td>Dit is de volste les. Vertel aan het begin hoe ze de koppelpagina openen. De meeste fouten: programma op de verkeerde micro:bit, verschillend groepsnummer, of “Vooruit” met hoofdletter in het programma. Niet af is geen probleem: les 5 begint met afmaken.</td></tr>
     <tr class="l4"><td><strong>5</strong></td><td>Parcours rijden, twee proefjes doen, model verbeteren, laten zien, terugkijken.</td><td>Hier zit de kern van het AI-leerdoel. Stuur aan op eerst voorspellen, dan pas testen. Heb je minder lessen: laat les 3 vervallen (de robot laat dan hetzelfde zien) of in les 5 stap 1 en 3 en houd de proefjes en de vragen 11 t/m 13.</td></tr>
+    <tr class="lcam"><td><strong>6</strong></td><td>Extra: de camera leert de vier kaarten (Self-Learning Classification, Button-A), een programma met de huskylens2-uitbreiding laat de robot zelf de kaarten volgen. Parcours rijden en vergelijken met Teachable Machine.</td><td>Dit is een extra les voor teams die klaar zijn, of voor als je de camera’s hebt. Alleen de robot met camera is nodig, geen zender of laptop-AI. De kaarten moeten <strong>rechtop</strong> staan, anders ziet de camera ze schuin. Het ID hangt af van de volgorde waarin de camera de kaarten leerde. Staat het fout: Forget ID en opnieuw leren.</td></tr>
   </table>
 
   <h2 class="plain">Valkuilen</h2>
@@ -126,6 +128,9 @@
     <tr><td>11</td><td>Programmeren: jij bedenkt elke stap en de computer voert die precies uit. Trainen: je geeft voorbeelden en de computer zoekt zelf uit hoe hij ze herkent.</td></tr>
     <tr><td>12</td><td>Een concrete situatie met een oorzaak in de voorbeelden (andere achtergrond, andere persoon, afstand, licht).</td></tr>
     <tr><td>13</td><td>Bijvoorbeeld gezichtsherkenning, een zelfrijdende auto, een app die planten of huidvlekken herkent. Misgaan: mensen of situaties die weinig in de voorbeelden zaten worden slechter herkend, met oneerlijke of gevaarlijke gevolgen.</td></tr>
+    <tr><td>14</td><td>Eigen ritten. Let op of de leerling noemt bij welke kaart het misging.</td></tr>
+    <tr><td>15</td><td>Teachable Machine: leerlingen nemen voorbeelden op in de browser en trainen een model; de AI draait op de laptop, de robot krijgt het woord via USB en radio. Camera: de kaart wordt met een knop geleerd, de AI draait in de camera zelf en de robot rijdt zonder laptop. Beter: de camera hoeft geen laptop, Teachable Machine laat de balken met zekerheid zien en traint met veel meer voorbeelden.</td></tr>
+    <tr><td>16</td><td>Een concrete oorzaak: licht, afstand, hoek van de kaart, een kaart die schuin staat, of de kaarten in de verkeerde volgorde geleerd. Goed is elk antwoord dat de fout aan de voorbeelden of de omstandigheden koppelt.</td></tr>
   </table>
 </section>
 
@@ -194,6 +199,43 @@ maqueenPlusV2.I2CInit()
 basic.showIcon(IconNames.Happy)</pre>
   <p>De code hierboven is gebaseerd op de broncode van de DFRobot-uitbreiding (maqueenPlusV2). Plak hem in MakeCode om te controleren of de blokken kloppen voordat je hem aan de klas geeft.</p>
 
+  <h2 class="plain">Extra les 6: de camera (HuskyLens 2)</h2>
+  <ul class="tick">
+    <li><strong>Wat het is.</strong> De HuskyLens 2 draait de AI zelf. Leerlingen leren de camera de kaarten met de functie <em>Self-Learning Classification</em>: kaart in het oranje kader, Button-A indrukken. De eerste kaart krijgt ID1, de tweede ID2, enzovoort. Het Teachable Machine-model wordt hierbij <strong>niet</strong> gebruikt: de camera kan zo’n model niet importeren (alleen YOLOv8n- en YOLO11n-modellen via het installatiepakket van DFRobot).</li>
+    <li><strong>Aansluiten.</strong> De camera praat via I2C met de micro:bit (adres 0x50, de Maqueen Plus V2 gebruikt 0x10). Controleer vooraf in de wiki van DFRobot (Hardware Setup, “Compatible Controllers” en “Power Board Wiring Guide”) hoe je de camera op de I2C-poort van de Maqueen Plus V2.1 aansluit en waar hij zijn stroom vandaan haalt. Ik heb de aansluiting niet kunnen controleren.</li>
+    <li><strong>MakeCode.</strong> De uitbreiding heet <span class="blk">huskylens2</span> en staat op <span class="blk">https://github.com/DFRobot/pxt-DFRobot_HuskyLensV2</span>. Werkt het toevoegen als uitbreiding niet, importeer de link dan als project. Meldingen over te weinig geheugen kunnen voorkomen als je de uitbreiding combineert met <span class="blk">maqueenPlusV2</span>, vooral met een nieuwe camera-firmware. Test dit vooraf met één set. DFRobot noemt versie 1.1.6 van de uitbreiding, de nieuwste in de repository is 1.2.0.</li>
+    <li><strong>Kaarten.</strong> Zet de kaarten rechtop op het parcours (tegen een boek of in klei). De camera kijkt vooruit. Kaarten plat op de grond zijn voor de camera schuin en worden slecht herkend. De kaarten met een eigen kleur zijn hier juist prettig: de camera leert vorm en kleur samen.</li>
+    <li><strong>Voordoen.</strong> Leer de camera één keer de kaarten in de goede volgorde en laat zien dat de ID’s op het scherm kloppen. Dat scheelt veel gezoek bij de teams.</li>
+  </ul>
+  <h3 class="plain">Les 6: robot met camera (HuskyLens 2)</h3>
+<pre>let kaart = 0
+input.onButtonPressed(Button.B, function () {
+    maqueenPlusV2.controlMotorStop(maqueenPlusV2.MyEnumMotor.AllMotor)
+    kaart = 4
+})
+maqueenPlusV2.I2CInit()
+huskylens2.I2CInit()
+huskylens2.switchAlgorithm(huskylens2.Algorithm.AlgorithmSelfLearningClassification)
+basic.showIcon(IconNames.Happy)
+basic.forever(function () {
+    huskylens2.getResultSelfLearningClassification()
+    if (huskylens2.availableSelfLearningClassification()) {
+        kaart = huskylens2.cachedSelfLearningClassificationResult(huskylens2.SelfLearningClassificationProperty.Id)
+        if (kaart == 1) {
+            maqueenPlusV2.controlMotor(maqueenPlusV2.MyEnumMotor.AllMotor, maqueenPlusV2.MyEnumDir.Forward, 70)
+        } else if (kaart == 2) {
+            maqueenPlusV2.controlMotorStop(maqueenPlusV2.MyEnumMotor.LeftMotor)
+            maqueenPlusV2.controlMotor(maqueenPlusV2.MyEnumMotor.RightMotor, maqueenPlusV2.MyEnumDir.Forward, 70)
+        } else if (kaart == 3) {
+            maqueenPlusV2.controlMotor(maqueenPlusV2.MyEnumMotor.LeftMotor, maqueenPlusV2.MyEnumDir.Forward, 70)
+            maqueenPlusV2.controlMotorStop(maqueenPlusV2.MyEnumMotor.RightMotor)
+        } else {
+            maqueenPlusV2.controlMotorStop(maqueenPlusV2.MyEnumMotor.AllMotor)
+        }
+    }
+})</pre>
+  <p>Gebaseerd op de broncode van de uitbreiding (<span class="blk">huskylens2</span> versie 1.2.0). Niet in de editor of op echte hardware getest. De waarde van <span class="blk">cachedSelfLearningClassificationResult</span> is van het type <em>any</em>. Geeft MakeCode daar een foutmelding op, zet dan de vergelijking direct in het <em>als</em>-blok.</p>
+
   <h2 class="plain">Wat is getest, en wat niet</h2>
   <table>
     <tr><th style="width:50%">Getest</th><th>Niet getest</th></tr>
@@ -211,6 +253,7 @@ basic.showIcon(IconNames.Happy)</pre>
           <li>Chromebooks en Windows-laptops, en het beleid van schoolbeheer.</li>
           <li>De Maqueen Plus V2.1 zelf, en of de plaatjes met v4-blokken (zie Voorbereiding) nog bijgewerkt moeten worden.</li>
           <li>De tijdsplanning met een echte klas.</li>
+          <li>Extra les 6: de HuskyLens 2 met de Maqueen Plus V2.1, de uitbreiding <span class="blk">huskylens2</span> in MakeCode, en het geheugen van de micro:bit met beide uitbreidingen.</li>
         </ul>
       </td>
     </tr>

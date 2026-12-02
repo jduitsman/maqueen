@@ -164,3 +164,7 @@ pre { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.4pt; line
 .arrows .ar { border: 1.5px solid var(--accent); border-radius: 3mm; padding: 1mm; text-align: center; font-size: 9.5pt; background: #fff; }
 .arrows .ar b { display: block; font-size: 20pt; line-height: 1.1; color: var(--accent); }
 tr.lpijl { --accent: #8a5a00; --accent-soft: #fbf0d3; }
+
+/* ---------- extra les met de camera (les 6) ---------- */
+.lcam { --accent: #0b7285; --accent-soft: #dff3f6; }
+tr.lcam { --accent: #0b7285; --accent-soft: #dff3f6; }
