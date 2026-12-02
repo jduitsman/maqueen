@@ -1,6 +1,6 @@
 // Bewaart de pagina en de scripts, zodat de app snel start.
 // Het model van Teachable Machine en de camera blijven altijd live.
-const CACHE = 'ai-afstandsbediening-v1';
+const CACHE = 'ai-afstandsbediening-v2';
 const SHELL = ['./', 'index.html', 'manifest.json', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {

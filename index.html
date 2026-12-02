@@ -326,27 +326,35 @@
 
   // ---------- model en camera ----------
 
+  var loadTicket = 0;
+
   async function loadModel() {
     var base = toModelBase(els.modelUrl.value);
     if (!base) {
       setStatus(els.modelStatus, 'bad', 'Dit lijkt geen link van Teachable Machine. Hij begint met https://teachablemachine.withgoogle.com/models/');
       return;
     }
+    var ticket = ++loadTicket;
     els.loadBtn.disabled = true;
     setStatus(els.modelStatus, 'busy', 'Model laden…');
     try {
-      // 'reload' haalt alles vers op. Zo krijg je na opnieuw trainen niet het oude model uit het geheugen van de browser.
-      var fresh = { cache: 'reload' };
-      var meta = await fetch(base + 'metadata.json', fresh).then(function (r) {
+      // Elke keer met een uniek getal achter de link (?t=...): zo komt er nooit een oude kopie uit het geheugen
+      // van de browser of van een tussenliggende server, ook al blijft de link na opnieuw trainen gelijk.
+      var stamp = '?t=' + Date.now();
+      var fresh = { cache: 'no-store' };
+      var metaText = await fetch(base + 'metadata.json' + stamp, fresh).then(function (r) {
         if (!r.ok) throw new Error('niet gevonden');
-        return r.json();
+        return r.text();
       });
+      var meta = JSON.parse(metaText);
       if (!meta || !Array.isArray(meta.labels) || meta.wordLabels || /pose|audio|sound/i.test(String(meta.packageName || ''))) {
         throw new Error('geen afbeeldingsmodel');
       }
-      await refreshModelFiles(base, fresh);
-      var model = await tmImage.load(base + 'model.json', base + 'metadata.json');
+      var model = await loadFresh(base, stamp, fresh, metaText);
+      if (ticket !== loadTicket) return; // er is intussen een nieuwere link geplakt
+      var oldModel = state.model;
       state.model = model;
+      if (oldModel && oldModel !== model && oldModel.dispose) { try { oldModel.dispose(); } catch (e) { /* niet erg */ } }
       state.labels = model.getClassLabels();
       buildBars();
       remember('ai-remote-model', base);
@@ -365,14 +373,28 @@
     }
   }
 
-  // Ververst model.json en de bijbehorende gewichten in het browsergeheugen. Mislukt dit, dan laden we gewoon.
-  async function refreshModelFiles(base, fresh) {
+  // Haalt model.json en de gewichten vers op en laadt het model uit die bestanden.
+  // Lukt dat niet, dan laden we op de gewone manier via de link.
+  async function loadFresh(base, stamp, fresh, metaText) {
     try {
-      var topology = await fetch(base + 'model.json', fresh).then(function (r) { return r.json(); });
+      var topologyText = await fetch(base + 'model.json' + stamp, fresh).then(function (r) { return r.text(); });
+      var topology = JSON.parse(topologyText);
       var paths = [];
       (topology.weightsManifest || []).forEach(function (group) { paths = paths.concat(group.paths || []); });
-      await Promise.all(paths.map(function (path) { return fetch(base + path, fresh).then(function (r) { return r.arrayBuffer(); }); }));
-    } catch (e) { /* niet erg: tmImage.load probeert het zelf nog een keer */ }
+      if (paths.length === 1) {
+        var weights = await fetch(base + paths[0] + stamp, fresh).then(function (r) {
+          if (!r.ok) throw new Error('gewichten ontbreken');
+          return r.arrayBuffer();
+        });
+        var files = [
+          new File([topologyText], 'model.json', { type: 'application/json' }),
+          new File([weights], paths[0], { type: 'application/octet-stream' }),
+          new File([metaText], 'metadata.json', { type: 'application/json' })
+        ];
+        return await tmImage.loadFromFiles(files[0], files[1], files[2]);
+      }
+    } catch (e) { if (window.console) console.warn('Vers laden mislukt, probeer gewone manier:', e); }
+    return tmImage.load(base + 'model.json', base + 'metadata.json');
   }
 
   function buildBars() {
@@ -545,6 +567,8 @@
 
   els.loadBtn.addEventListener('click', loadModel);
   els.modelUrl.addEventListener('keydown', function (e) { if (e.key === 'Enter') loadModel(); });
+  // Plak je een link, dan laadt het model meteen. Ook als het dezelfde link is als eerst: het wordt altijd vers opgehaald.
+  els.modelUrl.addEventListener('paste', function () { window.setTimeout(function () { if (toModelBase(els.modelUrl.value)) loadModel(); }, 50); });
   els.connectBtn.addEventListener('click', connect);
   els.disconnectBtn.addEventListener('click', function () { disconnect(''); });
   els.stopBtn.addEventListener('click', function () { setPaused(!state.paused); });
