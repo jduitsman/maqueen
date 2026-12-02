@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+<rect width="1000" height="1000" fill="#fff"/>
+<rect x="30" y="30" width="940" height="940" rx="70" fill="#7FD6A8" stroke="#111" stroke-width="16"/>
+<path d="M500 140 L800 470 L620 470 L620 740 L380 740 L380 470 L200 470 Z" fill="#111"/>
+<text x="500" y="905" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="110" fill="#111" letter-spacing="6">VOORUIT</text>
+</svg>

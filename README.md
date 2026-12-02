@@ -10,6 +10,9 @@ Gebruik Chrome of Edge op een laptop of Chromebook. De pagina kan als app worden
 - `index.html`, `manifest.json`, `sw.js`, `icons/`: de koppelpagina als webapp (PWA)
 - `lespakket/AI-robot-leerlingenboekje.pdf`: leerlingenboekje (5 lessen)
 - `lespakket/AI-robot-docentenhandleiding.pdf`: docentenhandleiding (bevat antwoorden)
+- `kaarten/een-set/`: de vier pijlkaarten (vooruit groen, links blauw, rechts geel, stop rood). Print `pijlkaarten-een-set-A4.pdf`, één A4 per team.
+- `kaarten/achtergronden/` en `kaarten/pijlkaarten-kleur-A4.pdf`: elke kaart in zes kleuren, als het model te veel op kleur let
+- `kaarten/wit/`: de kaarten met een witte achtergrond
 - `lespakket/bron/`: de HTML-bronbestanden en afbeeldingen van beide documenten
 
 ## Aanpassen

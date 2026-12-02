@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+<rect width="1000" height="1000" fill="#fff"/>
+<rect x="30" y="30" width="940" height="940" rx="70" fill="#7FD6A8" stroke="#111" stroke-width="16"/>
+<polygon points="870,653 653,870 347,870 130,653 130,347 347,130 653,130 870,347" fill="#111"/><polygon points="837,640 640,837 360,837 163,640 163,360 360,163 640,163 837,360" fill="none" stroke="#fff" stroke-width="12"/><text x="500" y="500" text-anchor="middle" dominant-baseline="central" font-family="Helvetica, Arial, sans-serif" font-weight="900" font-size="230" fill="#fff" letter-spacing="8">STOP</text>
+</svg>
