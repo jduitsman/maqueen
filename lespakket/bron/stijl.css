@@ -1,0 +1,166 @@
+/* Gedeelde opmaak voor het leerlingenboekje en de docentenhandleiding (A4, om af te drukken of als pdf). */
+@page { size: A4; margin: 15mm 16mm 17mm; }
+
+:root {
+  --ink: #16213a;
+  --muted: #56617a;
+  --line: #d5dae6;
+  --soft: #f3f5fa;
+  --accent: #2456e6;      /* wordt per les overschreven */
+  --accent-soft: #e8eeff;
+  --how: #0e7a5f;   --how-soft: #e3f4ee;
+  --help: #b4530a;  --help-soft: #fdf0dd;
+  --warn: #c0142f;  --warn-soft: #fde8eb;
+  --write: #5b3fc4; --write-soft: #efebfc;
+}
+* { box-sizing: border-box; }
+html { font-size: 10.6pt; }
+body {
+  margin: 0;
+  font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  line-height: 1.45;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+/* Op het scherm: laat het eruitzien als vellen papier. */
+@media screen {
+  body { background: #e9ecf3; }
+  .sheet { background: #fff; width: 210mm; margin: 0 auto; padding: 6mm 16mm; }
+  .sheet.start, .sheet.cover { margin-top: 8mm; padding-top: 15mm; box-shadow: 0 -2px 0 #c9cfdd; }
+}
+/* Een deel begint alleen op een nieuwe bladzijde als het de klasse 'start' heeft; de rest loopt gewoon door. */
+.sheet.start { break-before: page; }
+.cover { break-after: page; }
+
+h1, h2, h3, h4 { margin: 0; line-height: 1.15; text-wrap: balance; }
+p { margin: 0 0 2.2mm; }
+ul, ol { margin: 0 0 2.5mm; padding-left: 5.5mm; }
+li { margin-bottom: 1.3mm; }
+strong { font-weight: 700; }
+
+.l1 { --accent: #2456e6; --accent-soft: #e8eeff; }
+.l2 { --accent: #c2560a; --accent-soft: #fdeede; }
+.l3 { --accent: #b3147f; --accent-soft: #fbe6f4; }
+.l4 { --accent: #0e7a5f; --accent-soft: #e0f3ed; }
+
+/* ---------- voorblad ---------- */
+.cover { display: flex; flex-direction: column; min-height: 262mm; }
+.cover .kicker { font-size: 10pt; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.cover h1 { font-size: 40pt; letter-spacing: -.02em; margin: 5mm 0 3mm; }
+.cover .lead { font-size: 15pt; color: var(--muted); max-width: 150mm; line-height: 1.35; }
+.cover .hero { margin: 14mm 0 12mm; }
+.cover .flow .node { padding: 5mm 3mm 4.5mm; }
+.cover .flow .node svg { width: 16mm; height: 16mm; margin-bottom: 2.5mm; }
+.cover .flow .node b { font-size: 13pt; }
+.cover .flow .node span { font-size: 9.5pt; }
+.cover .flow .arrow { font-size: 8.5pt; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; }
+.tile { border-radius: 3.5mm; background: var(--accent-soft); border-left: 2mm solid var(--accent); padding: 3.5mm 4mm; }
+.tile span { display: block; font-size: 8.5pt; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+.tile b { display: block; font-size: 12pt; margin: .8mm 0 1mm; line-height: 1.15; }
+.tile em { font-style: normal; color: var(--muted); font-size: 9pt; }
+.fields { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 8mm; }
+.field { border-bottom: 1.5px solid var(--ink); padding-bottom: 1mm; min-height: 12mm; display: flex; align-items: flex-end; font-size: 10pt; color: var(--muted); }
+.field.big { grid-column: 1 / -1; }
+.teambox { grid-column: 1 / -1; border: 2px solid var(--ink); border-radius: 4mm; padding: 4mm 5mm; display: flex; align-items: center; gap: 6mm; }
+.teambox .nr { width: 26mm; height: 18mm; border: 1.5px dashed var(--muted); border-radius: 3mm; flex: none; }
+.teambox p { margin: 0; }
+
+/* ---------- les-kop ---------- */
+.lesson-head { border-radius: 4mm; background: var(--accent); color: #fff; padding: 5mm 6mm; margin-bottom: 4mm; display: grid; grid-template-columns: 1fr auto; gap: 4mm; align-items: end; }
+.lesson-head .nr { font-size: 9.5pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; opacity: .9; }
+.lesson-head h2 { font-size: 23pt; letter-spacing: -.01em; margin-top: 1mm; }
+.lesson-head .time { font-size: 9.5pt; font-weight: 700; background: rgba(255, 255, 255, .2); padding: 1.2mm 3mm; border-radius: 99px; white-space: nowrap; }
+.goal { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-bottom: 4mm; }
+.goal > div { background: var(--accent-soft); border-radius: 3mm; padding: 3mm 4mm; }
+.goal h4 { font-size: 9pt; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5mm; }
+.goal ul { margin: 0; padding-left: 4.5mm; }
+.goal li { margin-bottom: .6mm; }
+
+/* ---------- stappen ---------- */
+.step { margin: 4mm 0 2.2mm; display: flex; align-items: center; gap: 3mm; break-after: avoid; }
+.step .n { flex: none; width: 9mm; height: 9mm; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 12pt; display: grid; place-items: center; }
+.step h3 { font-size: 14pt; flex: 1; }
+.step .min { font-size: 9pt; color: var(--muted); font-weight: 700; white-space: nowrap; }
+ol.do { list-style: none; padding: 0; counter-reset: do; margin-bottom: 3mm; }
+ol.do > li { counter-increment: do; position: relative; padding-left: 8mm; margin-bottom: 1.4mm; break-inside: avoid; }
+ol.do > li::before { content: counter(do); position: absolute; left: 0; top: .2mm; width: 5.6mm; height: 5.6mm; border-radius: 1.5mm; background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 9.5pt; display: grid; place-items: center; }
+ol.do ul { margin: 1mm 0 0; }
+
+/* knoppen op het scherm en namen van blokken */
+.ui { font-weight: 700; background: var(--soft); border: 1px solid var(--line); border-radius: 1.4mm; padding: 0 1.3mm; white-space: nowrap; }
+.blk { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: .88em; font-weight: 600; background: #eef1f8; border-radius: 1.4mm; padding: .2mm 1.4mm; white-space: nowrap; }
+.url { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: .92em; font-weight: 700; color: var(--accent); overflow-wrap: anywhere; }
+.typ { font-family: "SF Mono", Menlo, Consolas, monospace; font-weight: 700; background: #fff8d6; border-radius: 1.2mm; padding: 0 1.2mm; }
+
+/* ---------- kaders ---------- */
+.box { border-radius: 3mm; padding: 2.6mm 4mm 2mm; margin: 2.5mm 0; break-inside: avoid; border-left: 1.6mm solid; }
+.box > h4 { font-size: 9pt; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 1.5mm; }
+.box p:last-child, .box ul:last-child, .box ol:last-child { margin-bottom: 1mm; }
+.box.how { background: var(--how-soft); border-color: var(--how); } .box.how > h4 { color: var(--how); }
+.box.help { background: var(--help-soft); border-color: var(--help); } .box.help > h4 { color: var(--help); }
+.box.warn { background: var(--warn-soft); border-color: var(--warn); } .box.warn > h4 { color: var(--warn); }
+.box.write { background: var(--write-soft); border-color: var(--write); } .box.write > h4 { color: var(--write); }
+.box.extra { background: var(--soft); border-color: var(--muted); } .box.extra > h4 { color: var(--muted); }
+.box.check { background: #fff; border: 1.5px solid var(--accent); border-left-width: 1.6mm; } .box.check > h4 { color: var(--accent); }
+dl.fix { margin: 0; display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: 1.2mm 4mm; }
+dl.fix dt { font-weight: 700; } dl.fix dd { margin: 0; }
+
+.lines { margin: 1.5mm 0 1mm; }
+.lines i { display: block; height: 6.7mm; border-bottom: 1px solid #8f86c9; }
+.blank { display: inline-block; min-width: 22mm; border-bottom: 1px solid var(--ink); height: 1em; vertical-align: baseline; }
+ul.tick { list-style: none; padding: 0; margin: 0; }
+ul.tick li { position: relative; padding-left: 7mm; margin-bottom: 1.4mm; }
+ul.tick li::before { content: ""; position: absolute; left: 0; top: .6mm; width: 4mm; height: 4mm; border: 1.4px solid var(--ink); border-radius: 1mm; background: #fff; }
+
+/* ---------- afbeeldingen ---------- */
+figure { margin: 2.5mm 0; break-inside: avoid; }
+figure img { display: block; max-width: 100%; border-radius: 2mm; }
+figure.shot img { border: 1px solid var(--line); }
+figure.blocks { background: #fff; border: 1px dashed var(--line); border-radius: 3mm; padding: 3mm; }
+figcaption { font-size: 9pt; color: var(--muted); margin-top: 1.4mm; }
+/* plaatje rechts, de stappen lopen eromheen en mogen over twee bladzijden doorlopen */
+.side { display: flow-root; }
+.side > figure { float: right; margin: 0 0 3mm 5mm; }
+.anno { position: relative; }
+.anno b { position: absolute; width: 7mm; height: 7mm; border-radius: 50%; background: #c0142f; color: #fff; display: grid; place-items: center; font-size: 10.5pt; box-shadow: 0 0 0 1.2px #fff; }
+
+/* ---------- schema "zo werkt het" ---------- */
+.flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; align-items: stretch; gap: 0; }
+.flow .node { border: 1.6px solid var(--ink); border-radius: 3mm; padding: 2.5mm 2.5mm 2mm; text-align: center; background: #fff; display: flex; flex-direction: column; justify-content: center; }
+.flow .node b { display: block; font-size: 10.5pt; line-height: 1.15; }
+.flow .node span { display: block; font-size: 8.5pt; color: var(--muted); margin-top: 1mm; line-height: 1.25; }
+.flow .node svg { width: 11mm; height: 11mm; margin: 0 auto 1.5mm; display: block; }
+.flow .arrow { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 1.5mm; font-size: 8pt; font-weight: 700; color: var(--muted); min-width: 17mm; text-align: center; line-height: 1.15; }
+.flow .arrow svg { display: block; width: 100%; height: 2.6mm; margin-top: 1mm; }
+
+/* ---------- tabellen ---------- */
+table { border-collapse: collapse; width: 100%; margin: 2mm 0 3mm; break-inside: avoid; }
+th, td { border: 1px solid var(--line); padding: 1.6mm 2.2mm; text-align: left; vertical-align: top; }
+th { background: var(--soft); font-size: 9.2pt; }
+table.fill td { height: 8mm; }
+table.compact td, table.compact th { font-size: 9.3pt; padding: 1.1mm 2mm; line-height: 1.35; }
+table.plan td:first-child { font-weight: 700; white-space: nowrap; }
+table.plan .dot { display: inline-block; width: 3mm; height: 3mm; border-radius: 50%; background: var(--accent); margin-right: 1.5mm; }
+
+h2.plain { font-size: 18pt; margin: 0 0 3mm; break-after: avoid; }
+h3.plain { font-size: 12.5pt; margin: 5mm 0 2mm; break-after: avoid; }
+.small { font-size: 9.2pt; color: var(--muted); }
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+pre { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.4pt; line-height: 1.35; background: var(--soft); border: 1px solid var(--line); border-radius: 2mm; padding: 2.5mm 3mm; margin: 2mm 0 3mm; white-space: pre-wrap; break-inside: avoid; }
+
+.pair { display: flex; gap: 5mm; align-items: flex-start; break-inside: avoid; margin: 2.5mm 0; }
+.pair figure { margin: 0; }
+
+/* ---------- les met pijlen (nieuwe les 3) ---------- */
+.lpijl { --accent: #8a5a00; --accent-soft: #fbf0d3; }
+.pb { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8pt; line-height: 1.1; width: 92mm; }
+.pb div { border-radius: 1.6mm; padding: .8mm 2.2mm; margin: .4mm 0; color: #fff; font-weight: 600; }
+.pb .ev { background: #5b3fc4; } .pb .lg { background: #2f74d0; } .pb .ba { background: #1e9f9f; }
+.pb .sr { background: #7a5c14; } .pb .va { background: #c2560a; }
+.pb .in { margin-left: 5mm; }
+.arrows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 1mm 0 2mm; }
+.arrows .ar { border: 1.5px solid var(--accent); border-radius: 3mm; padding: 1mm; text-align: center; font-size: 9.5pt; background: #fff; }
+.arrows .ar b { display: block; font-size: 20pt; line-height: 1.1; color: var(--accent); }
+tr.lpijl { --accent: #8a5a00; --accent-soft: #fbf0d3; }

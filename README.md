@@ -1,0 +1,24 @@
+# AI-robot met de Maqueen Plus V2.1
+
+Lespakket voor de brugklas: leerlingen trainen een eigen beeldherkenningsmodel in Teachable Machine
+en laten daarmee een Maqueen Plus V2.1 rijden.
+
+**AI-afstandsbediening (koppelpagina):** https://jduitsman.github.io/maqueen/
+Gebruik Chrome of Edge op een laptop of Chromebook. De pagina kan als app worden geïnstalleerd.
+
+## Inhoud
+- `index.html`, `manifest.json`, `sw.js`, `icons/`: de koppelpagina als webapp (PWA)
+- `lespakket/AI-robot-leerlingenboekje.pdf`: leerlingenboekje (5 lessen)
+- `lespakket/AI-robot-docentenhandleiding.pdf`: docentenhandleiding (bevat antwoorden)
+- `lespakket/bron/`: de HTML-bronbestanden en afbeeldingen van beide documenten
+
+## Aanpassen
+- Wijzig `index.html` en push. GitHub Pages zet de nieuwe versie na ongeveer een minuut online.
+- Verhoog bij een grote wijziging het getal in `sw.js` (`ai-afstandsbediening-v1` wordt `v2`).
+- PDF maken: open een bestand uit `lespakket/bron/` in Chrome en kies Afdrukken, Opslaan als PDF
+  (of Chrome headless met `--print-to-pdf --no-pdf-header-footer`).
+- Lokaal testen: `python3 -m http.server 8000` in deze map en open http://localhost:8000.
+
+## Goed om te weten
+- De pagina haalt twee scripts op van cdn.jsdelivr.net en het model van teachablemachine.withgoogle.com.
+- Er wordt niets van leerlingen opgeslagen. Camerabeelden blijven in de browser.

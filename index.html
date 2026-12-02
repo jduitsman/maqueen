@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-afstandsbediening</title>
+<meta name="theme-color" content="#2456e6">
+<meta name="description" content="Stuur je robot met de camera en je eigen Teachable Machine-model.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+  :root {
+    --ink: #14213d;
+    --muted: #5a6478;
+    --paper: #f4f6fb;
+    --card: #ffffff;
+    --line: #d9deea;
+    --accent: #2456e6;
+    --accent-ink: #ffffff;
+    --good: #12805c;
+    --good-soft: #e0f4ec;
+    --warn: #b45309;
+    --warn-soft: #fdf0dc;
+    --stop: #c8102e;
+    --stop-soft: #fde7ea;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: 17px; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.45;
+  }
+  header {
+    padding: 14px 24px 2px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.01em; text-wrap: balance; }
+  header p { margin: 4px 0 0; color: var(--muted); }
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px 24px 24px;
+    display: grid;
+    gap: 12px;
+  }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  @media (max-width: 900px) { .top { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 20px;
+  }
+  .step-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 10px;
+    font-size: 1.1rem;
+  }
+  .num {
+    flex: none;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .card.done .num { background: var(--good); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  input[type="text"] {
+    flex: 1 1 220px;
+    min-width: 0;
+    font: inherit;
+    padding: 11px 12px;
+    border: 2px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+  }
+  input[type="text"]:focus-visible, button:focus-visible, input[type="range"]:focus-visible {
+    outline: 3px solid #9bb5ff;
+    outline-offset: 2px;
+  }
+  button {
+    font: inherit;
+    font-weight: 650;
+    padding: 11px 18px;
+    border-radius: 10px;
+    border: 2px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    cursor: pointer;
+  }
+  button:hover:not(:disabled) { filter: brightness(1.08); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.ghost { background: #fff; color: var(--accent); }
+  .status {
+    margin: 10px 0 0;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: var(--paper);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .status.ok { background: var(--good-soft); color: var(--good); font-weight: 600; }
+  .status.bad { background: var(--stop-soft); color: var(--stop); font-weight: 600; }
+  .status.busy { background: var(--warn-soft); color: var(--warn); font-weight: 600; }
+  .two {
+    display: grid;
+    grid-template-columns: minmax(0, 230px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+  #cam {
+    width: 100%;
+    max-width: 230px;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    background: #1b2233;
+    display: grid;
+    place-items: center;
+    color: #aab3c8;
+    overflow: hidden;
+    text-align: center;
+    padding: 0;
+  }
+  #cam canvas { width: 100%; height: 100%; display: block; }
+  #cam span { padding: 16px; }
+  .bars { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .bar { display: grid; grid-template-columns: minmax(90px, 9.5em) 1fr 3.2em; gap: 10px; align-items: center; }
+  .bar .name { font-weight: 650; overflow-wrap: anywhere; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.95rem; }
+  .bar .track { height: 20px; background: var(--paper); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+  .bar .fill { height: 100%; width: 0%; background: #9aa6c0; border-radius: 999px; transition: width 120ms linear; }
+  .bar.top .fill { background: var(--accent); }
+  .bar .pct { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .hint { color: var(--muted); font-size: 0.92rem; margin: 10px 0 0; }
+  .slider { display: flex; align-items: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .slider input { flex: 1 1 160px; accent-color: var(--accent); }
+  .slider output { font-variant-numeric: tabular-nums; font-weight: 650; min-width: 3.2em; }
+  #command {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    align-items: center;
+    /* blijft onderaan in beeld: de STOP-knop moet altijd bereikbaar zijn */
+    position: sticky;
+    bottom: 10px;
+    z-index: 5;
+    padding: 12px 20px;
+    border: 2px solid var(--ink);
+    box-shadow: 0 8px 24px rgba(20, 33, 61, 0.18);
+  }
+  @media (max-width: 620px) { #command { grid-template-columns: 1fr; } }
+  #cmdLabel { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  #cmdText {
+    margin: 2px 0 0;
+    font-size: 2.1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    overflow-wrap: anywhere;
+    line-height: 1.1;
+  }
+  #cmdText.doubt { color: var(--warn); }
+  #cmdText.halt { color: var(--stop); }
+  #cmdNote { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; min-height: 1.4em; }
+  #stopBtn {
+    background: var(--stop);
+    border-color: var(--stop);
+    font-size: 1.2rem;
+    padding: 14px 26px;
+    border-radius: 14px;
+    min-width: 200px;
+  }
+  #stopBtn.paused { background: #fff; color: var(--stop); }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    background: var(--paper);
+    padding: 1px 6px;
+    border-radius: 6px;
+    font-size: 0.92em;
+  }
+  #unsupported {
+    display: none;
+    background: var(--stop-soft);
+    border-color: #f1b5bd;
+    color: #7d0a1c;
+  }
+  footer { max-width: 1100px; margin: 0 auto; padding: 0 24px 30px; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AI-afstandsbediening</h1>
+  <p>Deze pagina kijkt met jouw AI-model naar de camera en stuurt wat hij ziet naar je micro:bit.</p>
+</header>
+
+<main>
+  <section class="card" id="unsupported" role="alert">
+    <strong>Deze browser kan niet met de micro:bit praten.</strong>
+    Open deze pagina in <strong>Chrome</strong> of <strong>Edge</strong> op een laptop of Chromebook. Op een iPad of telefoon werkt het niet.
+  </section>
+
+  <div class="top">
+    <section class="card" id="step1">
+      <h2 class="step-title"><span class="num">1</span> Laad je AI-model</h2>
+      <div class="row">
+        <input type="text" id="modelUrl" aria-label="Link van je Teachable Machine-model" placeholder="Plak hier de link van je model" autocomplete="off" spellcheck="false">
+        <button id="loadBtn">Laad model</button>
+      </div>
+      <p class="status" id="modelStatus">Nog geen model geladen.</p>
+    </section>
+    <section class="card" id="stepConnect">
+      <h2 class="step-title"><span class="num">2</span> Verbind met de micro:bit</h2>
+      <div class="row">
+        <button id="connectBtn">Verbind met micro:bit</button>
+        <button id="disconnectBtn" class="ghost" hidden>Verbreek verbinding</button>
+      </div>
+      <p class="status" id="serialStatus">Niet verbonden. Sluit de zender aan met de USB-kabel en klik op de knop.</p>
+    </section>
+  </div>
+
+  <section class="card" id="stepCam">
+    <h2 class="step-title"><span class="num">3</span> Stuur je robot met de camera</h2>
+    <div class="two">
+      <div id="cam"><span>Hier komt het camerabeeld zodra je model geladen is.</span></div>
+      <div>
+        <ul class="bars" id="bars" aria-live="off"></ul>
+        <p class="hint" id="barsHint">Hier zie je straks al je klassen, met hoe zeker de AI is.</p>
+        <div class="slider">
+          <label for="threshold">Minimaal zo zeker:</label>
+          <input type="range" id="threshold" min="50" max="99" step="1" value="70">
+          <output id="thresholdOut" for="threshold">70%</output>
+        </div>
+        <p class="hint">Is de AI minder zeker dan dit? Dan stuurt de pagina <code>twijfel</code> en stopt je robot.</p>
+        <div class="slider">
+          <label for="mirror">Camerabeeld spiegelen (links ↔ rechts):</label>
+          <input type="checkbox" id="mirror" checked style="flex:none;width:20px;height:20px">
+        </div>
+        <p class="hint">Dit verandert ook wat de AI ziet. Teachable Machine spiegelt standaard. Herkent je AI slechter na het omdraaien? Zet het dan terug zoals bij het trainen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="command">
+    <div>
+      <p id="cmdLabel">Dit commando gaat nu naar je robot:</p>
+      <p id="cmdText" aria-live="polite">–</p>
+      <p id="cmdNote"></p>
+    </div>
+    <button id="stopBtn" title="Sneltoets: spatiebalk">STOP</button>
+  </section>
+</main>
+
+<footer>
+  De camerabeelden blijven op deze computer. Alleen de naam van de herkende klasse gaat naar de micro:bit.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var SEND_EVERY_MS = 250;     // hoe vaak het commando herhaald wordt
+  var MAX_LEN = 18;            // radio op de micro:bit kan maximaal 19 tekens aan
+  var DOUBT = 'twijfel';
+  var STOP = 'stop';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var els = {
+    unsupported: $('unsupported'), modelUrl: $('modelUrl'), loadBtn: $('loadBtn'), modelStatus: $('modelStatus'),
+    cam: $('cam'), bars: $('bars'), barsHint: $('barsHint'), threshold: $('threshold'), mirror: $('mirror'), thresholdOut: $('thresholdOut'),
+    connectBtn: $('connectBtn'), disconnectBtn: $('disconnectBtn'), serialStatus: $('serialStatus'),
+    cmdText: $('cmdText'), cmdNote: $('cmdNote'), stopBtn: $('stopBtn'),
+    step1: $('step1'), stepConnect: $('stepConnect')
+  };
+
+  var state = {
+    model: null, webcam: null, labels: [], rows: [],
+    running: false, paused: false, hidden: false,
+    command: null,           // wat de AI nu ziet (of 'twijfel'), null zolang er geen model is
+    port: null, writer: null, writing: false, sent: 0
+  };
+
+  // ---------- hulpfuncties ----------
+
+  // Maakt van een klassenaam de tekst die naar de micro:bit gaat.
+  // Kleine letters, geen accenten of vreemde tekens: de micro:bit kent alleen gewone letters.
+  function toCommand(label) {
+    var text = String(label).trim().toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/\s+/g, '_')
+      .replace(/[^a-z0-9_-]/g, '')
+      .slice(0, MAX_LEN);
+    return text || 'naamloos';
+  }
+
+  // Haalt de model-map uit wat de leerling plakt (hele link of alleen de code).
+  function toModelBase(input) {
+    var text = String(input || '').trim();
+    if (!text) return null;
+    var m = /teachablemachine\.withgoogle\.com\/models\/([A-Za-z0-9_-]+)/.exec(text);
+    var id = m ? m[1] : (/^[A-Za-z0-9_-]{5,}$/.test(text) ? text : null);
+    return id ? 'https://teachablemachine.withgoogle.com/models/' + id + '/' : null;
+  }
+
+  function setStatus(el, kind, text) {
+    el.className = 'status' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+  }
+
+  function remember(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* mag mislukken */ } }
+  function recall(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+
+  // ---------- model en camera ----------
+
+  async function loadModel() {
+    var base = toModelBase(els.modelUrl.value);
+    if (!base) {
+      setStatus(els.modelStatus, 'bad', 'Dit lijkt geen link van Teachable Machine. Hij begint met https://teachablemachine.withgoogle.com/models/');
+      return;
+    }
+    els.loadBtn.disabled = true;
+    setStatus(els.modelStatus, 'busy', 'Model laden…');
+    try {
+      // 'reload' haalt alles vers op. Zo krijg je na opnieuw trainen niet het oude model uit het geheugen van de browser.
+      var fresh = { cache: 'reload' };
+      var meta = await fetch(base + 'metadata.json', fresh).then(function (r) {
+        if (!r.ok) throw new Error('niet gevonden');
+        return r.json();
+      });
+      if (!meta || !Array.isArray(meta.labels) || meta.wordLabels || /pose|audio|sound/i.test(String(meta.packageName || ''))) {
+        throw new Error('geen afbeeldingsmodel');
+      }
+      await refreshModelFiles(base, fresh);
+      var model = await tmImage.load(base + 'model.json', base + 'metadata.json');
+      state.model = model;
+      state.labels = model.getClassLabels();
+      buildBars();
+      remember('ai-remote-model', base);
+      els.step1.classList.add('done');
+      setStatus(els.modelStatus, 'ok', 'Model geladen met ' + state.labels.length + ' klassen: ' + state.labels.map(toCommand).join(', '));
+      await startCamera();
+    } catch (err) {
+      if (window.console) console.warn('Model laden mislukt:', err);
+      var why = String(err && err.message || err);
+      var text = 'Het model laden lukt niet. Controleer de link en of je internet hebt.';
+      if (/niet gevonden/.test(why)) text = 'Op deze link staat geen model. Kopieer de link opnieuw uit Teachable Machine (Model exporteren).';
+      if (/geen afbeeldingsmodel/.test(why)) text = 'Dit is geen afbeeldingsmodel. Deze pagina werkt alleen met een afbeeldingsproject.';
+      setStatus(els.modelStatus, 'bad', text);
+    } finally {
+      els.loadBtn.disabled = false;
+    }
+  }
+
+  // Ververst model.json en de bijbehorende gewichten in het browsergeheugen. Mislukt dit, dan laden we gewoon.
+  async function refreshModelFiles(base, fresh) {
+    try {
+      var topology = await fetch(base + 'model.json', fresh).then(function (r) { return r.json(); });
+      var paths = [];
+      (topology.weightsManifest || []).forEach(function (group) { paths = paths.concat(group.paths || []); });
+      await Promise.all(paths.map(function (path) { return fetch(base + path, fresh).then(function (r) { return r.arrayBuffer(); }); }));
+    } catch (e) { /* niet erg: tmImage.load probeert het zelf nog een keer */ }
+  }
+
+  function buildBars() {
+    els.bars.textContent = '';
+    state.rows = state.labels.map(function (label) {
+      var li = document.createElement('li'); li.className = 'bar';
+      var name = document.createElement('span'); name.className = 'name'; name.textContent = toCommand(label);
+      var track = document.createElement('span'); track.className = 'track';
+      var fill = document.createElement('span'); fill.className = 'fill'; fill.style.display = 'block';
+      var pct = document.createElement('span'); pct.className = 'pct'; pct.textContent = '0%';
+      track.appendChild(fill); li.appendChild(name); li.appendChild(track); li.appendChild(pct);
+      els.bars.appendChild(li);
+      return { li: li, fill: fill, pct: pct };
+    });
+    els.barsHint.textContent = 'Deze namen ontvangt je robot. Ze moeten precies zo in je MakeCode-programma staan.';
+  }
+
+  async function startCamera() {
+    if (state.webcam) { state.running = true; return; }
+    try {
+      var webcam = new tmImage.Webcam(340, 340, false); // spiegelen doen we zelf in loop(), zodat het aan en uit kan
+      await webcam.setup();
+      await webcam.play();
+      state.webcam = webcam;
+      els.cam.textContent = '';
+      els.cam.appendChild(webcam.canvas);
+      state.running = true;
+      window.requestAnimationFrame(loop);
+    } catch (err) {
+      els.cam.textContent = '';
+      var s = document.createElement('span');
+      s.textContent = 'De camera start niet. Klik op het slotje of camera-icoon in de adresbalk en sta de camera toe. Laad daarna de pagina opnieuw.';
+      els.cam.appendChild(s);
+      setStatus(els.modelStatus, 'bad', 'Model geladen, maar de camera mag niet gebruikt worden.');
+    }
+  }
+
+  var mirrorTmp = document.createElement('canvas');
+  function mirrorCanvas(c) {
+    mirrorTmp.width = c.width; mirrorTmp.height = c.height;
+    mirrorTmp.getContext('2d').drawImage(c, 0, 0);
+    var ctx = c.getContext('2d');
+    ctx.save();
+    ctx.translate(c.width, 0);
+    ctx.scale(-1, 1);
+    ctx.drawImage(mirrorTmp, 0, 0);
+    ctx.restore();
+  }
+  try { if (localStorage.getItem('mirror') === '0') els.mirror.checked = false; } catch (e) {}
+  els.mirror.addEventListener('change', function () { try { localStorage.setItem('mirror', els.mirror.checked ? '1' : '0'); } catch (e) {} });
+
+  async function loop() {
+    if (!state.running) return;
+    try {
+      state.webcam.update();
+      if (els.mirror.checked) mirrorCanvas(state.webcam.canvas);
+      var prediction = await state.model.predict(state.webcam.canvas);
+      showPrediction(prediction);
+    } catch (err) { /* één mislukt beeldje is niet erg */ }
+    window.requestAnimationFrame(loop);
+  }
+
+  function showPrediction(prediction) {
+    var best = 0;
+    for (var i = 1; i < prediction.length; i++) {
+      if (prediction[i].probability > prediction[best].probability) best = i;
+    }
+    for (var j = 0; j < prediction.length && j < state.rows.length; j++) {
+      var p = Math.round(prediction[j].probability * 100);
+      state.rows[j].fill.style.width = p + '%';
+      state.rows[j].pct.textContent = p + '%';
+      state.rows[j].li.classList.toggle('top', j === best);
+    }
+    var sure = prediction[best].probability * 100 >= Number(els.threshold.value);
+    state.command = sure ? toCommand(prediction[best].className) : DOUBT;
+    showCommand();
+  }
+
+  // ---------- commando ----------
+
+  // Wat er echt verstuurd wordt: STOP gaat altijd voor.
+  function outgoing() {
+    if (state.paused || state.hidden) return STOP;
+    return state.command;
+  }
+
+  function showCommand() {
+    var out = outgoing();
+    els.cmdText.className = '';
+    if (out === null) {
+      els.cmdText.textContent = '–';
+      els.cmdNote.textContent = 'Laad eerst je model.';
+      return;
+    }
+    els.cmdText.textContent = out;
+    if (state.paused) {
+      els.cmdText.className = 'halt';
+      els.cmdNote.textContent = 'Je hebt op STOP gedrukt. De AI stuurt even niet.';
+    } else if (out === DOUBT) {
+      els.cmdText.className = 'doubt';
+      els.cmdNote.textContent = 'De AI weet het niet zeker genoeg. Je robot stopt.';
+    } else {
+      els.cmdNote.textContent = state.writer ? 'Wordt verstuurd naar de micro:bit.' : 'Nog niet verbonden met de micro:bit (stap 2).';
+    }
+  }
+
+  function setPaused(paused) {
+    state.paused = paused;
+    els.stopBtn.classList.toggle('paused', paused);
+    els.stopBtn.textContent = paused ? 'Verder rijden' : 'STOP';
+    showCommand();
+    sendNow();
+  }
+
+  // ---------- verbinding met de micro:bit (USB) ----------
+
+  async function connect() {
+    if (!('serial' in navigator)) return;
+    try {
+      var port = await navigator.serial.requestPort({ filters: [{ usbVendorId: 0x0d28 }] });
+      setStatus(els.serialStatus, 'busy', 'Verbinden…');
+      await port.open({ baudRate: 115200 });
+      state.port = port;
+      state.writer = port.writable.getWriter();
+      state.sent = 0;
+      els.connectBtn.hidden = true;
+      els.disconnectBtn.hidden = false;
+      els.stepConnect.classList.add('done');
+      setStatus(els.serialStatus, 'ok', 'Verbonden. Het lampje linksboven op de zender knippert als er commando\'s aankomen.');
+      showCommand();
+    } catch (err) {
+      var name = err && err.name;
+      if (name === 'NotFoundError') {
+        setStatus(els.serialStatus, '', 'Geen micro:bit gekozen. Klik opnieuw op de knop en kies de micro:bit in het lijstje.');
+      } else {
+        setStatus(els.serialStatus, 'bad', 'Verbinden lukt niet. Haal de USB-kabel eruit, steek hem er weer in en probeer het opnieuw. Staat MakeCode nog open? Sluit dat tabblad.');
+      }
+    }
+  }
+
+  async function disconnect(message) {
+    var writer = state.writer, port = state.port;
+    state.writer = null; state.port = null;
+    try { if (writer) { await writer.write(new TextEncoder().encode(STOP + '\n')); } } catch (e) { /* al weg */ }
+    try { if (writer) writer.releaseLock(); } catch (e) { /* al weg */ }
+    try { if (port) await port.close(); } catch (e) { /* al weg */ }
+    els.connectBtn.hidden = false;
+    els.disconnectBtn.hidden = true;
+    els.stepConnect.classList.remove('done');
+    setStatus(els.serialStatus, message ? 'bad' : '', message || 'Niet verbonden.');
+    showCommand();
+  }
+
+  async function sendNow() {
+    var out = outgoing();
+    if (!state.writer || out === null || state.writing) return;
+    state.writing = true;
+    try {
+      await state.writer.write(new TextEncoder().encode(out + '\n'));
+      state.sent++;
+    } catch (err) {
+      state.writing = false;
+      await disconnect('De verbinding is weggevallen. Controleer de USB-kabel en verbind opnieuw.');
+      return;
+    }
+    state.writing = false;
+  }
+
+  // ---------- start ----------
+
+  els.loadBtn.addEventListener('click', loadModel);
+  els.modelUrl.addEventListener('keydown', function (e) { if (e.key === 'Enter') loadModel(); });
+  els.connectBtn.addEventListener('click', connect);
+  els.disconnectBtn.addEventListener('click', function () { disconnect(''); });
+  els.stopBtn.addEventListener('click', function () { setPaused(!state.paused); });
+  els.threshold.addEventListener('input', function () { els.thresholdOut.textContent = els.threshold.value + '%'; });
+
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target && e.target.tagName) || '';
+    if (e.code === 'Space' && tag !== 'INPUT' && tag !== 'BUTTON') {
+      e.preventDefault();
+      setPaused(!state.paused);
+    }
+  });
+
+  // Kijkt niemand naar dit tabblad? Dan staat de AI stil en moet de robot dat ook.
+  document.addEventListener('visibilitychange', function () {
+    state.hidden = document.hidden;
+    showCommand();
+    sendNow();
+  });
+
+  if ('serial' in navigator) {
+    navigator.serial.addEventListener('disconnect', function (e) {
+      if (state.port && e.target === state.port) disconnect('De micro:bit is losgekoppeld. Steek de USB-kabel erin en verbind opnieuw.');
+    });
+  } else {
+    els.unsupported.style.display = 'block';
+    els.connectBtn.disabled = true;
+    setStatus(els.serialStatus, 'bad', 'Deze browser kan niet met de micro:bit praten. Gebruik Chrome of Edge.');
+  }
+
+  window.setInterval(sendNow, SEND_EVERY_MS);
+
+  var fromLink = new URLSearchParams(window.location.search).get('model');
+  var start = fromLink || recall('ai-remote-model');
+  if (start) els.modelUrl.value = toModelBase(start) || start;
+  showCommand();
+
+  // Voor testen zonder hardware.
+  window.__aiRemote = { state: state, toCommand: toCommand, toModelBase: toModelBase, outgoing: outgoing, showPrediction: showPrediction };
+})();
+</script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+</script>
+</body>
+</html>
