@@ -65,7 +65,7 @@
     <li><strong>Maak de AI-afstandsbediening bereikbaar.</strong> De pagina staat online op <span class="blk">https://jduitsman.github.io/maqueen/</span>. Die link staat in het boekje (les 3, stap 2 en les 4, stap 3). Zet hem ook in je ELO of op het bord. Leerlingen kunnen de pagina in Chrome of Edge installeren als app.</li>
     <li><strong>Geef elk team een eigen teamnummer</strong> (1 tot 255). Dat is hun radiogroep. Parallelklassen in lokalen naast elkaar: gebruik verschillende nummerreeksen.</li>
     <li><strong>Controleer één leerlingapparaat.</strong> Op beheerde Chromebooks kan de school USB-toegang voor websites hebben uitgezet. Test of MakeCode kan downloaden en of de koppelpagina kan verbinden.</li>
-    <li><strong>Het boekje is geschreven voor de Maqueen Plus V2.1.</strong> Leerlingen voegen de uitbreiding <strong>maqueenPlusV2</strong> toe door de GitHub-link <span class="blk">https://github.com/DFRobot/pxt-DFRobot_MaqueenPlus_v20</span> in het zoekvak te plakken. Elk robotprogramma begint met het blok <span class="blk">initialize via I2C until success</span>. De programma’s in het boekje zijn getekend met de blokken van de Plus V2 (geen schermafbeeldingen uit MakeCode).</li>
+    <li><strong>Het boekje is geschreven voor de Maqueen Plus V2.1.</strong> Leerlingen voegen de uitbreiding <strong>maqueenPlusV2</strong> toe door de GitHub-link <span class="blk">https://github.com/DFRobot/pxt-DFRobot_MaqueenPlus_v20</span> in het zoekvak te plakken. Elk robotprogramma begint met het blok <span class="blk">initialiseer de Maqueen Plus robot</span>. De blokken heten in de Nederlandse editor onder andere <span class="blk">stel beide motoren in op richting vooruit en snelheid 100</span> en <span class="blk">stop beide motoren</span>. De plaatjes bij les 1 komen uit MakeCode; de overige programma’s in het boekje zijn getekend en volgen de Nederlandse bloknamen.</li>
     <li><strong>Doe zelf de proefrit</strong> (zie hieronder).</li>
   </ul>
   <table>
@@ -93,7 +93,7 @@
   <p>Leerlingen werken zelfstandig uit het boekje. Jouw rol: materiaal uitdelen, teamnummers geven, rondlopen, en aan het eind van elke les de afvinklijst “Klaar met les …?” laten zien. De tijden in het boekje tellen op tot ongeveer 45 minuten per les.</p>
   <table>
     <tr><th style="width:9%">Les</th><th style="width:40%">Wat doen leerlingen?</th><th>Waar let je op?</th></tr>
-    <tr class="l1"><td><strong>1</strong></td><td>MakeCode openen, Maqueen-uitbreiding toevoegen, vooruit rijden bij knop A, bocht bij knop B.</td><td>Het eerste keer verbinden met de micro:bit kost de meeste tijd. Robots rijden op de grond. Leerlingen die MakeCode al kennen zijn sneller klaar: er staat een extra opdracht (vierkant rijden).</td></tr>
+    <tr class="l1"><td><strong>1</strong></td><td>MakeCode openen, Maqueen-uitbreiding toevoegen, vooruit rijden bij knop A, achteruit bij knop B, bocht bij A+B.</td><td>Het eerste keer verbinden met de micro:bit kost de meeste tijd. Robots rijden op de grond. Leerlingen die MakeCode al kennen zijn sneller klaar: er staat een extra opdracht (vierkant rijden).</td></tr>
     <tr class="l2"><td><strong>2</strong></td><td>Kaarten pakken, vier klassen maken, voorbeelden opnemen, trainen, testen, verbeteren, bewaren.</td><td>De robot is niet nodig. <strong>Stap 7 (bewaren) mag niemand overslaan</strong>: zonder link en .tm-bestand kunnen ze les 3, 4 en 5 niet doen. Loop daar de laatste tien minuten gericht op rond. Klassenamen moeten kleine letters zijn.</td></tr>
     <tr class="lpijl"><td><strong>3</strong></td><td>Een programma maken dat een woord van de seriële poort omzet in een pijl op de micro:bit (met een variabele en <em>als … anders</em>). Daarna de AI-afstandsbediening verbinden en elke kaart testen.</td><td>Alleen de losse micro:bit, de robot blijft in de kast. Dezelfde klassen en woorden als in les 4. Nieuw voor leerlingen: een variabele. Loopt een team vast bij “Verbind met micro:bit”? Dan houdt het MakeCode-tabblad de poort bezet. Klopt het woord op de pagina niet, dan ligt het aan de AI. Klopt het woord wel maar de pijl niet, dan ligt het aan het programma. Dat onderscheid is de winst van deze les.</td></tr>
     <tr class="l3"><td><strong>4</strong></td><td>Zender programmeren, robot programmeren (eerst alleen vooruit), verbinden en testen, daarna links en rechts toevoegen.</td><td>Dit is de volste les. Vertel aan het begin hoe ze de koppelpagina openen. De meeste fouten: programma op de verkeerde micro:bit, verschillend groepsnummer, of “Vooruit” met hoofdletter in het programma. Niet af is geen probleem: les 5 begint met afmaken.</td></tr>
@@ -191,6 +191,11 @@ basic.showIcon(IconNames.Happy)</pre>
     maqueenPlusV2.controlMotorStop(maqueenPlusV2.MyEnumMotor.AllMotor)
 })
 input.onButtonPressed(Button.B, function () {
+    maqueenPlusV2.controlMotor(maqueenPlusV2.MyEnumMotor.AllMotor, maqueenPlusV2.MyEnumDir.Backward, 100)
+    basic.pause(1000)
+    maqueenPlusV2.controlMotorStop(maqueenPlusV2.MyEnumMotor.AllMotor)
+})
+input.onButtonPressed(Button.AB, function () {
     maqueenPlusV2.controlMotor(maqueenPlusV2.MyEnumMotor.RightMotor, maqueenPlusV2.MyEnumDir.Forward, 100)
     basic.pause(500)
     maqueenPlusV2.controlMotorStop(maqueenPlusV2.MyEnumMotor.AllMotor)

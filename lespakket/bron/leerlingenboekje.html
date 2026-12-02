@@ -116,7 +116,7 @@
       <div class="box how">
         <h4>Zo lees je dit boekje</h4>
         <p><span class="ui">Downloaden</span> is een knop of woord op je scherm.</p>
-        <p><span class="blk">set all motor stop</span> is een blok in MakeCode.</p>
+        <p><span class="blk">stop beide motoren</span> is een blok in MakeCode.</p>
         <p><span class="typ">vooruit</span> typ je precies zo over.</p>
       </div>
       <div class="box warn">
@@ -181,29 +181,28 @@
   
   <div class="box warn">
     <h4>Wij werken met de Maqueen Plus V2.1</h4>
-    <p>Gebruik steeds de blokken uit <span class="ui">Maqueen Plus V2&amp;V3</span> (de uitbreiding heet <strong>maqueenPlusV2</strong>). Zet in <strong>elk</strong> programma voor de robot het blok <span class="blk">initialize via I2C until success</span> bovenaan in <span class="blk">bij opstarten</span>. Zonder dit blok doet de robot niets.</p>
+    <p>Gebruik steeds de blokken uit <span class="ui">Maqueen Plus V2&amp;V3</span> (de uitbreiding heet <strong>maqueenPlusV2</strong>). Zet in <strong>elk</strong> programma voor de robot het blok <span class="blk">initialiseer de Maqueen Plus robot</span> bovenaan in <span class="blk">bij opstarten</span>. Zonder dit blok doet de robot niets.</p>
   </div>
 
   <div class="step"><span class="n">4</span><h3>Je eerste programma: vooruit rijden</h3><span class="min">12 min</span></div>
   <p>Je gaat dit programma nabouwen. Als je op knop A drukt, rijdt de robot 1 seconde vooruit. Daarna stopt hij.</p>
   <div class="pair">
-    <figure class="blocks" style="flex:1"><div class="mc"><span class="r basic">bij opstarten</span><span class="r mq i1">initialize via I2C until success</span><span class="r basic i1">toon pictogram <span class="p d">smiley</span></span><span class="r input">wanneer knop <span class="p d">A</span> wordt ingedrukt</span><span class="r mq i1">set <span class="p d">all motor</span> direction <span class="p d">rotate forward</span> speed <span class="p">100</span></span><span class="r basic i1">pauzeer <span class="p">ms</span> <span class="p">1000</span></span><span class="r mq i1">set <span class="p d">all motor</span> stop</span></div></figure>
-    
+    <figure class="blocks" style="flex:1"><img src="afbeeldingen/les1-rit.png" alt="Programma: bij knop A rijdt de robot 1 seconde vooruit" style="width:80mm"></figure>
   </div>
   <ol class="do">
     <li>Klik op <span class="ui">Invoer</span>. Sleep <span class="blk">wanneer knop A wordt ingedrukt</span> naar het werkveld. Slepen doe je zo: klik op het blok, houd de muisknop ingedrukt, schuif het blok naar de goede plek en laat los.</li>
-    <li>Klik op <span class="ui">Maqueen Plus V2&amp;V3</span>. Sleep <span class="blk">set left motor direction rotate forward speed 0</span> in het paarse blok.</li>
-    <li>Klik in dat blok op <span class="ui">left motor</span> en kies <span class="ui">all motor</span>. Verander de 0 in <span class="typ">100</span>.</li>
+    <li>Klik op <span class="ui">Maqueen Plus V2&amp;V3</span>. Sleep <span class="blk">stel linker motor in op richting vooruit en snelheid 0</span> in het paarse blok.</li>
+    <li>Klik in dat blok op <span class="ui">linker motor</span> en kies <span class="ui">beide motoren</span>. Verander de 0 in <span class="typ">100</span>.</li>
     <li>Klik op <span class="ui">Basis</span>. Sleep <span class="blk">pauzeer (ms)</span> onder het groene blok, nog binnen het paarse blok. Klik op het getal en typ <span class="typ">1000</span>.</li>
-    <li>Klik weer op <span class="ui">Maqueen Plus V2&amp;V3</span>. Sleep <span class="blk">set left motor stop</span> daar weer onder. Kies ook hier <span class="ui">all motor</span>.</li>
-    <li>Sleep uit <span class="ui">Maqueen Plus V2&amp;V3</span> het blok <span class="blk">initialize via I2C until success</span> in <span class="blk">bij opstarten</span>. Zet het bovenaan.</li>
-    <li>Sleep uit <span class="ui">Basis</span> het blok <span class="blk">toon pictogram</span> in <span class="blk">bij opstarten</span>, onder het I2C-blok. Kies de smiley.</li>
+    <li>Klik weer op <span class="ui">Maqueen Plus V2&amp;V3</span>. Sleep <span class="blk">stop linker motor</span> daar weer onder. Kies ook hier <span class="ui">beide motoren</span>.</li>
+    <li>Sleep uit <span class="ui">Maqueen Plus V2&amp;V3</span> het blok <span class="blk">initialiseer de Maqueen Plus robot</span> in <span class="blk">bij opstarten</span>. Zet het bovenaan.</li>
+    <li>Sleep uit <span class="ui">Basis</span> het blok <span class="blk">toon pictogram</span> in <span class="blk">bij opstarten</span>, onder het Maqueen-startblok. Kies de smiley.</li>
     <li>Verkeerd blok gepakt? Sleep het terug naar de blokkenlijst. Dan is het weg.</li>
   </ol>
 
   <div class="box how">
     <h4>Zo werkt het</h4>
-    <p>De Maqueen-blokken zijn in het Engels. <span class="blk">all motor</span> = beide motoren. <span class="blk">left motor</span> en <span class="blk">right motor</span> = alleen de linkermotor of de rechtermotor. <span class="blk">rotate forward</span> = vooruit, <span class="blk">backward</span> = achteruit. <span class="blk">speed</span> = de snelheid, van 0 (stil) tot 255 (heel hard). <span class="blk">pauzeer (ms) 1000</span> betekent: wacht 1000 milliseconden. Dat is 1 seconde.</p>
+    <p>De blokken van de Maqueen zijn nieuw voor je. <span class="blk">beide motoren</span> = beide motoren tegelijk. <span class="blk">linker motor</span> en <span class="blk">rechter motor</span> = alleen de linkermotor of de rechtermotor. <span class="blk">vooruit</span> en <span class="blk">achteruit</span> = de richting. <span class="blk">snelheid</span> = hoe hard de motor draait, van 0 (stil) tot 255 (heel hard). <span class="blk">pauzeer (ms) 1000</span> betekent: wacht 1000 milliseconden. Dat is 1 seconde.</p>
   </div>
 </section>
 
@@ -225,19 +224,26 @@
     <dl class="fix">
       <dt>Verbinden lukt niet.</dt><dd>Klik op de drie puntjes naast <span class="ui">Downloaden</span> en kies <span class="ui">Download als bestand</span>. Open de map <strong>Downloads</strong>. Sleep het bestand dat eindigt op <strong>.hex</strong> naar <strong>MICROBIT</strong> in de lijst links.</dd>
       <dt>Er is geen smiley.</dt><dd>Zit de kabel erin, of staat de schakelaar op ON? Anders is de micro:bit uit. Nog steeds geen smiley? Klik opnieuw op <span class="ui">Downloaden</span>.</dd>
-      <dt>De robot rijdt niet.</dt><dd>Staat de schakelaar op ON? Zitten de batterijen goed? Staat er <span class="ui">all motor</span> in je blok en is de snelheid 100? Staat het blok <span class="blk">initialize via I2C until success</span> in <span class="blk">bij opstarten</span>?</dd>
-      <dt>De robot draait een rondje.</dt><dd>Er staat nog <span class="ui">left motor</span> in je blok. Maak er <span class="ui">all motor</span> van.</dd>
+      <dt>De robot rijdt niet.</dt><dd>Staat de schakelaar op ON? Zitten de batterijen goed? Staat er <span class="ui">beide motoren</span> in je blok en is de snelheid 100? Staat het blok <span class="blk">initialiseer de Maqueen Plus robot</span> in <span class="blk">bij opstarten</span>?</dd>
+      <dt>De robot draait een rondje.</dt><dd>Er staat nog <span class="ui">linker motor</span> in je blok. Maak er <span class="ui">beide motoren</span> van.</dd>
     </dl>
   </div>
 
-  <div class="step"><span class="n">6</span><h3>Maak een bocht</h3><span class="min">10 min</span></div>
-  <p>De Maqueen heeft geen stuur. Hij maakt een bocht door maar één wiel te laten draaien.</p>
-  <figure class="blocks" style="width:92mm"><div class="mc"><span class="r input">wanneer knop <span class="p d">B</span> wordt ingedrukt</span><span class="r mq i1">set <span class="p d">right motor</span> direction <span class="p d">rotate forward</span> speed <span class="p">100</span></span><span class="r basic i1">pauzeer <span class="p">ms</span> <span class="p">500</span></span><span class="r mq i1">set <span class="p d">all motor</span> stop</span></div></figure>
+  <div class="step"><span class="n">6</span><h3>Achteruit en een bocht</h3><span class="min">12 min</span></div>
+  <p>Je robot kan ook achteruit rijden en een bocht maken. Eerst achteruit.</p>
+  <figure class="blocks" style="width:90mm"><img src="afbeeldingen/les1-achteruit.png" alt="Programma: bij knop B rijdt de robot 1 seconde achteruit" style="width:84mm"></figure>
   <ol class="do">
     <li>Sleep uit <span class="ui">Invoer</span> nog een blok <span class="blk">wanneer knop A wordt ingedrukt</span> naar het werkveld. Het blok is eerst grijs. Klik op <span class="ui">A</span> en kies <span class="ui">B</span>: nu krijgt het kleur.</li>
-    <li>Bouw de rest na zoals in het plaatje. Let op: hier draait alleen de <span class="ui">right motor</span>.</li>
-    <li>Steek de USB-kabel weer in de micro:bit. Klik op <span class="ui">Downloaden</span>.</li>
-    <li>Haal de kabel los. Zet de robot op de grond en druk op B.</li>
+    <li>Bouw de rest na zoals in het plaatje. Kies bij de richting <span class="ui">achteruit</span> in plaats van vooruit.</li>
+    <li>Steek de USB-kabel weer in de micro:bit. Klik op <span class="ui">Downloaden</span>. Haal de kabel los, zet de robot op de grond en druk op B.</li>
+  </ol>
+
+  <p>Nu de bocht. De Maqueen heeft geen stuur. Hij maakt een bocht door maar één wiel te laten draaien. Die bocht doe je met de knoppen <strong>A en B tegelijk</strong>.</p>
+  <figure class="blocks" style="width:92mm"><div class="mc"><span class="r input">wanneer knop <span class="p d">A+B</span> wordt ingedrukt</span><span class="r mq i1">stel <span class="p d">rechter motor</span> in op richting <span class="p d">vooruit</span> en snelheid <span class="p">100</span></span><span class="r basic i1">pauzeer <span class="p">ms</span> <span class="p">500</span></span><span class="r mq i1">stop <span class="p d">beide motoren</span></span></div></figure>
+  <ol class="do">
+    <li>Sleep uit <span class="ui">Invoer</span> nog een blok <span class="blk">wanneer knop A wordt ingedrukt</span> naar het werkveld. Klik op <span class="ui">A</span> en kies <span class="ui">A+B</span>.</li>
+    <li>Bouw de rest na zoals in het plaatje. Let op: hier draait alleen de <span class="ui">rechter motor</span>. Aan het eind staat <span class="blk">stop beide motoren</span>.</li>
+    <li>Download het programma. Zet de robot op de grond en druk tegelijk op A en B.</li>
     <li>Verander het getal bij <span class="blk">pauzeer (ms)</span> tot de robot precies een kwartslag draait: een haakse bocht, zoals de hoek van een tafel. Draait hij te ver? Maak het getal kleiner. Download en test na elke verandering.</li>
   </ol>
 
@@ -257,8 +263,9 @@
     <h4>Klaar met les 1?</h4>
     <ul class="tick">
       <li>Onze robot rijdt vooruit als we op A drukken.</li>
-      <li>Onze robot draait een kwartslag als we op B drukken.</li>
-      <li>We weten wat <span class="blk">all motor</span>, <span class="blk">left motor</span>, <span class="blk">right motor</span> en <span class="blk">speed</span> betekenen.</li>
+      <li>Onze robot rijdt achteruit als we op B drukken.</li>
+      <li>Onze robot draait een kwartslag als we op A en B tegelijk drukken.</li>
+      <li>We weten wat <span class="blk">beide motoren</span>, <span class="blk">linker motor</span>, <span class="blk">rechter motor</span> en <span class="blk">snelheid</span> betekenen.</li>
       <li>De schakelaar van de robot staat weer op OFF.</li>
     </ul>
   </div>
@@ -569,18 +576,18 @@
     <li>Voeg de Maqueen-blokken toe, net als in les 1: <span class="ui">Uitbreidingen</span>, plak de link van <span class="ui">maqueenPlusV2</span>, klik op het plaatje.</li>
     <li>Bouw dit programma na. De aanwijzingen staan eronder.</li>
   </ol>
-  <figure class="blocks"><div class="mc"><span class="r basic">bij opstarten</span><span class="r mq i1">initialize via I2C until success</span><span class="r radio i1">Radio instellen groep <span class="p">1</span></span><span class="r basic i1">toon pictogram <span class="p d">smiley</span></span><span class="r radio">wanneer de radio ontvangt <span class="p v">receivedString</span></span><span class="r logic i1">als <span class="p v">receivedString</span> = <span class="p">&quot;vooruit&quot;</span> dan</span><span class="r mq i2">set <span class="p d">all motor</span> direction <span class="p d">rotate forward</span> speed <span class="p">70</span></span><span class="r logic i1">anders</span><span class="r mq i2">set <span class="p d">all motor</span> stop</span></div></figure>
+  <figure class="blocks"><div class="mc"><span class="r basic">bij opstarten</span><span class="r mq i1">initialiseer de Maqueen Plus robot</span><span class="r radio i1">Radio instellen groep <span class="p">1</span></span><span class="r basic i1">toon pictogram <span class="p d">smiley</span></span><span class="r radio">wanneer de radio ontvangt <span class="p v">receivedString</span></span><span class="r logic i1">als <span class="p v">receivedString</span> = <span class="p">&quot;vooruit&quot;</span> dan</span><span class="r mq i2">stel <span class="p d">beide motoren</span> in op richting <span class="p d">vooruit</span> en snelheid <span class="p">70</span></span><span class="r logic i1">anders</span><span class="r mq i2">stop <span class="p d">beide motoren</span></span></div></figure>
   <div class="side">
     <figure class="shot" style="width:44mm"><img src="afbeeldingen/mc-logisch.png" alt="De blokken in Logisch"><figcaption>In <span class="ui">Logisch</span>: het tweede blok bovenaan en het derde blok bij Vergelijking.</figcaption></figure>
     <ol class="do" start="5" style="counter-reset: do 4">
-      <li><span class="blk">bij opstarten</span>: zet er <span class="blk">Radio instellen groep</span> in met <strong>jullie teamnummer</strong>, en <span class="blk">toon pictogram</span> met de smiley. Zet ook hier <span class="blk">initialize via I2C until success</span> bovenaan.</li>
+      <li><span class="blk">bij opstarten</span>: zet er <span class="blk">Radio instellen groep</span> in met <strong>jullie teamnummer</strong>, en <span class="blk">toon pictogram</span> met de smiley. Zet ook hier <span class="blk">initialiseer de Maqueen Plus robot</span> bovenaan.</li>
       <li>Uit <span class="ui">Radio</span>: sleep <span class="blk">wanneer de radio ontvangt receivedString</span> naar het werkveld. Er zijn drie blokken die erop lijken. Neem die met <strong>receivedString</strong>.</li>
       <li>Uit <span class="ui">Logisch</span>: sleep het blok <span class="blk">als waar dan … anders</span> in het roze blok.</li>
       <li>Uit <span class="ui">Logisch</span>, onder <strong>Vergelijking</strong>: sleep het blok met de twee tekstvakjes <span class="blk">" " = " "</span> op het woord <span class="blk">waar</span>.</li>
       <li>Sleep het rode <span class="blk">receivedString</span> uit de bovenkant van het roze blok naar het eerste vakje.</li>
       <li>Typ in het tweede vakje <span class="typ">vooruit</span>. De aanhalingstekens staan er al.</li>
-      <li>Sleep uit <span class="ui">Maqueen Plus V2&amp;V3</span> het blok <span class="blk">set left motor direction rotate forward speed 0</span> in de opening onder <span class="blk">als</span>. Kies <span class="ui">all motor</span> en maak van de 0 een <span class="typ">70</span>.</li>
-      <li>Sleep <span class="blk">set left motor stop</span> in de opening onder <span class="blk">anders</span>. Kies <span class="ui">all motor</span>.</li>
+      <li>Sleep uit <span class="ui">Maqueen Plus V2&amp;V3</span> het blok <span class="blk">stel linker motor in op richting vooruit en snelheid 0</span> in de opening onder <span class="blk">als</span>. Kies <span class="ui">beide motoren</span> en maak van de 0 een <span class="typ">70</span>.</li>
+      <li>Sleep <span class="blk">stop linker motor</span> in de opening onder <span class="blk">anders</span>. Kies <span class="ui">beide motoren</span>.</li>
       <li>Klik op <span class="ui">Downloaden</span>. Het lampje naast de USB-stekker knippert even. Daarna staat de smiley er weer. Knipperde het lampje niet? Klik dan opnieuw op <span class="ui">Downloaden</span>.</li>
     </ol>
   </div>
@@ -637,13 +644,13 @@
     <li>Steek de kabel weer in de <strong>zender</strong>. Ga naar het tabblad van de AI-afstandsbediening en klik opnieuw op <span class="ui">Verbind met micro:bit</span>.</li>
     <li>Zet de robot op de grond en test alle vier de commando’s.</li>
   </ol>
-  <figure class="blocks"><div class="mc"><span class="r basic">bij opstarten</span><span class="r mq i1">initialize via I2C until success</span><span class="r radio i1">Radio instellen groep <span class="p">1</span></span><span class="r basic i1">toon pictogram <span class="p d">smiley</span></span><span class="r radio">wanneer de radio ontvangt <span class="p v">receivedString</span></span><span class="r logic i1">als <span class="p v">receivedString</span> = <span class="p">&quot;vooruit&quot;</span> dan</span><span class="r mq i2">set <span class="p d">all motor</span> direction <span class="p d">rotate forward</span> speed <span class="p">70</span></span><span class="r logic i1">anders als <span class="p v">receivedString</span> = <span class="p">&quot;links&quot;</span> dan</span><span class="r mq i2">set <span class="p d">left motor</span> stop</span><span class="r mq i2">set <span class="p d">right motor</span> direction <span class="p d">rotate forward</span> speed <span class="p">70</span></span><span class="r logic i1">anders als <span class="p v">receivedString</span> = <span class="p">&quot;rechts&quot;</span> dan</span><span class="r mq i2">set <span class="p d">left motor</span> direction <span class="p d">rotate forward</span> speed <span class="p">70</span></span><span class="r mq i2">set <span class="p d">right motor</span> stop</span><span class="r logic i1">anders</span><span class="r mq i2">set <span class="p d">all motor</span> stop</span></div></figure>
+  <figure class="blocks"><div class="mc"><span class="r basic">bij opstarten</span><span class="r mq i1">initialiseer de Maqueen Plus robot</span><span class="r radio i1">Radio instellen groep <span class="p">1</span></span><span class="r basic i1">toon pictogram <span class="p d">smiley</span></span><span class="r radio">wanneer de radio ontvangt <span class="p v">receivedString</span></span><span class="r logic i1">als <span class="p v">receivedString</span> = <span class="p">&quot;vooruit&quot;</span> dan</span><span class="r mq i2">stel <span class="p d">beide motoren</span> in op richting <span class="p d">vooruit</span> en snelheid <span class="p">70</span></span><span class="r logic i1">anders als <span class="p v">receivedString</span> = <span class="p">&quot;links&quot;</span> dan</span><span class="r mq i2">stop <span class="p d">linker motor</span></span><span class="r mq i2">stel <span class="p d">rechter motor</span> in op richting <span class="p d">vooruit</span> en snelheid <span class="p">70</span></span><span class="r logic i1">anders als <span class="p v">receivedString</span> = <span class="p">&quot;rechts&quot;</span> dan</span><span class="r mq i2">stel <span class="p d">linker motor</span> in op richting <span class="p d">vooruit</span> en snelheid <span class="p">70</span></span><span class="r mq i2">stop <span class="p d">rechter motor</span></span><span class="r logic i1">anders</span><span class="r mq i2">stop <span class="p d">beide motoren</span></span></div></figure>
 
   <div class="box help">
     <h4>Vastgelopen?</h4>
     <dl class="fix">
       <dt>Een <span class="blk">anders als</span> te veel.</dt><dd>Klik op het minnetje (−) rechts in dat stuk.</dd>
-      <dt>De robot draait de verkeerde kant op.</dt><dd>Wissel in dat stuk <span class="ui">left motor</span> en <span class="ui">right motor</span> om.</dd>
+      <dt>De robot draait de verkeerde kant op.</dt><dd>Wissel in dat stuk <span class="ui">linker motor</span> en <span class="ui">rechter motor</span> om.</dd>
       <dt>De robot rijdt te hard om goed te sturen.</dt><dd>Maak de snelheid lager, bijvoorbeeld 50. Rijdt hij dan niet meer? Neem 60.</dd>
       <dt>De robot reageert traag.</dt><dd>Dat klopt een beetje: het commando maakt een lange reis. Wissel rustig van kaart.</dd>
     </dl>
@@ -829,7 +836,7 @@
   </ol>
   <figure class="blocks"><div class="pb">
     <div class="ev">bij opstarten</div>
-    <div class="va in">initialize via I2C until success</div>
+    <div class="va in">initialiseer de Maqueen Plus robot</div>
     <div class="va in">huskylens2 initialize via I2C until success</div>
     <div class="va in">huskylens2 switch algorithm: self learning classification</div>
     <div class="ba in">toon pictogram (smiley)</div>
@@ -845,13 +852,13 @@
     <div class="lg in">alle motoren stop, stel kaart in op 4</div>
   </div><figcaption>Zo ziet je programma er ongeveer uit. De motorblokken zijn dezelfde als in les 1 en 4.</figcaption></figure>
   <ol class="do" start="6" style="counter-reset: do 5">
-    <li>Zet in <span class="blk">bij opstarten</span> de twee I2C-blokken, de blok <span class="blk">switch algorithm</span> met <span class="ui">self learning classification</span> en de smiley. Dit begint de camera.</li>
+    <li>Zet in <span class="blk">bij opstarten</span> het Maqueen-startblok en het startblok van de camera, de blok <span class="blk">switch algorithm</span> met <span class="ui">self learning classification</span> en de smiley. Dit begint de camera.</li>
     <li>Zet in <span class="blk">de hele tijd</span> eerst <span class="blk">get self learning classification result</span>. Dat vraagt de camera wat hij ziet.</li>
     <li>Zet daaronder <span class="blk">als self learning classification detected? dan</span>. Dat is waar als de camera een kaart ziet.</li>
     <li>Zet daarin <span class="blk">stel kaart in op</span> en kies <span class="blk">self learning classification Id</span>.</li>
     <li>Maak met <span class="blk">als … anders als</span> vier keuzes: ID 1 = beide motoren vooruit, ID 2 = alleen de rechtermotor, ID 3 = alleen de linkermotor, anders = stop. Gebruik dezelfde snelheid als in les 4.</li>
-    <li>Zet de motorblokken uit <span class="ui">Maqueen Plus V2&amp;V3</span>. Gebruik <span class="blk">all motor</span>, <span class="blk">left motor</span> en <span class="blk">right motor</span> net als in les 4.</li>
-    <li>Maak een apart blok <span class="blk">wanneer knop B wordt ingedrukt</span> met <span class="blk">set all motor stop</span>. Dat is je noodstop.</li>
+    <li>Zet de motorblokken uit <span class="ui">Maqueen Plus V2&amp;V3</span>. Gebruik <span class="blk">beide motoren</span>, <span class="blk">linker motor</span> en <span class="blk">rechter motor</span> net als in les 4.</li>
+    <li>Maak een apart blok <span class="blk">wanneer knop B wordt ingedrukt</span> met <span class="blk">stop beide motoren</span>. Dat is je noodstop.</li>
     <li>Klik op <span class="ui">Downloaden</span>.</li>
   </ol>
 
@@ -862,7 +869,7 @@
   <div class="box help">
     <h4>Vastgelopen?</h4>
     <dl class="fix">
-      <dt>De robot doet niets.</dt><dd>Staan beide I2C-blokken in <span class="blk">bij opstarten</span>? Staat de camera aan, en zit de kabel van de camera goed vast? Staat de schakelaar op ON?</dd>
+      <dt>De robot doet niets.</dt><dd>Staan beide startblokken (de Maqueen en de camera) in <span class="blk">bij opstarten</span>? Staat de camera aan, en zit de kabel van de camera goed vast? Staat de schakelaar op ON?</dd>
       <dt>De camera ziet de kaart niet.</dt><dd>Houd de kaart rechtop, recht voor de camera, en niet te dichtbij. Zorg voor goed licht. Staat de camera nog in <span class="ui">Self-Learning Classification</span>?</dd>
       <dt>De robot doet het verkeerde bij een kaart.</dt><dd>Kijk welk ID de camera bij die kaart laat zien. Klopt het niet met je programma? Leer de kaarten dan opnieuw in de goede volgorde.</dd>
       <dt>De uitbreiding van de camera laadt niet.</dt><dd>Vraag je docent. Soms moet je de link als project importeren.</dd>
@@ -905,7 +912,7 @@
 
   <div class="box extra">
     <h4>Tijd over?</h4>
-    <p>Laat de robot stoppen als de camera geen kaart ziet. Leer de camera ook een vijfde kaart, bijvoorbeeld “achteruit”, en laat de robot daarop achteruit rijden. Gebruik uit <span class="ui">Maqueen Plus V2&amp;V3</span> de richting <span class="blk">backward</span>.</p>
+    <p>Laat de robot stoppen als de camera geen kaart ziet. Leer de camera ook een vijfde kaart, bijvoorbeeld “achteruit”, en laat de robot daarop achteruit rijden. Gebruik uit <span class="ui">Maqueen Plus V2&amp;V3</span> de richting <span class="blk">achteruit</span>.</p>
   </div>
 
   <div class="box check">
