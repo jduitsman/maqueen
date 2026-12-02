@@ -357,7 +357,6 @@
       if (oldModel && oldModel !== model && oldModel.dispose) { try { oldModel.dispose(); } catch (e) { /* niet erg */ } }
       state.labels = model.getClassLabels();
       buildBars();
-      remember('ai-remote-model', base);
       els.step1.classList.add('done');
       setStatus(els.modelStatus, 'ok', 'Model geladen met ' + state.labels.length + ' klassen: ' + state.labels.map(toCommand).join(', '));
       await startCamera();
@@ -627,8 +626,8 @@
   window.setInterval(sendNow, SEND_EVERY_MS);
 
   var fromLink = new URLSearchParams(window.location.search).get('model');
-  var start = fromLink || recall('ai-remote-model');
-  if (start) els.modelUrl.value = toModelBase(start) || start;
+  // Het tekstvak blijft leeg bij het openen. Alleen een link met ?model=... vult het in.
+  if (fromLink) els.modelUrl.value = toModelBase(fromLink) || fromLink;
   showCommand();
 
   // Voor testen zonder hardware.
