@@ -168,3 +168,13 @@ tr.lpijl { --accent: #8a5a00; --accent-soft: #fbf0d3; }
 /* ---------- extra les met de camera (les 6) ---------- */
 .lcam { --accent: #0b7285; --accent-soft: #dff3f6; }
 tr.lcam { --accent: #0b7285; --accent-soft: #dff3f6; }
+
+/* ---------- getekende MakeCode-blokken (Maqueen Plus V2) ---------- */
+.mc { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.6pt; font-weight: 600; line-height: 1.15; display: inline-block; text-align: left; }
+.mc .r { display: block; width: max-content; color: #fff; border-radius: 1.6mm; padding: 1.1mm 2.4mm; margin: .5mm 0; }
+.mc .i1 { margin-left: 5mm; } .mc .i2 { margin-left: 10mm; } .mc .i3 { margin-left: 15mm; }
+.mc .basic { background: #1e90ff; } .mc .input { background: #d400d4; } .mc .logic { background: #00a4a6; }
+.mc .radio { background: #e3008c; } .mc .mq { background: #0fbc11; color: #fff; } .mc .var { background: #e1441c; }
+.mc .p { display: inline-block; background: rgba(255,255,255,.92); color: #333; border-radius: 1.2mm; padding: 0 1.4mm; margin: 0 .4mm; }
+.mc .p.d { background: rgba(0,0,0,.18); color: #fff; }
+.mc .p.v { background: #dc143c; color: #fff; }
