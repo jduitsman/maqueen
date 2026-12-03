@@ -209,3 +209,51 @@ tr.lcam { --accent: #0b7285; --accent-soft: #dff3f6; }
 .tmrij2 img { width: 100%; display: block; border: .3mm solid #cfd3dc; border-radius: 1.5mm; }
 .tmrij2 figcaption { font-size: 8.5pt; margin-top: 1mm; color: #555; }
 .tmrij2 figcaption b { color: #e02030; }
+
+/* ---------- ruime opmaak voor brugklassers (alleen het leerlingenboekje: <body class="ruim">) ---------- */
+body.ruim { font-size: 1.16rem; line-height: 1.6; }
+.ruim p { margin-bottom: 3.2mm; }
+.ruim ol.do { margin-bottom: 4mm; }
+.ruim ol.do > li { padding-left: 10mm; margin-bottom: 3.2mm; }
+.ruim ol.do > li::before, .ruim ol.do > li:not(.b)::before { width: 7mm; height: 7mm; font-size: 11.5pt; top: .3mm; }
+.ruim ol.do > li.b { padding: 1mm 2mm 1mm 11mm; margin-bottom: 2.2mm; }
+.ruim ol.do > li.b::before { left: 1mm; top: 1.2mm; }
+.ruim .step { margin: 0 0 4mm; }
+.ruim .step.np { break-before: page; }
+.ruim .step .n { width: 11mm; height: 11mm; font-size: 14pt; }
+.ruim .step h3 { font-size: 18pt; }
+.ruim .step .min { font-size: 10.5pt; }
+.ruim .box { padding: 4mm 5mm 3mm; margin: 4mm 0; }
+.ruim .box > h4 { font-size: 10pt; margin-bottom: 2mm; }
+.ruim .box.doe p, .ruim .box.doe ul li { font-size: inherit; }
+.ruim .box.doe > h4 { font-size: 11.5pt; }
+.ruim .goal { gap: 6mm; margin-bottom: 6mm; }
+.ruim .goal > div { padding: 4mm 5mm; }
+.ruim .goal li { margin-bottom: 1.5mm; }
+.ruim .lesson-head { padding: 8mm 7mm; margin-bottom: 6mm; }
+.ruim .lesson-head h2 { font-size: 28pt; }
+.ruim figure { margin: 4mm 0; }
+.ruim figure figcaption { font-size: 10.5pt; }
+.ruim figure.blocks, .ruim figure.shot { width: auto !important; }
+.ruim figure img { width: auto !important; max-width: 100%; max-height: 118mm; margin: 0 auto; }
+.ruim .tmrij figure img, .ruim .tmrij2 figure img { width: 100% !important; max-height: none; }
+.ruim .legenda { font-size: 11pt; }
+.ruim dl.fix { gap: 2.5mm 5mm; }
+.ruim .ui, .ruim .blk, .ruim .typ { font-size: .94em; }
+.ruim table.fill td { height: 10mm; }
+.ruim th, .ruim td { padding: 2.2mm 3mm; }
+.ruim table.compact td, .ruim table.compact th { font-size: 10.5pt; padding: 2mm 3mm; }
+.ruim .lines i { height: 8mm; }
+.ruim h2.plain { font-size: 22pt; margin-bottom: 5mm; }
+.ruim .small { font-size: 10.5pt; }
+.ruim .blk { white-space: normal; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ruim ol.do > li { break-inside: auto; }
+.ruim ol.do > li.b { break-inside: avoid; }
+.ruim .side > figure { float: none; margin: 0 0 4mm; max-width: 120mm; }
+.ruim .side > figure img { max-height: 75mm; }
+.ruim .anno { width: 150mm !important; }
+.ruim .anno img { width: 100% !important; max-height: none; margin: 0; }
+.ruim .pgb { break-before: page; margin-top: 0; }
+.ruim figure.shot img { max-height: 92mm; }
+.ruim figure.blocks img { max-height: 78mm; }
+.ruim figure.shot img { max-width: 148mm; }
