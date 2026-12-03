@@ -430,13 +430,13 @@
   </div>
   <div class="goal">
     <div><h4>Na deze les kun je</h4><ul><li>de laptop met een micro:bit laten praten</li><li>zien wat je AI bij elke kaart doorgeeft</li><li>uitleggen hoe een woord van de laptop bij de micro:bit komt</li></ul></div>
-    <div><h4>Dit heb je nodig</h4><ul><li>je robot met de micro:bit erin, aan een USB-kabel</li><li>laptop en je kaarten</li><li>de link van je model</li></ul></div>
+    <div><h4>Dit heb je nodig</h4><ul><li>een losse micro:bit: <strong>niet</strong> die van de robot</li><li>USB-kabel, laptop, je kaarten</li><li>de link van je model</li></ul></div>
   </div>
 
   <div class="box how">
     <h4>Zo werkt het</h4>
     <p>Je AI draait op de laptop. Bij elke kaart die de camera ziet, kiest de AI een woord: “vooruit”, “links”, “rechts” of “stop”. De laptop stuurt dat woord door de <strong>USB-kabel</strong> naar de micro:bit.</p>
-    <p>In deze les laat je de micro:bit het woord omzetten in een <strong>pijl</strong>. De robot rijdt nog niet en de radio heb je nog niet nodig. Zo zie je meteen of je AI de goede kaart herkent.</p>
+    <p>In deze les laat je de micro:bit het woord omzetten in een <strong>pijl</strong>. Je robot en de radio heb je nog niet nodig. Zo zie je meteen of je AI de goede kaart herkent.</p>
   </div>
 
   <div class="arrows">
@@ -447,14 +447,27 @@
 
   <div class="step"><span class="n">1</span><h3>Programmeer de pijlen</h3><span class="min">15 min</span></div>
   <ol class="do">
-    <li>Steek de USB-kabel in de micro:bit van je <strong>robot</strong>. Zet de robot op <span class="ui">ON</span>. De wielen blijven nu stil.</li>
-    <li>Ga naar <span class="url">makecode.microbit.org</span> en maak een nieuw project. Noem het <span class="typ">pijlen</span>. Voeg de Maqueen-blokken toe, zoals in les 1, stap 3.</li>
+    <li>Steek de USB-kabel in de <strong>losse micro:bit</strong>.</li>
+    <li>Ga naar <span class="url">makecode.microbit.org</span> en maak een nieuw project. Noem het <span class="typ">pijlen</span>. Hier heb je de Maqueen-blokken niet voor nodig.</li>
     <li>Klik op <span class="ui">Variabelen</span> en dan op <span class="ui">Maak een variabele</span>. Noem hem <span class="typ">woord</span>. Een variabele is een bakje waar je een woord in bewaart.</li>
     <li>Bouw dit programma na. De aanwijzingen staan eronder.</li>
   </ol>
-  <figure class="blocks" style="width:52mm"><img src="afbeeldingen/les3-pijlen.png" alt="Programma: bij opstarten initialiseren en smiley, de hele tijd woord lezen en pijl tonen" style="width:48mm"><figcaption>Zo moet je programma eruitzien.</figcaption></figure>
+  <figure class="blocks"><div class="pb">
+    <div class="ev">bij opstarten</div>
+    <div class="ba in">toon pictogram (smiley)</div>
+    <div class="ev">de hele tijd</div>
+    <div class="va in">stel woord in op <span style="background:#7a5c14;border-radius:1mm;padding:0 1.2mm">serieel lees regel</span></div>
+    <div class="lg in">als woord = "vooruit" dan</div>
+    <div class="ba in" style="margin-left:10mm">toon pijl Noord</div>
+    <div class="lg in">anders als woord = "links" dan</div>
+    <div class="ba in" style="margin-left:10mm">toon pijl West</div>
+    <div class="lg in">anders als woord = "rechts" dan</div>
+    <div class="ba in" style="margin-left:10mm">toon pijl Oost</div>
+    <div class="lg in">anders</div>
+    <div class="ba in" style="margin-left:10mm">wis scherm</div>
+  </div><figcaption>Zo ziet je programma er ongeveer uit. De kleuren in MakeCode zijn anders.</figcaption></figure>
   <ol class="do" start="5" style="counter-reset: do 4">
-    <li>Uit <span class="ui">Maqueen Plus V2&amp;V3</span>: sleep <span class="blk">initialiseer de Maqueen Plus robot</span> in <span class="blk">bij opstarten</span>. Uit <span class="ui">Basis</span>: sleep daaronder <span class="blk">toon pictogram</span> en kies de smiley. Dan weet je dat het programma draait.</li>
+    <li>Uit <span class="ui">Basis</span>: sleep <span class="blk">toon pictogram</span> in <span class="blk">bij opstarten</span> en kies de smiley. Dan weet je dat het programma draait.</li>
     <li>Uit <span class="ui">Variabelen</span>: sleep <span class="blk">stel woord in op 0</span> in <span class="blk">de hele tijd</span>.</li>
     <li>Klik in de blokkenlijst op <span class="ui">Geavanceerd</span> en dan op <span class="ui">Serieel</span>. Sleep <span class="blk">serieel lees regel</span> op de 0.</li>
     <li>Uit <span class="ui">Logisch</span>: sleep <span class="blk">als waar dan … anders</span> eronder. Klik twee keer op het plusje (+) zodat er twee keer <span class="blk">anders als</span> bij komt.</li>
@@ -468,7 +481,7 @@
     <li>Typ in het tweede vakje <span class="typ">vooruit</span>, <span class="typ">links</span> en <span class="typ">rechts</span>. Alleen kleine letters, net als je klassen in Teachable Machine.</li>
     <li>Uit <span class="ui">Basis</span>: sleep onder elk woord het blok <span class="blk">toon pijl</span>. Kies <strong>Noord</strong> bij vooruit, <strong>West</strong> bij links en <strong>Oost</strong> bij rechts.</li>
     <li>Sleep <span class="blk">wis scherm</span> uit <span class="ui">Basis</span> in de opening onder <span class="blk">anders</span>.</li>
-    <li>Klik op <span class="ui">Downloaden</span>. Vraagt MakeCode om te verbinden? Doe het net als in les 1: <span class="ui">Volgende</span>, kies <strong>BBC micro:bit</strong>, <span class="ui">Verbinden</span>. Zie je daarna de smiley? Dan staat het programma erop. Zie je een kruisje (X) op de lampjes? Dan staat de robot nog op <span class="ui">OFF</span>.</li>
+    <li>Klik op <span class="ui">Downloaden</span>. Vraagt MakeCode om te verbinden? Doe het net als in les 1: <span class="ui">Volgende</span>, kies <strong>BBC micro:bit</strong>, <span class="ui">Verbinden</span>. Zie je daarna de smiley? Dan staat het programma erop.</li>
   </ol>
 
   <div class="box how">
@@ -548,7 +561,7 @@
 
   <div class="step"><span class="n">1</span><h3>Programmeer de zender</h3><span class="min">10 min</span></div>
   <ol class="do">
-    <li>Steek de USB-kabel in de micro:bit van je <strong>robot</strong>. Zet de robot op <span class="ui">ON</span>. De wielen blijven nu stil.</li>
+    <li>Steek de USB-kabel in de <strong>losse micro:bit</strong>.</li>
     <li>Ga naar <span class="url">makecode.microbit.org</span> en maak een nieuw project. Noem het <span class="typ">zender</span>.</li>
     <li>Bouw dit programma na. De aanwijzingen staan eronder.</li>
   </ol>
