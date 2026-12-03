@@ -10,7 +10,7 @@ export async function launch(port=9400,w=1280,h=720,lang='nl',dsf=1,extra=[]){
   let id=0;const pend={};const events=[];const hook={fn:null};
   ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pend[m.id]){pend[m.id](m);delete pend[m.id]}else if(m.method&&hook.fn)hook.fn(m)};
   const send=(method,params={})=>new Promise(r=>{const i=++id;pend[i]=r;ws.send(JSON.stringify({id:i,method,params}))});
-  const ev=async x=>{const r=await send('Runtime.evaluate',{expression:x,returnByValue:true,awaitPromise:true});return r.result?.result?.value};
+  const ev=async x=>{const r=await Promise.race([send('Runtime.evaluate',{expression:x,returnByValue:true,awaitPromise:true}),new Promise(res=>setTimeout(()=>res({}),20000))]);return r.result?.result?.value};
   await send('Page.enable');await send('Runtime.enable');
   await send('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:dsf,mobile:false});
   return {ch,ws,send,ev,events,hook,w,h,close:()=>{ws.close();ch.kill()}};
@@ -74,11 +74,11 @@ export function finder(b){
 export function build(b,t,m,f){
   const norm=s=>s.replace(/\s+/g,'');
   async function flyBlock(re){const l=await m.fly();const o=l.find(o=>re.test(norm(o.t)));if(!o)throw new Error('flyout-blok niet gevonden '+re+' in '+l.map(o=>o.t).join(' | '));return o}
-  async function dragFromFly(cat,re,tx,ty,ms=1300){
-    for(let k=0;k<3;k++){const n0=(await m.ws()).length;await m.cat(cat);await sleep(500);let o=await flyBlock(re);
+  async function dragFromFly(cat,re,tx,ty,ms=1300,once=false){
+    for(let k=0;k<(once?1:3);k++){const n0=(await m.ws()).length;await m.cat(cat);await sleep(500);let o=await flyBlock(re);
       if(o.y+o.h>t0h()-40||o.y<70){await b.send('Input.dispatchMouseEvent',{type:'mouseWheel',x:o.x+30,y:400,deltaX:0,deltaY:o.y-300});await sleep(700);o=await flyBlock(re)}
       await t.drag(o.x+18,o.y+14,tx+18,ty+14,ms);await sleep(600);
-      if((await m.ws()).length>n0)return;}
+      if(once||(await m.ws()).length>n0)return;}
     throw new Error('slepen mislukt: '+re)}
   const t0h=()=>b.h;
   async function wsBlocks(){return await m.ws()}
@@ -95,16 +95,21 @@ export function build(b,t,m,f){
     let ok=false;for(let k=0;k<3&&!ok;k++){await t.click(p.cx,p.cy,k?200:700);await sleep(500);ok=await b.ev(`!!document.querySelector('.blocklyHtmlInput')`)}
     await b.ev(`(()=>{const i=document.querySelector('.blocklyHtmlInput');if(i){i.select()}})()`);await sleep(150);
     await t.type(String(val),140);await sleep(300);await t.key('Enter','Enter',13);await sleep(500)}
-  return {dragFromFly,wsBlock,wsBlocks,field,choose,setNumber,flyBlock};
+  async function images(){return JSON.parse(await b.ev(`JSON.stringify([...document.querySelectorAll('.blocklyWorkspace > .blocklyBlockCanvas image')].filter(e=>!e.closest('.blocklyFlyout')&&e.getBoundingClientRect().width>0).map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,cx:r.x+r.width/2,cy:r.y+r.height/2}}))`))}
+  async function fields(txt){return JSON.parse(await b.ev(`JSON.stringify([...document.querySelectorAll('.blocklyWorkspace > .blocklyBlockCanvas .blocklyEditableField, .blocklyWorkspace > .blocklyBlockCanvas .blocklyLabelField')].filter(e=>!e.closest('.blocklyFlyout')&&e.textContent.replace(/\u00a0/g,' ').replace(/[^\\w +"]/g,'').replace(/\\s+/g,' ').trim()==${JSON.stringify(txt)}).map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,cx:r.x+r.width/2,cy:r.y+r.height/2}}))`))}
+  return {dragFromFly,wsBlock,wsBlocks,field,fields,images,choose,setNumber,flyBlock};
 }
 
 import {execSync} from 'child_process';
 export function studio(b,t,{fast=false,dir='out',voice='Xander'}={}){
   fs.mkdirSync(dir+'/frames',{recursive:true});
   let recOn=false, frames=[], t0=0; const cues=[];
-  const now=()=>(Date.now()-t0)/1000;
+  let off=0, cutting=false;
+  const now=()=>(Date.now()-t0-off)/1000;
+  // knipt wachttijd uit de opname: de tijd die fn duurt telt niet mee (er blijft 'keep' seconden over)
+  async function cut(fn,keep=0){ const a=Date.now(); cutting=true; try{ return await fn() } finally { off+=Math.max(0,Date.now()-a-keep*1000); cutting=false } }
   function start(){t0=Date.now(); if(!fast){recOn=true;
-      b.hook.fn=m=>{ if(m.method==='Page.screencastFrame'){ const ts=now(); const f=`${dir}/frames/f${String(frames.length).padStart(6,'0')}.jpg`; fs.writeFileSync(f,Buffer.from(m.params.data,'base64')); frames.push([f,ts]); b.send('Page.screencastFrameAck',{sessionId:m.params.sessionId}); } };
+      b.hook.fn=m=>{ if(m.method==='Page.screencastFrame'){ if(cutting){ b.send('Page.screencastFrameAck',{sessionId:m.params.sessionId}); return } const ts=now(); const f=`${dir}/frames/f${String(frames.length).padStart(6,'0')}.jpg`; fs.writeFileSync(f,Buffer.from(m.params.data,'base64')); frames.push([f,ts]); b.send('Page.screencastFrameAck',{sessionId:m.params.sessionId}); } };
       b.send('Page.startScreencast',{format:'jpeg',quality:92,maxWidth:1920,maxHeight:1080,everyNthFrame:1}); }}
   async function stop(){ if(recOn){ await b.send('Page.stopScreencast'); recOn=false; if(frames.length) frames.push([frames[frames.length-1][0],now()]); }
     fs.writeFileSync(dir+'/frames.txt',frames.map(f=>f[0]+'\t'+f[1].toFixed(3)).join('\n')); fs.writeFileSync(dir+'/cues.json',JSON.stringify(cues,null,1));}
@@ -117,5 +122,5 @@ export function studio(b,t,{fast=false,dir='out',voice='Xander'}={}){
   async function cardOff(){ await b.ev(`(()=>{const d=document.getElementById('__card');if(d)d.remove();const c=document.getElementById('__cur');if(c)c.style.display=''})()`); await sleep(200) }
   async function hl(r,padd=6){ await b.ev(`(()=>{let d=document.getElementById('__hl');if(!d){d=document.createElement('div');d.id='__hl';document.documentElement.appendChild(d)}d.style.cssText='position:fixed;z-index:2147483644;pointer-events:none;border:5px solid #ff2d55;border-radius:12px;box-shadow:0 0 0 4px #fff8;left:${r.x-padd}px;top:${r.y-padd}px;width:${r.w+2*padd}px;height:${r.h+2*padd}px'})()`) }
   async function hlOff(){ await b.ev(`(()=>{const d=document.getElementById('__hl');if(d)d.remove()})()`) }
-  return {start,stop,seg,pause,card,cardOff,hl,hlOff,cues,now,frames};
+  return {start,stop,seg,pause,card,cardOff,hl,hlOff,cues,now,frames,cut};
 }

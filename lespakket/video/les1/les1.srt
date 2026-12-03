@@ -1,0 +1,612 @@
+1
+00:00:00,941 --> 00:00:01,236
+Les 1.
+
+2
+00:00:01,276 --> 00:00:02,399
+Leer je robot rijden.
+
+3
+00:00:02,449 --> 00:00:04,634
+In deze video programmeer je de Maqueen.
+
+4
+00:00:04,684 --> 00:00:08,544
+Aan het eind rijdt je robot vooruit,
+achteruit en maakt hij een bocht.
+
+5
+00:00:11,560 --> 00:00:11,981
+Stap 1.
+
+6
+00:00:12,021 --> 00:00:13,224
+Zet je robot klaar.
+
+7
+00:00:13,274 --> 00:00:15,135
+Zit de micro:bit in de robot?
+
+8
+00:00:15,185 --> 00:00:18,431
+De lampjes en de knoppen
+A en B wijzen naar voren.
+
+9
+00:00:21,026 --> 00:00:22,669
+Zoek de schakelaar op de robot.
+
+10
+00:00:22,719 --> 00:00:24,089
+Laat hem nog op OFF staan.
+
+11
+00:00:26,018 --> 00:00:29,672
+Steek het kleine stekkertje van
+de USB-kabel in de micro:bit.
+
+12
+00:00:29,722 --> 00:00:31,798
+Steek het andere eind in je laptop.
+
+13
+00:00:34,628 --> 00:00:35,105
+Stap 2.
+
+14
+00:00:35,145 --> 00:00:36,130
+Open MakeCode.
+
+15
+00:00:36,180 --> 00:00:40,048
+Open Chrome of Edge en ga
+naar makecode.microbit.org.
+
+16
+00:00:43,620 --> 00:00:45,557
+Dit is de startpagina van MakeCode.
+
+17
+00:00:45,607 --> 00:00:46,807
+Klik op Nieuw project.
+
+18
+00:00:48,760 --> 00:00:50,638
+MakeCode vraagt om een naam.
+
+19
+00:00:50,688 --> 00:00:52,497
+Typ robot, streepje, les 1.
+
+20
+00:00:54,691 --> 00:00:55,637
+Klik op Aanmaken.
+
+21
+00:01:01,597 --> 00:01:03,273
+Zie je een blauw vakje met Welcome?
+
+22
+00:01:03,323 --> 00:01:05,147
+Klik op het kruisje om het te sluiten.
+
+23
+00:01:07,167 --> 00:01:08,094
+Dit is de editor.
+
+24
+00:01:08,144 --> 00:01:09,588
+Hier maak je je programma.
+
+25
+00:01:09,638 --> 00:01:10,795
+Je ziet vier plekken.
+
+26
+00:01:12,857 --> 00:01:14,463
+Links staat een nep micro:bit.
+
+27
+00:01:14,513 --> 00:01:16,339
+Daar zie je wat je programma doet.
+
+28
+00:01:18,348 --> 00:01:19,940
+In het midden staat de blokkenlijst.
+
+29
+00:01:19,990 --> 00:01:21,400
+Hier haal je de blokken vandaan.
+
+30
+00:01:23,343 --> 00:01:24,586
+Rechts is het werkveld.
+
+31
+00:01:24,636 --> 00:01:26,047
+Hier bouw je je programma.
+
+32
+00:01:28,054 --> 00:01:30,038
+Linksonder staat de knop Downloaden.
+
+33
+00:01:30,088 --> 00:01:32,976
+Daarmee zet je straks het
+programma op de micro:bit.
+
+34
+00:01:35,489 --> 00:01:35,850
+Stap 3.
+
+35
+00:01:35,890 --> 00:01:37,442
+Voeg de Maqueen-blokken toe.
+
+36
+00:01:37,492 --> 00:01:39,274
+MakeCode kent de robot nog niet.
+
+37
+00:01:39,324 --> 00:01:41,849
+Daarom voeg je de blokken
+van de Maqueen toe.
+
+38
+00:01:44,550 --> 00:01:46,436
+Klik in de blokkenlijst op Uitbreidingen.
+
+39
+00:01:48,119 --> 00:01:50,015
+Typ in het zoekvak het woord maqueen.
+
+40
+00:01:50,065 --> 00:01:51,120
+Druk daarna op Enter.
+
+41
+00:01:54,544 --> 00:01:56,021
+Je ziet een paar plaatjes.
+
+42
+00:01:56,071 --> 00:01:59,309
+Klik op het plaatje met de
+naam DFRobot MaqueenPlus v20.
+
+43
+00:01:59,359 --> 00:02:00,835
+Dat is het tweede plaatje.
+
+44
+00:02:03,322 --> 00:02:04,002
+Even wachten.
+
+45
+00:02:04,052 --> 00:02:05,631
+MakeCode haalt de blokken op.
+
+46
+00:02:07,415 --> 00:02:08,821
+Kijk in de blokkenlijst.
+
+47
+00:02:08,871 --> 00:02:10,823
+Er staat nu een groene groep bij:
+
+48
+00:02:10,873 --> 00:02:12,157
+Maqueen Plus V2 en V3.
+
+49
+00:02:14,643 --> 00:02:15,055
+Stap 4.
+
+50
+00:02:15,095 --> 00:02:16,337
+Je eerste programma.
+
+51
+00:02:16,387 --> 00:02:20,149
+Als je op knop A drukt, rijdt
+de robot één seconde vooruit.
+
+52
+00:02:20,199 --> 00:02:21,247
+Daarna stopt hij.
+
+53
+00:02:24,014 --> 00:02:26,029
+Het blok de hele tijd heb je niet nodig.
+
+54
+00:02:26,079 --> 00:02:27,939
+Sleep het terug naar de blokkenlijst.
+
+55
+00:02:27,989 --> 00:02:28,714
+Dan is het weg.
+
+56
+00:02:28,764 --> 00:02:31,244
+Dat kan met elk blok dat
+je verkeerd hebt gepakt.
+
+57
+00:02:33,930 --> 00:02:34,666
+Klik op Invoer.
+
+58
+00:02:34,716 --> 00:02:38,022
+Sleep het blok wanneer knop A
+wordt ingedrukt naar het werkveld.
+
+59
+00:02:41,230 --> 00:02:42,127
+Slepen doe je zo:
+
+60
+00:02:42,177 --> 00:02:44,635
+klik op het blok, houd
+de muisknop ingedrukt,
+
+61
+00:02:44,685 --> 00:02:47,253
+schuif het blok naar de
+goede plek en laat los.
+
+62
+00:02:49,715 --> 00:02:51,550
+Klik op Maqueen Plus V2 en V3.
+
+63
+00:02:51,600 --> 00:02:54,817
+Sleep het blok stel linker
+motor in het paarse blok.
+
+64
+00:02:57,110 --> 00:02:59,983
+Klik in dat blok op linker
+motor en kies beide motoren.
+
+65
+00:03:02,347 --> 00:03:03,848
+De snelheid staat op 100.
+
+66
+00:03:03,898 --> 00:03:04,593
+Dat is goed.
+
+67
+00:03:06,375 --> 00:03:07,122
+Klik op Basis.
+
+68
+00:03:07,172 --> 00:03:09,682
+Sleep het blok pauzeer
+onder het groene blok.
+
+69
+00:03:09,732 --> 00:03:10,090
+Let op:
+
+70
+00:03:10,130 --> 00:03:11,616
+nog binnen het paarse blok.
+
+71
+00:03:14,442 --> 00:03:16,232
+Klik op het getal en typ 1000.
+
+72
+00:03:16,282 --> 00:03:17,949
+Dat zijn 1000 milliseconden.
+
+73
+00:03:17,999 --> 00:03:19,114
+Dat is één seconde.
+
+74
+00:03:21,344 --> 00:03:23,397
+Klik weer op Maqueen Plus V2 en V3.
+
+75
+00:03:23,447 --> 00:03:26,341
+Sleep het blok stop linker
+motor daar weer onder.
+
+76
+00:03:28,777 --> 00:03:30,164
+Kies ook hier beide motoren.
+
+77
+00:03:33,971 --> 00:03:34,846
+Nu het startblok.
+
+78
+00:03:34,896 --> 00:03:39,906
+Sleep uit Maqueen Plus het blok initialiseer de Maqueen Plus robot in het blok bij opstarten.
+
+79
+00:03:39,956 --> 00:03:41,864
+Zonder dit blok doet de robot niets.
+
+80
+00:03:44,664 --> 00:03:47,216
+Sleep uit Basis het blok
+toon pictogram eronder.
+
+81
+00:03:52,024 --> 00:03:54,484
+Klik op het plaatje in het
+blok en kies de smiley.
+
+82
+00:03:54,534 --> 00:03:56,592
+Dan zie je straks of het programma draait.
+
+83
+00:03:58,806 --> 00:03:59,130
+Klaar.
+
+84
+00:03:59,170 --> 00:04:01,180
+Zo ziet je eerste programma eruit.
+
+85
+00:04:03,250 --> 00:04:03,685
+Stap 5.
+
+86
+00:04:03,725 --> 00:04:05,709
+Zet het programma op de robot.
+
+87
+00:04:07,743 --> 00:04:09,188
+Klik linksonder op Downloaden.
+
+88
+00:04:10,818 --> 00:04:13,438
+De eerste keer helpt
+MakeCode je om te verbinden.
+
+89
+00:04:13,488 --> 00:04:14,364
+Klik op Volgende.
+
+90
+00:04:16,359 --> 00:04:17,784
+Klik daarna op Koppelen.
+
+91
+00:04:17,834 --> 00:04:19,013
+Er komt een lijstje.
+
+92
+00:04:19,063 --> 00:04:21,902
+Kies daarin BBC micro:bit
+en klik op Verbinden.
+
+93
+00:04:26,131 --> 00:04:28,508
+Het programma gaat nu naar de micro:bit.
+
+94
+00:04:28,558 --> 00:04:30,996
+Het lampje naast de USB-stekker knippert.
+
+95
+00:04:31,046 --> 00:04:32,027
+Zie je de smiley?
+
+96
+00:04:32,077 --> 00:04:33,059
+Dan is het klaar.
+
+97
+00:04:35,673 --> 00:04:37,075
+Haal de USB-kabel los.
+
+98
+00:04:37,125 --> 00:04:38,726
+Zet de robot op de grond.
+
+99
+00:04:38,776 --> 00:04:41,499
+Zet de schakelaar op ON en druk op knop A.
+
+100
+00:04:43,910 --> 00:04:46,792
+Rijdt de robot één seconde
+vooruit en stopt hij dan?
+
+101
+00:04:46,842 --> 00:04:48,089
+Dan werkt je programma.
+
+102
+00:04:50,642 --> 00:04:51,011
+Stap 6.
+
+103
+00:04:51,051 --> 00:04:52,344
+Achteruit en een bocht.
+
+104
+00:04:52,394 --> 00:04:55,440
+Je robot kan ook achteruit
+rijden en een bocht maken.
+
+105
+00:04:55,490 --> 00:04:56,375
+Eerst achteruit.
+
+106
+00:04:58,968 --> 00:05:00,051
+Het werkveld raakt vol.
+
+107
+00:05:00,101 --> 00:05:01,677
+Klik rechtsonder op het minnetje.
+
+108
+00:05:01,727 --> 00:05:03,156
+Dan worden de blokken kleiner.
+
+109
+00:05:06,230 --> 00:05:09,451
+Sleep uit Invoer nog een blok
+wanneer knop A naar het werkveld.
+
+110
+00:05:09,501 --> 00:05:10,698
+Het blok is eerst grijs.
+
+111
+00:05:13,529 --> 00:05:14,640
+Klik op de A en kies B.
+
+112
+00:05:14,690 --> 00:05:15,903
+Nu krijgt het blok kleur.
+
+113
+00:05:18,710 --> 00:05:20,417
+Bouw de rest net als bij knop A.
+
+114
+00:05:20,467 --> 00:05:22,229
+Eerst het blok stel linker motor.
+
+115
+00:05:22,279 --> 00:05:26,127
+Kies beide motoren, en bij de richting
+achteruit in plaats van vooruit.
+
+116
+00:05:26,177 --> 00:05:28,433
+Daarna pauzeer 1000 en stop beide motoren.
+
+117
+00:05:57,106 --> 00:05:57,671
+Nu de bocht.
+
+118
+00:05:57,711 --> 00:05:59,074
+De Maqueen heeft geen stuur.
+
+119
+00:05:59,124 --> 00:06:01,899
+Hij maakt een bocht door maar
+één wiel te laten draaien.
+
+120
+00:06:04,142 --> 00:06:07,057
+Sleep nog een blok wanneer
+knop A naar het werkveld.
+
+121
+00:06:07,107 --> 00:06:08,767
+Klik op de A en kies A plus B.
+
+122
+00:06:08,817 --> 00:06:09,508
+Dat betekent:
+
+123
+00:06:09,558 --> 00:06:11,048
+de knoppen A en B tegelijk.
+
+124
+00:06:16,154 --> 00:06:17,281
+Bouw het programma.
+
+125
+00:06:17,331 --> 00:06:17,724
+Let op:
+
+126
+00:06:17,764 --> 00:06:19,944
+hier draait alleen de rechter motor.
+
+127
+00:06:19,994 --> 00:06:20,935
+De pauze is 500.
+
+128
+00:06:20,985 --> 00:06:23,288
+Aan het eind staat stop beide motoren.
+
+129
+00:06:49,922 --> 00:06:51,626
+Zo ziet je programma er nu uit.
+
+130
+00:06:51,676 --> 00:06:54,342
+Klik op Downloaden en
+test de robot op de grond.
+
+131
+00:06:54,392 --> 00:06:55,757
+Druk op B voor achteruit.
+
+132
+00:06:55,807 --> 00:06:57,907
+Druk tegelijk op A en B voor de bocht.
+
+133
+00:07:00,975 --> 00:07:01,694
+Jouw opdracht.
+
+134
+00:07:01,744 --> 00:07:04,111
+Laat de robot precies
+een kwartslag draaien.
+
+135
+00:07:04,161 --> 00:07:07,023
+Dat is een haakse bocht,
+zoals de hoek van een tafel.
+
+136
+00:07:09,555 --> 00:07:12,912
+Verander daarvoor het getal bij
+pauzeer en download opnieuw.
+
+137
+00:07:12,962 --> 00:07:13,934
+Draait hij te ver?
+
+138
+00:07:13,984 --> 00:07:15,240
+Maak het getal kleiner.
+
+139
+00:07:15,290 --> 00:07:16,432
+Draait hij te weinig?
+
+140
+00:07:16,482 --> 00:07:17,340
+Maak het groter.
+
+141
+00:07:17,390 --> 00:07:18,760
+Test na elke verandering.
+
+142
+00:07:21,809 --> 00:07:24,710
+Schrijf het getal dat werkt
+op bij vraag 2 in je boekje.
+
+143
+00:07:26,859 --> 00:07:27,728
+Klaar met les 1?
+
+144
+00:07:27,778 --> 00:07:30,197
+Zet de schakelaar van
+de robot weer op OFF.
+
+145
+00:07:30,247 --> 00:07:31,346
+Tot de volgende les.
+

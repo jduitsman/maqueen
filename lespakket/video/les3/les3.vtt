@@ -1,0 +1,378 @@
+WEBVTT
+
+00:00:00.860 --> 00:00:01.211
+Les 3.
+
+00:00:01.251 --> 00:00:02.764
+Laat je AI pijlen tonen.
+
+00:00:02.814 --> 00:00:04.458
+Je AI draait op de laptop.
+
+00:00:04.508 --> 00:00:06.868
+Bij elke kaart kiest de AI een woord:
+
+00:00:06.918 --> 00:00:08.887
+vooruit, links, rechts of stop.
+
+00:00:08.937 --> 00:00:12.991
+De laptop stuurt dat woord door
+de USB-kabel naar de micro:bit.
+
+00:00:16.617 --> 00:00:20.111
+In deze les laat je de micro:bit
+het woord omzetten in een pijl.
+
+00:00:20.161 --> 00:00:22.493
+De robot en de radio
+heb je nog niet nodig.
+
+00:00:22.543 --> 00:00:25.207
+Zo zie je meteen of je AI
+de goede kaart herkent.
+
+00:00:28.421 --> 00:00:30.427
+Je hebt een losse micro:bit nodig.
+
+00:00:30.477 --> 00:00:32.000
+Dus niet die van de robot.
+
+00:00:32.050 --> 00:00:36.233
+En verder de USB-kabel, je laptop,
+je kaarten en de link van je model.
+
+00:00:39.307 --> 00:00:39.801
+Stap 1.
+
+00:00:39.841 --> 00:00:41.469
+Programmeer de pijlen.
+
+00:00:41.519 --> 00:00:44.597
+Steek de USB-kabel in de losse micro:bit.
+
+00:00:44.647 --> 00:00:46.886
+Ga naar makecode.microbit.org.
+
+00:00:50.835 --> 00:00:51.885
+Klik op Nieuw project.
+
+00:00:53.961 --> 00:00:56.223
+Noem het project pijlen
+en klik op Aanmaken.
+
+00:00:56.273 --> 00:00:58.325
+De Maqueen-blokken heb je nu niet nodig.
+
+00:01:05.026 --> 00:01:06.457
+Eerst maak je een variabele.
+
+00:01:06.507 --> 00:01:09.419
+Een variabele is een bakje
+waar je een woord in bewaart.
+
+00:01:09.469 --> 00:01:10.424
+Klik op Variabelen.
+
+00:01:12.781 --> 00:01:14.087
+Klik op Maak een variabele.
+
+00:01:15.951 --> 00:01:16.887
+Noem hem woord.
+
+00:01:16.937 --> 00:01:17.610
+Klik op Ok.
+
+00:01:22.023 --> 00:01:22.944
+Nu het programma.
+
+00:01:22.994 --> 00:01:26.201
+Sleep uit Basis het blok toon
+pictogram in bij opstarten.
+
+00:01:29.558 --> 00:01:31.433
+Klik op het plaatje en kies de smiley.
+
+00:01:31.483 --> 00:01:33.662
+Dan weet je straks dat
+het programma draait.
+
+00:01:35.854 --> 00:01:38.301
+Sleep het blok de hele tijd
+een stukje naar rechts.
+
+00:01:38.351 --> 00:01:39.428
+Dan heb je meer ruimte.
+
+00:01:41.443 --> 00:01:44.889
+Sleep uit Variabelen het blok stel
+woord in op 0 in de hele tijd.
+
+00:01:49.036 --> 00:01:51.944
+Klik in de blokkenlijst op
+Geavanceerd en dan op Serieel.
+
+00:01:55.640 --> 00:01:57.983
+Sleep het blok serieel
+lees regel op de nul.
+
+00:02:05.361 --> 00:02:06.018
+Uit Logisch:
+
+00:02:06.068 --> 00:02:08.669
+sleep het blok als waar
+dan, anders, eronder.
+
+00:02:12.878 --> 00:02:15.255
+Klik twee keer op het
+plusje onderaan het blok.
+
+00:02:15.305 --> 00:02:16.958
+Er komt twee keer anders als bij.
+
+00:02:19.099 --> 00:02:20.215
+Nu de vergelijkingen.
+
+00:02:20.265 --> 00:02:22.324
+Sleep uit Logisch, onder Vergelijking,
+
+00:02:22.374 --> 00:02:25.156
+het blok met de twee
+tekstvakjes op het woord waar.
+
+00:02:25.206 --> 00:02:26.377
+Doe dat bij alle drie.
+
+00:02:41.825 --> 00:02:45.875
+Sleep uit Variabelen het blokje woord in
+het eerste vakje van elke vergelijking.
+
+00:03:04.448 --> 00:03:07.619
+Typ in het tweede vakje de
+woorden vooruit, links en rechts.
+
+00:03:07.669 --> 00:03:11.001
+Alleen kleine letters, net als
+je klassen in Teachable Machine.
+
+00:03:15.067 --> 00:03:17.707
+Sleep uit Basis onder elk
+woord het blok toon pijl.
+
+00:03:17.757 --> 00:03:20.765
+Kies Noord bij vooruit, West
+bij links en Oost bij rechts.
+
+00:03:48.228 --> 00:03:52.196
+Sleep als laatste het blok wis scherm
+uit Basis in de opening onder anders.
+
+00:03:55.672 --> 00:03:55.985
+Klaar.
+
+00:03:56.025 --> 00:03:57.802
+Zo moet je programma eruitzien.
+
+00:03:59.616 --> 00:04:00.348
+Hoe werkt het?
+
+00:04:00.398 --> 00:04:04.315
+Serieel lees regel wacht tot er een
+woord door de USB-kabel binnenkomt.
+
+00:04:04.365 --> 00:04:05.935
+Dat woord bewaar je in woord.
+
+00:04:05.985 --> 00:04:08.281
+Daarna kijkt het programma stap voor stap.
+
+00:04:08.331 --> 00:04:09.119
+Is het vooruit?
+
+00:04:09.169 --> 00:04:10.237
+Dan een pijl omhoog.
+
+00:04:10.287 --> 00:04:10.963
+Is het links?
+
+00:04:11.013 --> 00:04:12.304
+Dan een pijl naar links.
+
+00:04:12.354 --> 00:04:14.873
+Is het niets van dat
+alles, bijvoorbeeld stop?
+
+00:04:14.923 --> 00:04:16.382
+Dan blijft het scherm leeg.
+
+00:04:20.841 --> 00:04:22.030
+Klik op Downloaden.
+
+00:04:22.080 --> 00:04:24.116
+Vraagt MakeCode om te verbinden?
+
+00:04:24.166 --> 00:04:25.745
+Doe het net als in les 1:
+
+00:04:25.795 --> 00:04:28.353
+Volgende, kies BBC micro:bit, Verbinden.
+
+00:04:28.403 --> 00:04:30.960
+Zie je daarna de smiley op de micro:bit?
+
+00:04:31.010 --> 00:04:32.851
+Dan staat het programma erop.
+
+00:04:36.694 --> 00:04:37.105
+Stap 2.
+
+00:04:37.145 --> 00:04:39.090
+Verbind je AI met de micro:bit.
+
+00:04:39.140 --> 00:04:41.471
+Zit de USB-kabel nog in de micro:bit?
+
+00:04:41.521 --> 00:04:43.144
+Dan hoef je niets te doen.
+
+00:04:43.194 --> 00:04:45.397
+Sluit wel het tabblad van MakeCode.
+
+00:04:45.447 --> 00:04:49.451
+Anders kan de AI-afstandsbediening
+de micro:bit niet gebruiken.
+
+00:04:53.208 --> 00:04:56.016
+Open in Chrome of Edge
+de AI-afstandsbediening.
+
+00:04:56.066 --> 00:04:57.780
+Het adres staat in je boekje:
+
+00:04:57.830 --> 00:05:01.125
+jduitsman punt github punt
+io, schuine streep, maqueen.
+
+00:05:04.177 --> 00:05:05.846
+Dit is de AI-afstandsbediening.
+
+00:05:05.896 --> 00:05:07.897
+Plak bij stap 1 de link van je model.
+
+00:05:07.947 --> 00:05:10.614
+Dat is de link die je in
+les 2 hebt opgeschreven.
+
+00:05:13.160 --> 00:05:14.248
+Klik op Laad model.
+
+00:05:14.298 --> 00:05:16.106
+Vraagt de browser om de camera?
+
+00:05:16.156 --> 00:05:17.124
+Klik op Toestaan.
+
+00:05:19.432 --> 00:05:21.903
+Klik bij stap 2 op Verbind met micro:bit.
+
+00:05:21.953 --> 00:05:23.133
+Er komt een lijstje.
+
+00:05:23.183 --> 00:05:25.962
+Kies daarin de micro:bit
+en klik op Verbinden.
+
+00:05:41.952 --> 00:05:43.199
+Er staat nu Verbonden.
+
+00:05:43.249 --> 00:05:46.559
+In deze video zie je rechts
+wat er op de micro:bit staat.
+
+00:05:46.609 --> 00:05:48.917
+Bij jou kijk je naar de echte micro:bit.
+
+00:05:54.902 --> 00:05:56.939
+Houd de kaart vooruit voor de camera.
+
+00:05:56.989 --> 00:05:59.363
+Op de pagina staat
+groot het woord vooruit.
+
+00:05:59.413 --> 00:06:01.563
+Op de micro:bit zie je een pijl omhoog.
+
+00:06:04.147 --> 00:06:05.104
+Nu de kaart links.
+
+00:06:05.154 --> 00:06:06.502
+De pijl wijst naar links.
+
+00:06:08.297 --> 00:06:09.077
+De kaart rechts.
+
+00:06:09.127 --> 00:06:10.427
+De pijl wijst naar rechts.
+
+00:06:12.191 --> 00:06:13.162
+En de kaart stop.
+
+00:06:13.212 --> 00:06:15.324
+Het scherm van de micro:bit is leeg.
+
+00:06:17.270 --> 00:06:18.190
+Haal de kaart weg.
+
+00:06:18.240 --> 00:06:20.669
+Je AI zegt neutraal en
+het scherm blijft leeg.
+
+00:06:22.682 --> 00:06:24.339
+Springen de pijlen heen en weer?
+
+00:06:24.389 --> 00:06:26.418
+Dan twijfelt je AI tussen twee kaarten.
+
+00:06:26.468 --> 00:06:29.832
+De pagina stuurt dan het woord
+twijfel en het scherm wordt leeg.
+
+00:06:32.561 --> 00:06:33.569
+Klopt een pijl niet?
+
+00:06:33.619 --> 00:06:35.633
+Kijk eerst naar de balken op de pagina.
+
+00:06:35.683 --> 00:06:38.014
+Klopt het woord niet,
+dan ligt het aan je AI.
+
+00:06:38.064 --> 00:06:40.078
+Klopt het woord wel, maar de pijl niet?
+
+00:06:40.128 --> 00:06:42.829
+Dan staat er in je programma
+een verkeerde richting.
+
+00:06:46.808 --> 00:06:49.119
+Vul de tabel in bij vraag 6 in je boekje.
+
+00:06:49.169 --> 00:06:50.903
+Houd elke kaart voor de camera.
+
+00:06:50.953 --> 00:06:55.049
+Schrijf op welk woord de AI geeft en
+welke pijl je op de micro:bit ziet.
+
+00:06:58.403 --> 00:06:59.354
+Klaar met les 3?
+
+00:06:59.404 --> 00:07:02.544
+Je micro:bit toont nu de
+goede pijl bij elke kaart.
+
+00:07:02.594 --> 00:07:04.920
+In les 4 koppel je je AI aan de robot.
+
+00:07:04.970 --> 00:07:05.570
+Tot dan.
+

@@ -1,0 +1,165 @@
+VOORLEESTEKST LES2
+Elk fragment is een los stukje voor de AI-stem. Zet het geluid in DaVinci op de starttijd die erbij staat.
+
+[01]  start 00:00.87   (ruimte: 13.2 s)
+Les 2. Train je eigen AI. In les 1 heb je de robot geprogrammeerd. Jij bedacht elke stap. Een AI werkt anders. Je laat hem heel veel voorbeelden zien en zegt erbij wat het is.
+
+[02]  start 00:14.88   (ruimte: 12.8 s)
+Elk ding dat je AI moet herkennen heet een klasse. Jouw AI krijgt vijf klassen: neutraal, vooruit, links, rechts en stop. Neutraal betekent: er is geen kaart in beeld.
+
+[03]  start 00:28.48   (ruimte: 11.0 s)
+Stap 1. Pak je kaarten. Je docent geeft jullie vier kaarten: vooruit, links, rechts en stop. Elke kaart heeft een eigen kleur en een eigen woord.
+
+[04]  start 00:40.03   (ruimte: 6.1 s)
+Houd een kaart altijd rechtop, met het woord onderaan. Dan wijst de pijl de goede kant op.
+
+[05]  start 00:46.93   (ruimte: 7.9 s)
+Stap 2. Open Teachable Machine en maak vijf klassen. Ga naar teachablemachine punt withgoogle punt com.
+
+[06]  start 00:56.58   (ruimte: 3.8 s)
+Dit is de startpagina. Klik op Aan de slag.
+
+[07]  start 01:03.54   (ruimte: 4.4 s)
+Je ziet de pagina Nieuw project. Kies Projectafbeelding.
+
+[08]  start 01:08.78   (ruimte: 4.6 s)
+Er komt een venster. Kies links Model voor standaard afbeelding.
+
+[09]  start 01:16.42   (ruimte: 6.0 s)
+Is de pagina in het Engels? Kies dan helemaal rechtsonder in het lijstje Nederlands.
+
+[10]  start 01:22.94   (ruimte: 5.2 s)
+Zie je een blauw vakje met uitleg? Klik op het kruisje om het te sluiten.
+
+[11]  start 01:29.14   (ruimte: 7.3 s)
+Je ziet Class 1 en Class 2. Klik op het potloodje naast Class 1. Typ neutraal en druk op Enter.
+
+[12]  start 01:36.90   (ruimte: 3.5 s)
+Noem Class 2 op dezelfde manier vooruit.
+
+[13]  start 01:42.24   (ruimte: 4.6 s)
+Klik onderaan op Een klasse toevoegen. Noem die klasse links.
+
+[14]  start 01:50.34   (ruimte: 3.4 s)
+Voeg nog een klasse toe. Noem die rechts.
+
+[15]  start 01:58.60   (ruimte: 2.4 s)
+En nog een. Noem die stop.
+
+[16]  start 02:06.65   (ruimte: 10.7 s)
+Let op. Typ de namen precies zo: alleen kleine letters, zonder spaties. Je micro:bit en je robot zoeken later naar precies deze woorden.
+
+[17]  start 02:18.19   (ruimte: 7.5 s)
+Stap 3. Verzamel voorbeelden. Je AI leert van voorbeelden. Je maakt er ongeveer honderd per klasse.
+
+[18]  start 02:27.39   (ruimte: 7.1 s)
+Klik bij neutraal op Webcam. Vraagt de browser of de camera gebruikt mag worden? Klik op Toestaan.
+
+[19]  start 02:37.03   (ruimte: 10.3 s)
+Zorg dat alleen jouw gezicht in beeld is, zonder kaart. Houd de blauwe knop ingedrukt tot er ongeveer honderd plaatjes zijn. Beweeg intussen een beetje.
+
+[20]  start 02:47.89   (ruimte: 4.2 s)
+Zo leert je AI: geen kaart betekent niets doen.
+
+[21]  start 02:52.63   (ruimte: 8.3 s)
+Klik nu bij vooruit op Webcam. De een houdt de kaart met de pijl omhoog voor de camera. De ander houdt de blauwe knop ingedrukt.
+
+[22]  start 03:05.93   (ruimte: 11.0 s)
+Beweeg de kaart intussen langzaam: dichterbij, verder weg, een beetje schuin, naar links en naar rechts in beeld. Laat de knop los bij ongeveer honderd plaatjes.
+
+[23]  start 03:17.43   (ruimte: 3.6 s)
+Doe hetzelfde bij links, met de blauwe kaart.
+
+[24]  start 03:30.68   (ruimte: 2.8 s)
+Dan rechts, met de gele kaart.
+
+[25]  start 03:43.93   (ruimte: 3.3 s)
+En als laatste stop, met de rode kaart.
+
+[26]  start 03:57.24   (ruimte: 12.3 s)
+Waarom moet je de kaart bewegen? Een AI leert alleen van wat hij te zien krijgt. Ziet hij de kaart alleen recht en dichtbij? Dan herkent hij hem straks niet als je hem schuin of ver weg houdt.
+
+[27]  start 04:10.09   (ruimte: 7.6 s)
+Staan bij jou de letters in spiegelbeeld? Dat is goed. Laat het zo staan en verander het niet tijdens het opnemen.
+
+[28]  start 04:18.49   (ruimte: 2.7 s)
+Stap 4. Train je model.
+
+[29]  start 04:21.87   (ruimte: 2.2 s)
+Klik op Model trainen.
+
+[30]  start 04:27.01   (ruimte: 7.8 s)
+Nu even wachten. Blijf op dit tabblad. Klik niet weg en open geen ander tabblad. Anders stopt het trainen.
+
+[31]  start 04:35.42   (ruimte: 3.2 s)
+Klaar. Er staat nu Model getraind.
+
+[32]  start 04:46.17   (ruimte: 2.9 s)
+Stap 5. Test je AI.
+
+[33]  start 04:50.11   (ruimte: 3.7 s)
+Zie je weer een blauw vakje? Klik op het kruisje.
+
+[34]  start 05:04.43   (ruimte: 10.6 s)
+Rechts staat Voorbeeld bekijken. Je ziet het camerabeeld en daaronder bij Uitvoer een balk per klasse. De balk laat zien hoe zeker je AI is, in procenten.
+
+[35]  start 05:15.62   (ruimte: 4.7 s)
+Houd de kaart vooruit voor de camera. De balk bij vooruit wordt lang.
+
+[36]  start 05:20.85   (ruimte: 2.0 s)
+Nu de kaart links.
+
+[37]  start 05:24.06   (ruimte: 1.7 s)
+De kaart rechts.
+
+[38]  start 05:27.17   (ruimte: 1.7 s)
+En de kaart stop.
+
+[39]  start 05:30.27   (ruimte: 3.7 s)
+Haal de kaart weg. Je AI zegt nu neutraal.
+
+[40]  start 05:34.55   (ruimte: 9.4 s)
+Doe de zeven tests uit je boekje en vul de tabel in bij vraag 3. Schrijf op wat je AI zegt, hoe zeker hij is, en of het goed is.
+
+[41]  start 05:45.01   (ruimte: 10.4 s)
+Stap 6. Maak je AI beter. Kies de test die het slechtst ging. Neem bij die klasse dertig voorbeelden extra op, van precies die situatie.
+
+[42]  start 05:56.35   (ruimte: 5.7 s)
+Ging het bijvoorbeeld mis bij links? Neem dan bij links extra voorbeelden op.
+
+[43]  start 06:32.53   (ruimte: 3.4 s)
+Klik weer op Model trainen en test opnieuw.
+
+[44]  start 06:58.73   (ruimte: 8.9 s)
+Stap 7. Bewaar je werk. Sla deze stap niet over. Als je het tabblad sluit zonder te bewaren, ben je alles kwijt.
+
+[45]  start 07:08.38   (ruimte: 4.5 s)
+Eerst je project. Klik linksboven op de drie streepjes.
+
+[46]  start 07:26.22   (ruimte: 7.8 s)
+Kies Project downloaden als bestand. Je krijgt een bestand dat eindigt op punt t m. Dat heb je in les 5 weer nodig.
+
+[47]  start 07:46.03   (ruimte: 9.0 s)
+Zet het bestand op een plek waar jullie allebei bij kunnen, zoals OneDrive of Google Drive. Alleen de map Downloads is niet genoeg.
+
+[48]  start 07:56.39   (ruimte: 3.5 s)
+Nu je model. Klik op Model exporteren.
+
+[49]  start 08:15.55   (ruimte: 4.7 s)
+Kijk of het rondje bij Uploaden, deelbare link, aan staat.
+
+[50]  start 08:25.60   (ruimte: 3.0 s)
+Klik op Upload mijn model en wacht.
+
+[51]  start 08:38.26   (ruimte: 10.5 s)
+Onder Jouw deelbare link staat daarna de link van jouw model. Klik op Kopiëren. Plak de link in een bericht aan jezelf en schrijf hem op bij vraag 5 in je boekje.
+
+[52]  start 08:51.22   (ruimte: 14.7 s)
+Wat is het verschil? Het project is al jouw werk, ook je voorbeelden. Daarmee kun je in les 5 je AI verbeteren. Het model is alleen wat je AI geleerd heeft. De AI-afstandsbediening gebruikt de link van je model.
+
+[53]  start 09:06.46   (ruimte: 8.7 s)
+En je foto's? Je voorbeelden blijven op je laptop. Alleen het model gaat naar Google. Dat zijn getallen, geen foto's.
+
+[54]  start 09:16.09   (ruimte: 10.9 s)
+Klaar met les 2? Controleer of je AI alle vijf de klassen herkent, of je het bestand hebt bewaard, en of je de link hebt opgeschreven. Tot de volgende les.
+

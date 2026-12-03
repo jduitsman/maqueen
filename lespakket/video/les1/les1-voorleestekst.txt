@@ -1,0 +1,168 @@
+VOORLEESTEKST LES1
+Elk fragment is een los stukje voor de AI-stem. Zet het geluid in DaVinci op de starttijd die erbij staat.
+
+[01]  start 00:00.94   (ruimte: 9.8 s)
+Les 1. Leer je robot rijden. In deze video programmeer je de Maqueen. Aan het eind rijdt je robot vooruit, achteruit en maakt hij een bocht.
+
+[02]  start 00:11.56   (ruimte: 9.0 s)
+Stap 1. Zet je robot klaar. Zit de micro:bit in de robot? De lampjes en de knoppen A en B wijzen naar voren.
+
+[03]  start 00:21.02   (ruimte: 4.5 s)
+Zoek de schakelaar op de robot. Laat hem nog op OFF staan.
+
+[04]  start 00:26.01   (ruimte: 7.7 s)
+Steek het kleine stekkertje van de USB-kabel in de micro:bit. Steek het andere eind in je laptop.
+
+[05]  start 00:34.62   (ruimte: 7.3 s)
+Stap 2. Open MakeCode. Open Chrome of Edge en ga naar makecode punt microbit punt org.
+
+[06]  start 00:43.62   (ruimte: 4.6 s)
+Dit is de startpagina van MakeCode. Klik op Nieuw project.
+
+[07]  start 00:48.76   (ruimte: 5.3 s)
+MakeCode vraagt om een naam. Typ robot, streepje, les 1.
+
+[08]  start 00:54.69   (ruimte: 2.0 s)
+Klik op Aanmaken.
+
+[09]  start 01:01.59   (ruimte: 5.0 s)
+Zie je een blauw vakje met Welcome? Klik op het kruisje om het te sluiten.
+
+[10]  start 01:07.16   (ruimte: 5.1 s)
+Dit is de editor. Hier maak je je programma. Je ziet vier plekken.
+
+[11]  start 01:12.85   (ruimte: 5.0 s)
+Links staat een nep micro:bit. Daar zie je wat je programma doet.
+
+[12]  start 01:18.34   (ruimte: 4.5 s)
+In het midden staat de blokkenlijst. Hier haal je de blokken vandaan.
+
+[13]  start 01:23.34   (ruimte: 4.1 s)
+Rechts is het werkveld. Hier bouw je je programma.
+
+[14]  start 01:28.05   (ruimte: 6.7 s)
+Linksonder staat de knop Downloaden. Daarmee zet je straks het programma op de micro:bit.
+
+[15]  start 01:35.48   (ruimte: 8.4 s)
+Stap 3. Voeg de Maqueen-blokken toe. MakeCode kent de robot nog niet. Daarom voeg je de blokken van de Maqueen toe.
+
+[16]  start 01:44.55   (ruimte: 3.1 s)
+Klik in de blokkenlijst op Uitbreidingen.
+
+[17]  start 01:48.11   (ruimte: 4.4 s)
+Typ in het zoekvak het woord maqueen. Druk daarna op Enter.
+
+[18]  start 01:54.54   (ruimte: 8.3 s)
+Je ziet een paar plaatjes. Klik op het plaatje met de naam DFRobot MaqueenPlus v20. Dat is het tweede plaatje.
+
+[19]  start 02:03.32   (ruimte: 3.6 s)
+Even wachten. MakeCode haalt de blokken op.
+
+[20]  start 02:07.41   (ruimte: 6.5 s)
+Kijk in de blokkenlijst. Er staat nu een groene groep bij: Maqueen Plus V2 en V3.
+
+[21]  start 02:14.64   (ruimte: 8.7 s)
+Stap 4. Je eerste programma. Als je op knop A drukt, rijdt de robot één seconde vooruit. Daarna stopt hij.
+
+[22]  start 02:24.01   (ruimte: 9.4 s)
+Het blok de hele tijd heb je niet nodig. Sleep het terug naar de blokkenlijst. Dan is het weg. Dat kan met elk blok dat je verkeerd hebt gepakt.
+
+[23]  start 02:33.93   (ruimte: 5.7 s)
+Klik op Invoer. Sleep het blok wanneer knop A wordt ingedrukt naar het werkveld.
+
+[24]  start 02:41.23   (ruimte: 8.0 s)
+Slepen doe je zo: klik op het blok, houd de muisknop ingedrukt, schuif het blok naar de goede plek en laat los.
+
+[25]  start 02:49.71   (ruimte: 6.9 s)
+Klik op Maqueen Plus V2 en V3. Sleep het blok stel linker motor in het paarse blok.
+
+[26]  start 02:57.11   (ruimte: 4.2 s)
+Klik in dat blok op linker motor en kies beide motoren.
+
+[27]  start 03:02.34   (ruimte: 3.5 s)
+De snelheid staat op 100. Dat is goed.
+
+[28]  start 03:06.37   (ruimte: 7.0 s)
+Klik op Basis. Sleep het blok pauzeer onder het groene blok. Let op: nog binnen het paarse blok.
+
+[29]  start 03:14.44   (ruimte: 6.4 s)
+Klik op het getal en typ 1000. Dat zijn 1000 milliseconden. Dat is één seconde.
+
+[30]  start 03:21.34   (ruimte: 6.8 s)
+Klik weer op Maqueen Plus V2 en V3. Sleep het blok stop linker motor daar weer onder.
+
+[31]  start 03:28.77   (ruimte: 2.5 s)
+Kies ook hier beide motoren.
+
+[32]  start 03:33.97   (ruimte: 10.2 s)
+Nu het startblok. Sleep uit Maqueen Plus het blok initialiseer de Maqueen Plus robot in het blok bij opstarten. Zonder dit blok doet de robot niets.
+
+[33]  start 03:44.66   (ruimte: 3.9 s)
+Sleep uit Basis het blok toon pictogram eronder.
+
+[34]  start 03:52.02   (ruimte: 6.2 s)
+Klik op het plaatje in het blok en kies de smiley. Dan zie je straks of het programma draait.
+
+[35]  start 03:58.80   (ruimte: 3.7 s)
+Klaar. Zo ziet je eerste programma eruit.
+
+[36]  start 04:03.25   (ruimte: 3.8 s)
+Stap 5. Zet het programma op de robot.
+
+[37]  start 04:07.74   (ruimte: 2.6 s)
+Klik linksonder op Downloaden.
+
+[38]  start 04:10.81   (ruimte: 5.0 s)
+De eerste keer helpt MakeCode je om te verbinden. Klik op Volgende.
+
+[39]  start 04:16.35   (ruimte: 7.4 s)
+Klik daarna op Koppelen. Er komt een lijstje. Kies daarin BBC micro:bit en klik op Verbinden.
+
+[40]  start 04:26.13   (ruimte: 9.0 s)
+Het programma gaat nu naar de micro:bit. Het lampje naast de USB-stekker knippert. Zie je de smiley? Dan is het klaar.
+
+[41]  start 04:35.67   (ruimte: 7.7 s)
+Haal de USB-kabel los. Zet de robot op de grond. Zet de schakelaar op ON en druk op knop A.
+
+[42]  start 04:43.91   (ruimte: 5.8 s)
+Rijdt de robot één seconde vooruit en stopt hij dan? Dan werkt je programma.
+
+[43]  start 04:50.64   (ruimte: 7.6 s)
+Stap 6. Achteruit en een bocht. Je robot kan ook achteruit rijden en een bocht maken. Eerst achteruit.
+
+[44]  start 04:58.96   (ruimte: 5.8 s)
+Het werkveld raakt vol. Klik rechtsonder op het minnetje. Dan worden de blokken kleiner.
+
+[45]  start 05:06.23   (ruimte: 6.1 s)
+Sleep uit Invoer nog een blok wanneer knop A naar het werkveld. Het blok is eerst grijs.
+
+[46]  start 05:13.52   (ruimte: 3.7 s)
+Klik op de A en kies B. Nu krijgt het blok kleur.
+
+[47]  start 05:18.71   (ruimte: 12.3 s)
+Bouw de rest net als bij knop A. Eerst het blok stel linker motor. Kies beide motoren, en bij de richting achteruit in plaats van vooruit. Daarna pauzeer 1000 en stop beide motoren.
+
+[48]  start 05:57.10   (ruimte: 6.5 s)
+Nu de bocht. De Maqueen heeft geen stuur. Hij maakt een bocht door maar één wiel te laten draaien.
+
+[49]  start 06:04.14   (ruimte: 9.0 s)
+Sleep nog een blok wanneer knop A naar het werkveld. Klik op de A en kies A plus B. Dat betekent: de knoppen A en B tegelijk.
+
+[50]  start 06:16.15   (ruimte: 9.3 s)
+Bouw het programma. Let op: hier draait alleen de rechter motor. De pauze is 500. Aan het eind staat stop beide motoren.
+
+[51]  start 06:49.92   (ruimte: 10.3 s)
+Zo ziet je programma er nu uit. Klik op Downloaden en test de robot op de grond. Druk op B voor achteruit. Druk tegelijk op A en B voor de bocht.
+
+[52]  start 07:00.97   (ruimte: 8.0 s)
+Jouw opdracht. Laat de robot precies een kwartslag draaien. Dat is een haakse bocht, zoals de hoek van een tafel.
+
+[53]  start 07:09.55   (ruimte: 11.7 s)
+Verander daarvoor het getal bij pauzeer en download opnieuw. Draait hij te ver? Maak het getal kleiner. Draait hij te weinig? Maak het groter. Test na elke verandering.
+
+[54]  start 07:21.80   (ruimte: 4.3 s)
+Schrijf het getal dat werkt op bij vraag 2 in je boekje.
+
+[55]  start 07:26.85   (ruimte: 6.2 s)
+Klaar met les 1? Zet de schakelaar van de robot weer op OFF. Tot de volgende les.
+

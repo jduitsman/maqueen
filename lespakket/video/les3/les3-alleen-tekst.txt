@@ -1,0 +1,79 @@
+Les 3. Laat je AI pijlen tonen. Je AI draait op de laptop. Bij elke kaart kiest de AI een woord: vooruit, links, rechts of stop. De laptop stuurt dat woord door de USB-kabel naar de micro:bit.
+
+In deze les laat je de micro:bit het woord omzetten in een pijl. De robot en de radio heb je nog niet nodig. Zo zie je meteen of je AI de goede kaart herkent.
+
+Je hebt een losse micro:bit nodig. Dus niet die van de robot. En verder de USB-kabel, je laptop, je kaarten en de link van je model.
+
+Stap 1. Programmeer de pijlen. Steek de USB-kabel in de losse micro:bit. Ga naar makecode punt microbit punt org.
+
+Klik op Nieuw project.
+
+Noem het project pijlen en klik op Aanmaken. De Maqueen-blokken heb je nu niet nodig.
+
+Eerst maak je een variabele. Een variabele is een bakje waar je een woord in bewaart. Klik op Variabelen.
+
+Klik op Maak een variabele.
+
+Noem hem woord. Klik op Ok.
+
+Nu het programma. Sleep uit Basis het blok toon pictogram in bij opstarten.
+
+Klik op het plaatje en kies de smiley. Dan weet je straks dat het programma draait.
+
+Sleep het blok de hele tijd een stukje naar rechts. Dan heb je meer ruimte.
+
+Sleep uit Variabelen het blok stel woord in op 0 in de hele tijd.
+
+Klik in de blokkenlijst op Geavanceerd en dan op Serieel.
+
+Sleep het blok serieel lees regel op de nul.
+
+Uit Logisch: sleep het blok als waar dan, anders, eronder.
+
+Klik twee keer op het plusje onderaan het blok. Er komt twee keer anders als bij.
+
+Nu de vergelijkingen. Sleep uit Logisch, onder Vergelijking, het blok met de twee tekstvakjes op het woord waar. Doe dat bij alle drie.
+
+Sleep uit Variabelen het blokje woord in het eerste vakje van elke vergelijking.
+
+Typ in het tweede vakje de woorden vooruit, links en rechts. Alleen kleine letters, net als je klassen in Teachable Machine.
+
+Sleep uit Basis onder elk woord het blok toon pijl. Kies Noord bij vooruit, West bij links en Oost bij rechts.
+
+Sleep als laatste het blok wis scherm uit Basis in de opening onder anders.
+
+Klaar. Zo moet je programma eruitzien.
+
+Hoe werkt het? Serieel lees regel wacht tot er een woord door de USB-kabel binnenkomt. Dat woord bewaar je in woord. Daarna kijkt het programma stap voor stap. Is het vooruit? Dan een pijl omhoog. Is het links? Dan een pijl naar links. Is het niets van dat alles, bijvoorbeeld stop? Dan blijft het scherm leeg.
+
+Klik op Downloaden. Vraagt MakeCode om te verbinden? Doe het net als in les 1: Volgende, kies BBC micro:bit, Verbinden. Zie je daarna de smiley op de micro:bit? Dan staat het programma erop.
+
+Stap 2. Verbind je AI met de micro:bit. Zit de USB-kabel nog in de micro:bit? Dan hoef je niets te doen. Sluit wel het tabblad van MakeCode. Anders kan de AI-afstandsbediening de micro:bit niet gebruiken.
+
+Open in Chrome of Edge de AI-afstandsbediening. Het adres staat in je boekje: jduitsman punt github punt io, schuine streep, maqueen.
+
+Dit is de AI-afstandsbediening. Plak bij stap 1 de link van je model. Dat is de link die je in les 2 hebt opgeschreven.
+
+Klik op Laad model. Vraagt de browser om de camera? Klik op Toestaan.
+
+Klik bij stap 2 op Verbind met micro:bit. Er komt een lijstje. Kies daarin de micro:bit en klik op Verbinden.
+
+Er staat nu Verbonden. In deze video zie je rechts wat er op de micro:bit staat. Bij jou kijk je naar de echte micro:bit.
+
+Houd de kaart vooruit voor de camera. Op de pagina staat groot het woord vooruit. Op de micro:bit zie je een pijl omhoog.
+
+Nu de kaart links. De pijl wijst naar links.
+
+De kaart rechts. De pijl wijst naar rechts.
+
+En de kaart stop. Het scherm van de micro:bit is leeg.
+
+Haal de kaart weg. Je AI zegt neutraal en het scherm blijft leeg.
+
+Springen de pijlen heen en weer? Dan twijfelt je AI tussen twee kaarten. De pagina stuurt dan het woord twijfel en het scherm wordt leeg.
+
+Klopt een pijl niet? Kijk eerst naar de balken op de pagina. Klopt het woord niet, dan ligt het aan je AI. Klopt het woord wel, maar de pijl niet? Dan staat er in je programma een verkeerde richting.
+
+Vul de tabel in bij vraag 6 in je boekje. Houd elke kaart voor de camera. Schrijf op welk woord de AI geeft en welke pijl je op de micro:bit ziet.
+
+Klaar met les 3? Je micro:bit toont nu de goede pijl bij elke kaart. In les 4 koppel je je AI aan de robot. Tot dan.

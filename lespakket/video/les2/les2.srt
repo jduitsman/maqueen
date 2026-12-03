@@ -1,0 +1,584 @@
+1
+00:00:00,875 --> 00:00:01,206
+Les 2.
+
+2
+00:00:01,246 --> 00:00:02,309
+Train je eigen AI.
+
+3
+00:00:02,359 --> 00:00:04,782
+In les 1 heb je de robot geprogrammeerd.
+
+4
+00:00:04,832 --> 00:00:06,142
+Jij bedacht elke stap.
+
+5
+00:00:06,192 --> 00:00:07,378
+Een AI werkt anders.
+
+6
+00:00:07,428 --> 00:00:11,334
+Je laat hem heel veel voorbeelden
+zien en zegt erbij wat het is.
+
+7
+00:00:14,884 --> 00:00:17,944
+Elk ding dat je AI moet
+herkennen heet een klasse.
+
+8
+00:00:17,994 --> 00:00:19,685
+Jouw AI krijgt vijf klassen:
+
+9
+00:00:19,735 --> 00:00:22,235
+neutraal, vooruit, links, rechts en stop.
+
+10
+00:00:22,285 --> 00:00:23,355
+Neutraal betekent:
+
+11
+00:00:23,405 --> 00:00:24,972
+er is geen kaart in beeld.
+
+12
+00:00:28,489 --> 00:00:28,878
+Stap 1.
+
+13
+00:00:28,918 --> 00:00:29,787
+Pak je kaarten.
+
+14
+00:00:29,837 --> 00:00:31,993
+Je docent geeft jullie vier kaarten:
+
+15
+00:00:32,043 --> 00:00:33,892
+vooruit, links, rechts en stop.
+
+16
+00:00:33,942 --> 00:00:37,078
+Elke kaart heeft een eigen
+kleur en een eigen woord.
+
+17
+00:00:40,032 --> 00:00:42,702
+Houd een kaart altijd rechtop,
+met het woord onderaan.
+
+18
+00:00:42,752 --> 00:00:44,464
+Dan wijst de pijl de goede kant op.
+
+19
+00:00:46,934 --> 00:00:47,313
+Stap 2.
+
+20
+00:00:47,353 --> 00:00:49,939
+Open Teachable Machine
+en maak vijf klassen.
+
+21
+00:00:49,989 --> 00:00:52,934
+Ga naar teachablemachine
+punt withgoogle punt com.
+
+22
+00:00:56,587 --> 00:00:57,874
+Dit is de startpagina.
+
+23
+00:00:57,924 --> 00:00:59,089
+Klik op Aan de slag.
+
+24
+00:01:03,540 --> 00:01:05,275
+Je ziet de pagina Nieuw project.
+
+25
+00:01:05,325 --> 00:01:06,557
+Kies Projectafbeelding.
+
+26
+00:01:08,783 --> 00:01:09,762
+Er komt een venster.
+
+27
+00:01:09,812 --> 00:01:11,975
+Kies links Model voor
+standaard afbeelding.
+
+28
+00:01:16,427 --> 00:01:17,809
+Is de pagina in het Engels?
+
+29
+00:01:17,859 --> 00:01:20,780
+Kies dan helemaal rechtsonder
+in het lijstje Nederlands.
+
+30
+00:01:22,944 --> 00:01:24,644
+Zie je een blauw vakje met uitleg?
+
+31
+00:01:24,694 --> 00:01:26,599
+Klik op het kruisje om het te sluiten.
+
+32
+00:01:29,142 --> 00:01:30,680
+Je ziet Class 1 en Class 2.
+
+33
+00:01:30,730 --> 00:01:32,798
+Klik op het potloodje naast Class 1.
+
+34
+00:01:32,848 --> 00:01:34,563
+Typ neutraal en druk op Enter.
+
+35
+00:01:36,909 --> 00:01:39,148
+Noem Class 2 op dezelfde manier vooruit.
+
+36
+00:01:42,241 --> 00:01:44,211
+Klik onderaan op Een klasse toevoegen.
+
+37
+00:01:44,261 --> 00:01:45,381
+Noem die klasse links.
+
+38
+00:01:50,340 --> 00:01:51,614
+Voeg nog een klasse toe.
+
+39
+00:01:51,664 --> 00:01:52,497
+Noem die rechts.
+
+40
+00:01:58,603 --> 00:01:59,152
+En nog een.
+
+41
+00:01:59,192 --> 00:01:59,891
+Noem die stop.
+
+42
+00:02:06,650 --> 00:02:07,054
+Let op.
+
+43
+00:02:07,094 --> 00:02:08,565
+Typ de namen precies zo:
+
+44
+00:02:08,615 --> 00:02:10,974
+alleen kleine letters, zonder spaties.
+
+45
+00:02:11,024 --> 00:02:15,031
+Je micro:bit en je robot zoeken
+later naar precies deze woorden.
+
+46
+00:02:18,190 --> 00:02:18,564
+Stap 3.
+
+47
+00:02:18,604 --> 00:02:19,796
+Verzamel voorbeelden.
+
+48
+00:02:19,846 --> 00:02:21,453
+Je AI leert van voorbeelden.
+
+49
+00:02:21,503 --> 00:02:23,819
+Je maakt er ongeveer honderd per klasse.
+
+50
+00:02:27,399 --> 00:02:28,916
+Klik bij neutraal op Webcam.
+
+51
+00:02:28,966 --> 00:02:31,770
+Vraagt de browser of de
+camera gebruikt mag worden?
+
+52
+00:02:31,820 --> 00:02:32,722
+Klik op Toestaan.
+
+53
+00:02:37,035 --> 00:02:39,944
+Zorg dat alleen jouw gezicht
+in beeld is, zonder kaart.
+
+54
+00:02:39,994 --> 00:02:43,603
+Houd de blauwe knop ingedrukt tot
+er ongeveer honderd plaatjes zijn.
+
+55
+00:02:43,653 --> 00:02:45,055
+Beweeg intussen een beetje.
+
+56
+00:02:47,893 --> 00:02:48,794
+Zo leert je AI:
+
+57
+00:02:48,844 --> 00:02:50,758
+geen kaart betekent niets doen.
+
+58
+00:02:52,636 --> 00:02:54,106
+Klik nu bij vooruit op Webcam.
+
+59
+00:02:54,156 --> 00:02:56,942
+De een houdt de kaart met de
+pijl omhoog voor de camera.
+
+60
+00:02:56,992 --> 00:02:58,969
+De ander houdt de blauwe knop ingedrukt.
+
+61
+00:03:05,939 --> 00:03:07,732
+Beweeg de kaart intussen langzaam:
+
+62
+00:03:07,782 --> 00:03:11,961
+dichterbij, verder weg, een beetje schuin,
+naar links en naar rechts in beeld.
+
+63
+00:03:12,011 --> 00:03:14,510
+Laat de knop los bij
+ongeveer honderd plaatjes.
+
+64
+00:03:17,435 --> 00:03:19,797
+Doe hetzelfde bij links,
+met de blauwe kaart.
+
+65
+00:03:30,682 --> 00:03:32,312
+Dan rechts, met de gele kaart.
+
+66
+00:03:43,934 --> 00:03:46,011
+En als laatste stop, met de rode kaart.
+
+67
+00:03:57,249 --> 00:03:58,849
+Waarom moet je de kaart bewegen?
+
+68
+00:03:58,899 --> 00:04:01,271
+Een AI leert alleen van
+wat hij te zien krijgt.
+
+69
+00:04:01,321 --> 00:04:03,488
+Ziet hij de kaart alleen
+recht en dichtbij?
+
+70
+00:04:03,538 --> 00:04:06,941
+Dan herkent hij hem straks niet
+als je hem schuin of ver weg houdt.
+
+71
+00:04:10,090 --> 00:04:12,153
+Staan bij jou de letters in spiegelbeeld?
+
+72
+00:04:12,203 --> 00:04:12,781
+Dat is goed.
+
+73
+00:04:12,821 --> 00:04:15,811
+Laat het zo staan en verander
+het niet tijdens het opnemen.
+
+74
+00:04:18,492 --> 00:04:18,955
+Stap 4.
+
+75
+00:04:18,995 --> 00:04:20,022
+Train je model.
+
+76
+00:04:21,873 --> 00:04:22,970
+Klik op Model trainen.
+
+77
+00:04:27,015 --> 00:04:27,889
+Nu even wachten.
+
+78
+00:04:27,939 --> 00:04:29,101
+Blijf op dit tabblad.
+
+79
+00:04:29,151 --> 00:04:31,468
+Klik niet weg en open geen ander tabblad.
+
+80
+00:04:31,518 --> 00:04:32,911
+Anders stopt het trainen.
+
+81
+00:04:35,423 --> 00:04:35,748
+Klaar.
+
+82
+00:04:35,788 --> 00:04:37,379
+Er staat nu Model getraind.
+
+83
+00:04:46,177 --> 00:04:46,814
+Stap 5.
+
+84
+00:04:46,864 --> 00:04:47,893
+Test je AI.
+
+85
+00:04:50,113 --> 00:04:51,493
+Zie je weer een blauw vakje?
+
+86
+00:04:51,543 --> 00:04:52,514
+Klik op het kruisje.
+
+87
+00:05:04,435 --> 00:05:06,138
+Rechts staat Voorbeeld bekijken.
+
+88
+00:05:06,188 --> 00:05:09,918
+Je ziet het camerabeeld en daaronder
+bij Uitvoer een balk per klasse.
+
+89
+00:05:09,968 --> 00:05:12,712
+De balk laat zien hoe zeker
+je AI is, in procenten.
+
+90
+00:05:15,627 --> 00:05:17,377
+Houd de kaart vooruit voor de camera.
+
+91
+00:05:17,427 --> 00:05:18,886
+De balk bij vooruit wordt lang.
+
+92
+00:05:20,858 --> 00:05:21,785
+Nu de kaart links.
+
+93
+00:05:24,069 --> 00:05:24,817
+De kaart rechts.
+
+94
+00:05:27,172 --> 00:05:27,925
+En de kaart stop.
+
+95
+00:05:30,276 --> 00:05:31,317
+Haal de kaart weg.
+
+96
+00:05:31,367 --> 00:05:32,711
+Je AI zegt nu neutraal.
+
+97
+00:05:34,550 --> 00:05:38,191
+Doe de zeven tests uit je boekje
+en vul de tabel in bij vraag 3.
+
+98
+00:05:38,241 --> 00:05:41,823
+Schrijf op wat je AI zegt, hoe
+zeker hij is, en of het goed is.
+
+99
+00:05:45,016 --> 00:05:45,406
+Stap 6.
+
+100
+00:05:45,446 --> 00:05:46,439
+Maak je AI beter.
+
+101
+00:05:46,489 --> 00:05:48,587
+Kies de test die het slechtst ging.
+
+102
+00:05:48,637 --> 00:05:53,129
+Neem bij die klasse dertig voorbeelden
+extra op, van precies die situatie.
+
+103
+00:05:56,355 --> 00:05:58,258
+Ging het bijvoorbeeld mis bij links?
+
+104
+00:05:58,308 --> 00:06:00,427
+Neem dan bij links extra voorbeelden op.
+
+105
+00:06:32,530 --> 00:06:34,660
+Klik weer op Model
+trainen en test opnieuw.
+
+106
+00:06:58,730 --> 00:06:59,130
+Stap 7.
+
+107
+00:06:59,170 --> 00:07:00,063
+Bewaar je werk.
+
+108
+00:07:00,113 --> 00:07:01,571
+Sla deze stap niet over.
+
+109
+00:07:01,621 --> 00:07:05,531
+Als je het tabblad sluit zonder
+te bewaren, ben je alles kwijt.
+
+110
+00:07:08,385 --> 00:07:09,323
+Eerst je project.
+
+111
+00:07:09,373 --> 00:07:11,472
+Klik linksboven op de drie streepjes.
+
+112
+00:07:26,223 --> 00:07:28,058
+Kies Project downloaden als bestand.
+
+113
+00:07:28,108 --> 00:07:30,468
+Je krijgt een bestand
+dat eindigt op punt t m.
+
+114
+00:07:30,518 --> 00:07:32,091
+Dat heb je in les 5 weer nodig.
+
+115
+00:07:46,037 --> 00:07:49,147
+Zet het bestand op een plek
+waar jullie allebei bij kunnen,
+
+116
+00:07:49,197 --> 00:07:50,808
+zoals OneDrive of Google Drive.
+
+117
+00:07:50,858 --> 00:07:52,897
+Alleen de map Downloads is niet genoeg.
+
+118
+00:07:56,399 --> 00:07:57,103
+Nu je model.
+
+119
+00:07:57,153 --> 00:07:58,673
+Klik op Model exporteren.
+
+120
+00:08:15,551 --> 00:08:18,784
+Kijk of het rondje bij Uploaden,
+deelbare link, aan staat.
+
+121
+00:08:25,603 --> 00:08:27,385
+Klik op Upload mijn model en wacht.
+
+122
+00:08:38,265 --> 00:08:41,340
+Onder Jouw deelbare link staat
+daarna de link van jouw model.
+
+123
+00:08:41,390 --> 00:08:42,211
+Klik op Kopiëren.
+
+124
+00:08:42,261 --> 00:08:46,412
+Plak de link in een bericht aan jezelf en
+schrijf hem op bij vraag 5 in je boekje.
+
+125
+00:08:51,222 --> 00:08:52,312
+Wat is het verschil?
+
+126
+00:08:52,362 --> 00:08:55,047
+Het project is al jouw
+werk, ook je voorbeelden.
+
+127
+00:08:55,097 --> 00:08:57,384
+Daarmee kun je in les 5 je AI verbeteren.
+
+128
+00:08:57,434 --> 00:08:59,892
+Het model is alleen wat
+je AI geleerd heeft.
+
+129
+00:08:59,942 --> 00:09:02,969
+De AI-afstandsbediening
+gebruikt de link van je model.
+
+130
+00:09:06,460 --> 00:09:07,177
+En je foto's?
+
+131
+00:09:07,227 --> 00:09:09,300
+Je voorbeelden blijven op je laptop.
+
+132
+00:09:09,350 --> 00:09:11,306
+Alleen het model gaat naar Google.
+
+133
+00:09:11,356 --> 00:09:13,135
+Dat zijn getallen, geen foto's.
+
+134
+00:09:16,091 --> 00:09:16,941
+Klaar met les 2?
+
+135
+00:09:16,991 --> 00:09:21,500
+Controleer of je AI alle vijf de klassen
+herkent, of je het bestand hebt bewaard,
+
+136
+00:09:21,550 --> 00:09:23,469
+en of je de link hebt opgeschreven.
+
+137
+00:09:23,519 --> 00:09:24,595
+Tot de volgende les.
+

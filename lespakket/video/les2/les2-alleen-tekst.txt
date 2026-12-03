@@ -1,0 +1,107 @@
+Les 2. Train je eigen AI. In les 1 heb je de robot geprogrammeerd. Jij bedacht elke stap. Een AI werkt anders. Je laat hem heel veel voorbeelden zien en zegt erbij wat het is.
+
+Elk ding dat je AI moet herkennen heet een klasse. Jouw AI krijgt vijf klassen: neutraal, vooruit, links, rechts en stop. Neutraal betekent: er is geen kaart in beeld.
+
+Stap 1. Pak je kaarten. Je docent geeft jullie vier kaarten: vooruit, links, rechts en stop. Elke kaart heeft een eigen kleur en een eigen woord.
+
+Houd een kaart altijd rechtop, met het woord onderaan. Dan wijst de pijl de goede kant op.
+
+Stap 2. Open Teachable Machine en maak vijf klassen. Ga naar teachablemachine punt withgoogle punt com.
+
+Dit is de startpagina. Klik op Aan de slag.
+
+Je ziet de pagina Nieuw project. Kies Projectafbeelding.
+
+Er komt een venster. Kies links Model voor standaard afbeelding.
+
+Is de pagina in het Engels? Kies dan helemaal rechtsonder in het lijstje Nederlands.
+
+Zie je een blauw vakje met uitleg? Klik op het kruisje om het te sluiten.
+
+Je ziet Class 1 en Class 2. Klik op het potloodje naast Class 1. Typ neutraal en druk op Enter.
+
+Noem Class 2 op dezelfde manier vooruit.
+
+Klik onderaan op Een klasse toevoegen. Noem die klasse links.
+
+Voeg nog een klasse toe. Noem die rechts.
+
+En nog een. Noem die stop.
+
+Let op. Typ de namen precies zo: alleen kleine letters, zonder spaties. Je micro:bit en je robot zoeken later naar precies deze woorden.
+
+Stap 3. Verzamel voorbeelden. Je AI leert van voorbeelden. Je maakt er ongeveer honderd per klasse.
+
+Klik bij neutraal op Webcam. Vraagt de browser of de camera gebruikt mag worden? Klik op Toestaan.
+
+Zorg dat alleen jouw gezicht in beeld is, zonder kaart. Houd de blauwe knop ingedrukt tot er ongeveer honderd plaatjes zijn. Beweeg intussen een beetje.
+
+Zo leert je AI: geen kaart betekent niets doen.
+
+Klik nu bij vooruit op Webcam. De een houdt de kaart met de pijl omhoog voor de camera. De ander houdt de blauwe knop ingedrukt.
+
+Beweeg de kaart intussen langzaam: dichterbij, verder weg, een beetje schuin, naar links en naar rechts in beeld. Laat de knop los bij ongeveer honderd plaatjes.
+
+Doe hetzelfde bij links, met de blauwe kaart.
+
+Dan rechts, met de gele kaart.
+
+En als laatste stop, met de rode kaart.
+
+Waarom moet je de kaart bewegen? Een AI leert alleen van wat hij te zien krijgt. Ziet hij de kaart alleen recht en dichtbij? Dan herkent hij hem straks niet als je hem schuin of ver weg houdt.
+
+Staan bij jou de letters in spiegelbeeld? Dat is goed. Laat het zo staan en verander het niet tijdens het opnemen.
+
+Stap 4. Train je model.
+
+Klik op Model trainen.
+
+Nu even wachten. Blijf op dit tabblad. Klik niet weg en open geen ander tabblad. Anders stopt het trainen.
+
+Klaar. Er staat nu Model getraind.
+
+Stap 5. Test je AI.
+
+Zie je weer een blauw vakje? Klik op het kruisje.
+
+Rechts staat Voorbeeld bekijken. Je ziet het camerabeeld en daaronder bij Uitvoer een balk per klasse. De balk laat zien hoe zeker je AI is, in procenten.
+
+Houd de kaart vooruit voor de camera. De balk bij vooruit wordt lang.
+
+Nu de kaart links.
+
+De kaart rechts.
+
+En de kaart stop.
+
+Haal de kaart weg. Je AI zegt nu neutraal.
+
+Doe de zeven tests uit je boekje en vul de tabel in bij vraag 3. Schrijf op wat je AI zegt, hoe zeker hij is, en of het goed is.
+
+Stap 6. Maak je AI beter. Kies de test die het slechtst ging. Neem bij die klasse dertig voorbeelden extra op, van precies die situatie.
+
+Ging het bijvoorbeeld mis bij links? Neem dan bij links extra voorbeelden op.
+
+Klik weer op Model trainen en test opnieuw.
+
+Stap 7. Bewaar je werk. Sla deze stap niet over. Als je het tabblad sluit zonder te bewaren, ben je alles kwijt.
+
+Eerst je project. Klik linksboven op de drie streepjes.
+
+Kies Project downloaden als bestand. Je krijgt een bestand dat eindigt op punt t m. Dat heb je in les 5 weer nodig.
+
+Zet het bestand op een plek waar jullie allebei bij kunnen, zoals OneDrive of Google Drive. Alleen de map Downloads is niet genoeg.
+
+Nu je model. Klik op Model exporteren.
+
+Kijk of het rondje bij Uploaden, deelbare link, aan staat.
+
+Klik op Upload mijn model en wacht.
+
+Onder Jouw deelbare link staat daarna de link van jouw model. Klik op Kopiëren. Plak de link in een bericht aan jezelf en schrijf hem op bij vraag 5 in je boekje.
+
+Wat is het verschil? Het project is al jouw werk, ook je voorbeelden. Daarmee kun je in les 5 je AI verbeteren. Het model is alleen wat je AI geleerd heeft. De AI-afstandsbediening gebruikt de link van je model.
+
+En je foto's? Je voorbeelden blijven op je laptop. Alleen het model gaat naar Google. Dat zijn getallen, geen foto's.
+
+Klaar met les 2? Controleer of je AI alle vijf de klassen herkent, of je het bestand hebt bewaard, en of je de link hebt opgeschreven. Tot de volgende les.
