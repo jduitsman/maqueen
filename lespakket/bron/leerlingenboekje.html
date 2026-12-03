@@ -100,6 +100,10 @@
     <li>Zie je een <strong>Check</strong>? Ga pas verder als die klopt.</li>
     <li>Zie je een paars kader <strong>Schrijf op</strong>? Schrijf je antwoord in het boekje.</li>
   </ol>
+  <div class="legenda">
+    <div><span class="mk do">1</span><span><strong>Rond nummer:</strong> iets doen op de laptop, de robot of een website. Klikken, typen, aansluiten.</span></div>
+    <div><span class="mk bw">1</span><span><strong>Blauw vierkant nummer:</strong> blokken bouwen in MakeCode. Slepen en instellen.</span></div>
+  </div>
 
   <div class="cols2">
     <div class="box help">
@@ -190,14 +194,14 @@
     <figure class="blocks" style="flex:1"><img src="afbeeldingen/les1-rit.png" alt="Programma: bij knop A rijdt de robot 1 seconde vooruit" style="width:80mm"></figure>
   </div>
   <ol class="do">
-    <li>Klik op <span class="ui">Invoer</span>. Sleep <span class="blk">wanneer knop A wordt ingedrukt</span> naar het werkveld. Slepen doe je zo: klik op het blok, houd de muisknop ingedrukt, schuif het blok naar de goede plek en laat los.</li>
-    <li>Klik op <span class="ui">Maqueen Plus V2&amp;V3</span>. Sleep <span class="blk">stel linker motor in op richting vooruit en snelheid 0</span> in het paarse blok.</li>
-    <li>Klik in dat blok op <span class="ui">linker motor</span> en kies <span class="ui">beide motoren</span>. Verander de 0 in <span class="typ">100</span>.</li>
-    <li>Klik op <span class="ui">Basis</span>. Sleep <span class="blk">pauzeer (ms)</span> onder het groene blok, nog binnen het paarse blok. Klik op het getal en typ <span class="typ">1000</span>.</li>
-    <li>Klik weer op <span class="ui">Maqueen Plus V2&amp;V3</span>. Sleep <span class="blk">stop linker motor</span> daar weer onder. Kies ook hier <span class="ui">beide motoren</span>.</li>
-    <li>Sleep uit <span class="ui">Maqueen Plus V2&amp;V3</span> het blok <span class="blk">initialiseer de Maqueen Plus robot</span> in <span class="blk">bij opstarten</span>. Zet het bovenaan.</li>
-    <li>Sleep uit <span class="ui">Basis</span> het blok <span class="blk">toon pictogram</span> in <span class="blk">bij opstarten</span>, onder het Maqueen-startblok. Kies de smiley.</li>
-    <li>Verkeerd blok gepakt? Sleep het terug naar de blokkenlijst. Dan is het weg.</li>
+    <li class="b">Klik op <span class="ui">Invoer</span>. Sleep <span class="blk">wanneer knop A wordt ingedrukt</span> naar het werkveld. Slepen doe je zo: klik op het blok, houd de muisknop ingedrukt, schuif het blok naar de goede plek en laat los.</li>
+    <li class="b">Klik op <span class="ui">Maqueen Plus V2&amp;V3</span>. Sleep <span class="blk">stel linker motor in op richting vooruit en snelheid 0</span> in het paarse blok.</li>
+    <li class="b">Klik in dat blok op <span class="ui">linker motor</span> en kies <span class="ui">beide motoren</span>. Verander de 0 in <span class="typ">100</span>.</li>
+    <li class="b">Klik op <span class="ui">Basis</span>. Sleep <span class="blk">pauzeer (ms)</span> onder het groene blok, nog binnen het paarse blok. Klik op het getal en typ <span class="typ">1000</span>.</li>
+    <li class="b">Klik weer op <span class="ui">Maqueen Plus V2&amp;V3</span>. Sleep <span class="blk">stop linker motor</span> daar weer onder. Kies ook hier <span class="ui">beide motoren</span>.</li>
+    <li class="b">Sleep uit <span class="ui">Maqueen Plus V2&amp;V3</span> het blok <span class="blk">initialiseer de Maqueen Plus robot</span> in <span class="blk">bij opstarten</span>. Zet het bovenaan.</li>
+    <li class="b">Sleep uit <span class="ui">Basis</span> het blok <span class="blk">toon pictogram</span> in <span class="blk">bij opstarten</span>, onder het Maqueen-startblok. Kies de smiley.</li>
+    <li class="b">Verkeerd blok gepakt? Sleep het terug naar de blokkenlijst. Dan is het weg.</li>
   </ol>
 
   <div class="box how">
@@ -233,16 +237,16 @@
   <p>Je robot kan ook achteruit rijden en een bocht maken. Eerst achteruit.</p>
   <figure class="blocks" style="width:90mm"><img src="afbeeldingen/les1-achteruit.png" alt="Programma: bij knop B rijdt de robot 1 seconde achteruit" style="width:84mm"></figure>
   <ol class="do">
-    <li>Sleep uit <span class="ui">Invoer</span> nog een blok <span class="blk">wanneer knop A wordt ingedrukt</span> naar het werkveld. Het blok is eerst grijs. Klik op <span class="ui">A</span> en kies <span class="ui">B</span>: nu krijgt het kleur.</li>
-    <li>Bouw de rest na zoals in het plaatje. Kies bij de richting <span class="ui">achteruit</span> in plaats van vooruit.</li>
+    <li class="b">Sleep uit <span class="ui">Invoer</span> nog een blok <span class="blk">wanneer knop A wordt ingedrukt</span> naar het werkveld. Het blok is eerst grijs. Klik op <span class="ui">A</span> en kies <span class="ui">B</span>: nu krijgt het kleur.</li>
+    <li class="b">Bouw de rest na zoals in het plaatje. Kies bij de richting <span class="ui">achteruit</span> in plaats van vooruit.</li>
     <li>Steek de USB-kabel weer in de micro:bit. Klik op <span class="ui">Downloaden</span>. Haal de kabel los, zet de robot op de grond en druk op B.</li>
   </ol>
 
   <p>Nu de bocht. De Maqueen heeft geen stuur. Hij maakt een bocht door maar één wiel te laten draaien. Die bocht doe je met de knoppen <strong>A en B tegelijk</strong>.</p>
   <figure class="blocks" style="width:92mm"><img src="afbeeldingen/les1-bocht.png" alt="Programma: bij knop A+B draait alleen de rechter motor een halve seconde" style="width:68mm"></figure>
   <ol class="do">
-    <li>Sleep uit <span class="ui">Invoer</span> nog een blok <span class="blk">wanneer knop A wordt ingedrukt</span> naar het werkveld. Klik op <span class="ui">A</span> en kies <span class="ui">A+B</span>.</li>
-    <li>Bouw de rest na zoals in het plaatje. Let op: hier draait alleen de <span class="ui">rechter motor</span>. Aan het eind staat <span class="blk">stop beide motoren</span>.</li>
+    <li class="b">Sleep uit <span class="ui">Invoer</span> nog een blok <span class="blk">wanneer knop A wordt ingedrukt</span> naar het werkveld. Klik op <span class="ui">A</span> en kies <span class="ui">A+B</span>.</li>
+    <li class="b">Bouw de rest na zoals in het plaatje. Let op: hier draait alleen de <span class="ui">rechter motor</span>. Aan het eind staat <span class="blk">stop beide motoren</span>.</li>
     <li>Download het programma. Zet de robot op de grond en druk tegelijk op A en B.</li>
   </ol>
 
@@ -449,38 +453,25 @@
   <ol class="do">
     <li>Steek de USB-kabel in de <strong>losse micro:bit</strong>.</li>
     <li>Ga naar <span class="url">makecode.microbit.org</span> en maak een nieuw project. Noem het <span class="typ">pijlen</span>. Hier heb je de Maqueen-blokken niet voor nodig.</li>
-    <li>Klik op <span class="ui">Variabelen</span> en dan op <span class="ui">Maak een variabele</span>. Noem hem <span class="typ">woord</span>. Een variabele is een bakje waar je een woord in bewaart.</li>
-    <li>Bouw dit programma na. De aanwijzingen staan eronder.</li>
+    <li class="b">Klik op <span class="ui">Variabelen</span> en dan op <span class="ui">Maak een variabele</span>. Noem hem <span class="typ">woord</span>. Een variabele is een bakje waar je een woord in bewaart.</li>
+    <li class="b">Bouw dit programma na. De aanwijzingen staan eronder.</li>
   </ol>
-  <figure class="blocks"><div class="pb">
-    <div class="ev">bij opstarten</div>
-    <div class="ba in">toon pictogram (smiley)</div>
-    <div class="ev">de hele tijd</div>
-    <div class="va in">stel woord in op <span style="background:#7a5c14;border-radius:1mm;padding:0 1.2mm">serieel lees regel</span></div>
-    <div class="lg in">als woord = "vooruit" dan</div>
-    <div class="ba in" style="margin-left:10mm">toon pijl Noord</div>
-    <div class="lg in">anders als woord = "links" dan</div>
-    <div class="ba in" style="margin-left:10mm">toon pijl West</div>
-    <div class="lg in">anders als woord = "rechts" dan</div>
-    <div class="ba in" style="margin-left:10mm">toon pijl Oost</div>
-    <div class="lg in">anders</div>
-    <div class="ba in" style="margin-left:10mm">wis scherm</div>
-  </div><figcaption>Zo ziet je programma er ongeveer uit. De kleuren in MakeCode zijn anders.</figcaption></figure>
+  <figure class="blocks" style="width:52mm"><img src="afbeeldingen/les3-pijlen.png" alt="Programma: bij opstarten een smiley, de hele tijd woord lezen en pijl tonen" style="width:48mm"><figcaption>Zo moet je programma eruitzien.</figcaption></figure>
   <ol class="do" start="5" style="counter-reset: do 4">
-    <li>Uit <span class="ui">Basis</span>: sleep <span class="blk">toon pictogram</span> in <span class="blk">bij opstarten</span> en kies de smiley. Dan weet je dat het programma draait.</li>
-    <li>Uit <span class="ui">Variabelen</span>: sleep <span class="blk">stel woord in op 0</span> in <span class="blk">de hele tijd</span>.</li>
-    <li>Klik in de blokkenlijst op <span class="ui">Geavanceerd</span> en dan op <span class="ui">Serieel</span>. Sleep <span class="blk">serieel lees regel</span> op de 0.</li>
-    <li>Uit <span class="ui">Logisch</span>: sleep <span class="blk">als waar dan … anders</span> eronder. Klik twee keer op het plusje (+) zodat er twee keer <span class="blk">anders als</span> bij komt.</li>
+    <li class="b">Uit <span class="ui">Basis</span>: sleep <span class="blk">toon pictogram</span> in <span class="blk">bij opstarten</span> en kies de smiley. Dan weet je dat het programma draait.</li>
+    <li class="b">Uit <span class="ui">Variabelen</span>: sleep <span class="blk">stel woord in op 0</span> in <span class="blk">de hele tijd</span>.</li>
+    <li class="b">Klik in de blokkenlijst op <span class="ui">Geavanceerd</span> en dan op <span class="ui">Serieel</span>. Sleep <span class="blk">serieel lees regel</span> op de 0.</li>
+    <li class="b">Uit <span class="ui">Logisch</span>: sleep <span class="blk">als waar dan … anders</span> eronder. Klik twee keer op het plusje (+) zodat er twee keer <span class="blk">anders als</span> bij komt.</li>
   </ol>
 </section>
 
 <section class="sheet lpijl">
   <ol class="do" start="9" style="counter-reset: do 8">
-    <li>Uit <span class="ui">Logisch</span>, onder <strong>Vergelijking</strong>: sleep het blok met de twee tekstvakjes <span class="blk">" " = " "</span> op elk woord <span class="blk">waar</span>. Doe dat drie keer.</li>
-    <li>Uit <span class="ui">Variabelen</span>: sleep <span class="blk">woord</span> in het eerste vakje van elk blok.</li>
-    <li>Typ in het tweede vakje <span class="typ">vooruit</span>, <span class="typ">links</span> en <span class="typ">rechts</span>. Alleen kleine letters, net als je klassen in Teachable Machine.</li>
-    <li>Uit <span class="ui">Basis</span>: sleep onder elk woord het blok <span class="blk">toon pijl</span>. Kies <strong>Noord</strong> bij vooruit, <strong>West</strong> bij links en <strong>Oost</strong> bij rechts.</li>
-    <li>Sleep <span class="blk">wis scherm</span> uit <span class="ui">Basis</span> in de opening onder <span class="blk">anders</span>.</li>
+    <li class="b">Uit <span class="ui">Logisch</span>, onder <strong>Vergelijking</strong>: sleep het blok met de twee tekstvakjes <span class="blk">" " = " "</span> op elk woord <span class="blk">waar</span>. Doe dat drie keer.</li>
+    <li class="b">Uit <span class="ui">Variabelen</span>: sleep <span class="blk">woord</span> in het eerste vakje van elk blok.</li>
+    <li class="b">Typ in het tweede vakje <span class="typ">vooruit</span>, <span class="typ">links</span> en <span class="typ">rechts</span>. Alleen kleine letters, net als je klassen in Teachable Machine.</li>
+    <li class="b">Uit <span class="ui">Basis</span>: sleep onder elk woord het blok <span class="blk">toon pijl</span>. Kies <strong>Noord</strong> bij vooruit, <strong>West</strong> bij links en <strong>Oost</strong> bij rechts.</li>
+    <li class="b">Sleep <span class="blk">wis scherm</span> uit <span class="ui">Basis</span> in de opening onder <span class="blk">anders</span>.</li>
     <li>Klik op <span class="ui">Downloaden</span>. Vraagt MakeCode om te verbinden? Doe het net als in les 1: <span class="ui">Volgende</span>, kies <strong>BBC micro:bit</strong>, <span class="ui">Verbinden</span>. Zie je daarna de smiley? Dan staat het programma erop.</li>
   </ol>
 
@@ -563,15 +554,15 @@
   <ol class="do">
     <li>Steek de USB-kabel in de <strong>losse micro:bit</strong>.</li>
     <li>Ga naar <span class="url">makecode.microbit.org</span> en maak een nieuw project. Noem het <span class="typ">zender</span>.</li>
-    <li>Bouw dit programma na. De aanwijzingen staan eronder.</li>
+    <li class="b">Bouw dit programma na. De aanwijzingen staan eronder.</li>
   </ol>
   <figure class="blocks"><img src="afbeeldingen/blokken-les3-zender.png" alt="Het programma van de zender" style="width:100mm"></figure>
   <ol class="do" start="4" style="counter-reset: do 3">
-    <li>Uit <span class="ui">Radio</span>: sleep <span class="blk">Radio instellen groep 1</span> in <span class="blk">bij opstarten</span>. Verander de 1 in <strong>jullie teamnummer</strong>.</li>
-    <li>Uit <span class="ui">Basis</span>: sleep <span class="blk">toon pictogram</span> eronder en kies het vinkje.</li>
-    <li>Uit <span class="ui">Radio</span>: sleep <span class="blk">Radio verzend zin</span> in <span class="blk">de hele tijd</span>.</li>
-    <li>Klik in de blokkenlijst op <span class="ui">Geavanceerd</span> en dan op <span class="ui">Serieel</span>. Sleep <span class="blk">serieel lees regel</span> in het witte vakje van <span class="blk">Radio verzend zin</span>.</li>
-    <li>Uit <span class="ui">LED</span>: sleep <span class="blk">wissel x 0 y 0</span> eronder.</li>
+    <li class="b">Uit <span class="ui">Radio</span>: sleep <span class="blk">Radio instellen groep 1</span> in <span class="blk">bij opstarten</span>. Verander de 1 in <strong>jullie teamnummer</strong>.</li>
+    <li class="b">Uit <span class="ui">Basis</span>: sleep <span class="blk">toon pictogram</span> eronder en kies het vinkje.</li>
+    <li class="b">Uit <span class="ui">Radio</span>: sleep <span class="blk">Radio verzend zin</span> in <span class="blk">de hele tijd</span>.</li>
+    <li class="b">Klik in de blokkenlijst op <span class="ui">Geavanceerd</span> en dan op <span class="ui">Serieel</span>. Sleep <span class="blk">serieel lees regel</span> in het witte vakje van <span class="blk">Radio verzend zin</span>.</li>
+    <li class="b">Uit <span class="ui">LED</span>: sleep <span class="blk">wissel x 0 y 0</span> eronder.</li>
     <li>Klik op <span class="ui">Downloaden</span>. Vraagt MakeCode weer om te verbinden? Doe het net als in les 1: <span class="ui">Volgende</span>, kies <strong>BBC micro:bit</strong>, <span class="ui">Verbinden</span>. Zie je daarna het vinkje op de micro:bit? Dan is de zender klaar.</li>
   </ol>
 </section>
@@ -587,20 +578,20 @@
     <li>Haal de USB-kabel uit de zender. Steek hem in de micro:bit van de <strong>robot</strong>.</li>
     <li>Klik in MakeCode rechtsboven op het huisje. Je ziet weer het beginscherm. Klik op <span class="ui">Nieuw project</span> en noem het <span class="typ">ai-robot</span>.</li>
     <li>Voeg de Maqueen-blokken toe, net als in les 1: <span class="ui">Uitbreidingen</span>, plak de link van <span class="ui">maqueenPlusV2</span>, klik op het plaatje.</li>
-    <li>Bouw dit programma na. De aanwijzingen staan eronder.</li>
+    <li class="b">Bouw dit programma na. De aanwijzingen staan eronder.</li>
   </ol>
   <figure class="blocks"><img src="afbeeldingen/les4-robot-stap1.png" alt="Het programma van de robot, eerste versie" style="width:140mm"></figure>
   <div class="side">
     <figure class="shot" style="width:44mm"><img src="afbeeldingen/mc-logisch.png" alt="De blokken in Logisch"><figcaption>In <span class="ui">Logisch</span>: het tweede blok bovenaan en het derde blok bij Vergelijking.</figcaption></figure>
     <ol class="do" start="5" style="counter-reset: do 4">
-      <li><span class="blk">bij opstarten</span>: zet er <span class="blk">Radio instellen groep</span> in met <strong>jullie teamnummer</strong>, en <span class="blk">toon pictogram</span> met de smiley. Zet ook hier <span class="blk">initialiseer de Maqueen Plus robot</span> bovenaan.</li>
-      <li>Uit <span class="ui">Radio</span>: sleep <span class="blk">wanneer de radio ontvangt receivedString</span> naar het werkveld. Er zijn drie blokken die erop lijken. Neem die met <strong>receivedString</strong>.</li>
-      <li>Uit <span class="ui">Logisch</span>: sleep het blok <span class="blk">als waar dan … anders</span> in het roze blok.</li>
-      <li>Uit <span class="ui">Logisch</span>, onder <strong>Vergelijking</strong>: sleep het blok met de twee tekstvakjes <span class="blk">" " = " "</span> op het woord <span class="blk">waar</span>.</li>
-      <li>Sleep het rode <span class="blk">receivedString</span> uit de bovenkant van het roze blok naar het eerste vakje.</li>
-      <li>Typ in het tweede vakje <span class="typ">vooruit</span>. De aanhalingstekens staan er al.</li>
-      <li>Sleep uit <span class="ui">Maqueen Plus V2&amp;V3</span> het blok <span class="blk">stel linker motor in op richting vooruit en snelheid 0</span> in de opening onder <span class="blk">als</span>. Kies <span class="ui">beide motoren</span> en maak van de 0 een <span class="typ">70</span>.</li>
-      <li>Sleep <span class="blk">stop linker motor</span> in de opening onder <span class="blk">anders</span>. Kies <span class="ui">beide motoren</span>.</li>
+      <li class="b"><span class="blk">bij opstarten</span>: zet er <span class="blk">Radio instellen groep</span> in met <strong>jullie teamnummer</strong>, en <span class="blk">toon pictogram</span> met de smiley. Zet ook hier <span class="blk">initialiseer de Maqueen Plus robot</span> bovenaan.</li>
+      <li class="b">Uit <span class="ui">Radio</span>: sleep <span class="blk">wanneer de radio ontvangt receivedString</span> naar het werkveld. Er zijn drie blokken die erop lijken. Neem die met <strong>receivedString</strong>.</li>
+      <li class="b">Uit <span class="ui">Logisch</span>: sleep het blok <span class="blk">als waar dan … anders</span> in het roze blok.</li>
+      <li class="b">Uit <span class="ui">Logisch</span>, onder <strong>Vergelijking</strong>: sleep het blok met de twee tekstvakjes <span class="blk">" " = " "</span> op het woord <span class="blk">waar</span>.</li>
+      <li class="b">Sleep het rode <span class="blk">receivedString</span> uit de bovenkant van het roze blok naar het eerste vakje.</li>
+      <li class="b">Typ in het tweede vakje <span class="typ">vooruit</span>. De aanhalingstekens staan er al.</li>
+      <li class="b">Sleep uit <span class="ui">Maqueen Plus V2&amp;V3</span> het blok <span class="blk">stel linker motor in op richting vooruit en snelheid 0</span> in de opening onder <span class="blk">als</span>. Kies <span class="ui">beide motoren</span> en maak van de 0 een <span class="typ">70</span>.</li>
+      <li class="b">Sleep <span class="blk">stop linker motor</span> in de opening onder <span class="blk">anders</span>. Kies <span class="ui">beide motoren</span>.</li>
       <li>Klik op <span class="ui">Downloaden</span>. Het lampje naast de USB-stekker knippert even. Daarna staat de smiley er weer. Knipperde het lampje niet? Klik dan opnieuw op <span class="ui">Downloaden</span>.</li>
     </ol>
   </div>
@@ -650,9 +641,9 @@
   <div class="step"><span class="n">4</span><h3>Maak het programma af: links en rechts</h3><span class="min">10 min</span></div>
   <ol class="do">
     <li>Steek de kabel weer in de <strong>robot</strong>. Ga naar het tabblad van MakeCode. Staat onderaan, naast <span class="ui">Downloaden</span>, de naam <strong>ai-robot</strong>? Zo niet: klik op het huisje en klik bij <strong>Mijn projecten</strong> op <strong>ai-robot</strong>.</li>
-    <li>Klik op het plusje (+) linksonder in het blok <span class="blk">als</span>. Er komt een stuk <span class="blk">anders als</span> bij. Klik nog een keer op het plusje.</li>
-    <li>Kijk naar het plaatje van het hele programma. Het staat onder deze stappen, of bovenaan de volgende bladzijde. Doe bij elk nieuw stuk hetzelfde als bij <span class="typ">vooruit</span>: sleep het vergelijkingsblok erin, sleep <span class="blk">receivedString</span> naar het eerste vakje en typ in het tweede vakje <span class="typ">links</span>. Bij het andere stuk typ je <span class="typ">rechts</span>.</li>
-    <li>Zet de motorblokken eronder. Voor <strong>links</strong> staat de linkermotor stil en draait de rechtermotor. Voor <strong>rechts</strong> is het andersom.</li>
+    <li class="b">Klik op het plusje (+) linksonder in het blok <span class="blk">als</span>. Er komt een stuk <span class="blk">anders als</span> bij. Klik nog een keer op het plusje.</li>
+    <li class="b">Kijk naar het plaatje van het hele programma. Het staat onder deze stappen, of bovenaan de volgende bladzijde. Doe bij elk nieuw stuk hetzelfde als bij <span class="typ">vooruit</span>: sleep het vergelijkingsblok erin, sleep <span class="blk">receivedString</span> naar het eerste vakje en typ in het tweede vakje <span class="typ">links</span>. Bij het andere stuk typ je <span class="typ">rechts</span>.</li>
+    <li class="b">Zet de motorblokken eronder. Voor <strong>links</strong> staat de linkermotor stil en draait de rechtermotor. Voor <strong>rechts</strong> is het andersom.</li>
     <li>Klik op <span class="ui">Downloaden</span>.</li>
     <li>Steek de kabel weer in de <strong>zender</strong>. Ga naar het tabblad van de AI-afstandsbediening en klik opnieuw op <span class="ui">Verbind met micro:bit</span>.</li>
     <li>Zet de robot op de grond en test alle vier de commando’s.</li>
@@ -846,8 +837,8 @@
     <li>Steek de USB-kabel in de micro:bit van de <strong>robot</strong>.</li>
     <li>Ga naar <span class="url">makecode.microbit.org</span> en maak een nieuw project. Noem het <span class="typ">camera</span>.</li>
     <li>Voeg twee uitbreidingen toe: <span class="ui">maqueenPlusV2</span> zoals in les 1, en de camera. Plak voor de camera deze link in het zoekvak: <span class="typ">https://github.com/DFRobot/pxt-DFRobot_HuskyLensV2</span> De uitbreiding heet <strong>huskylens2</strong>.</li>
-    <li>Maak een variabele <span class="typ">kaart</span>. Daar bewaar je het nummer van de kaart in.</li>
-    <li>Bouw dit programma na. De aanwijzingen staan eronder.</li>
+    <li class="b">Maak een variabele <span class="typ">kaart</span>. Daar bewaar je het nummer van de kaart in.</li>
+    <li class="b">Bouw dit programma na. De aanwijzingen staan eronder.</li>
   </ol>
   <figure class="blocks"><div class="pb">
     <div class="ev">bij opstarten</div>
@@ -867,13 +858,13 @@
     <div class="lg in">alle motoren stop, stel kaart in op 4</div>
   </div><figcaption>Zo ziet je programma er ongeveer uit. De motorblokken zijn dezelfde als in les 1 en 4.</figcaption></figure>
   <ol class="do" start="6" style="counter-reset: do 5">
-    <li>Zet in <span class="blk">bij opstarten</span> het Maqueen-startblok en het startblok van de camera, de blok <span class="blk">switch algorithm</span> met <span class="ui">self learning classification</span> en de smiley. Dit begint de camera.</li>
-    <li>Zet in <span class="blk">de hele tijd</span> eerst <span class="blk">get self learning classification result</span>. Dat vraagt de camera wat hij ziet.</li>
-    <li>Zet daaronder <span class="blk">als self learning classification detected? dan</span>. Dat is waar als de camera een kaart ziet.</li>
-    <li>Zet daarin <span class="blk">stel kaart in op</span> en kies <span class="blk">self learning classification Id</span>.</li>
-    <li>Maak met <span class="blk">als … anders als</span> vier keuzes: ID 1 = beide motoren vooruit, ID 2 = alleen de rechtermotor, ID 3 = alleen de linkermotor, anders = stop. Gebruik dezelfde snelheid als in les 4.</li>
-    <li>Zet de motorblokken uit <span class="ui">Maqueen Plus V2&amp;V3</span>. Gebruik <span class="blk">beide motoren</span>, <span class="blk">linker motor</span> en <span class="blk">rechter motor</span> net als in les 4.</li>
-    <li>Maak een apart blok <span class="blk">wanneer knop B wordt ingedrukt</span> met <span class="blk">stop beide motoren</span>. Dat is je noodstop.</li>
+    <li class="b">Zet in <span class="blk">bij opstarten</span> het Maqueen-startblok en het startblok van de camera, de blok <span class="blk">switch algorithm</span> met <span class="ui">self learning classification</span> en de smiley. Dit begint de camera.</li>
+    <li class="b">Zet in <span class="blk">de hele tijd</span> eerst <span class="blk">get self learning classification result</span>. Dat vraagt de camera wat hij ziet.</li>
+    <li class="b">Zet daaronder <span class="blk">als self learning classification detected? dan</span>. Dat is waar als de camera een kaart ziet.</li>
+    <li class="b">Zet daarin <span class="blk">stel kaart in op</span> en kies <span class="blk">self learning classification Id</span>.</li>
+    <li class="b">Maak met <span class="blk">als … anders als</span> vier keuzes: ID 1 = beide motoren vooruit, ID 2 = alleen de rechtermotor, ID 3 = alleen de linkermotor, anders = stop. Gebruik dezelfde snelheid als in les 4.</li>
+    <li class="b">Zet de motorblokken uit <span class="ui">Maqueen Plus V2&amp;V3</span>. Gebruik <span class="blk">beide motoren</span>, <span class="blk">linker motor</span> en <span class="blk">rechter motor</span> net als in les 4.</li>
+    <li class="b">Maak een apart blok <span class="blk">wanneer knop B wordt ingedrukt</span> met <span class="blk">stop beide motoren</span>. Dat is je noodstop.</li>
     <li>Klik op <span class="ui">Downloaden</span>.</li>
   </ol>
 

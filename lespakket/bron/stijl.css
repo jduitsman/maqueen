@@ -86,7 +86,15 @@ strong { font-weight: 700; }
 ol.do { list-style: none; padding: 0; counter-reset: do; margin-bottom: 3mm; }
 ol.do > li { counter-increment: do; position: relative; padding-left: 8mm; margin-bottom: 1.4mm; break-inside: avoid; }
 ol.do > li::before { content: counter(do); position: absolute; left: 0; top: .2mm; width: 5.6mm; height: 5.6mm; border-radius: 1.5mm; background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 9.5pt; display: grid; place-items: center; }
+ol.do > li:not(.b)::before { border-radius: 50%; width: 5.6mm; height: 5.6mm; background: var(--accent-soft); color: var(--accent); }
+ol.do > li.b { background: #e8f1ff; border-radius: 1.5mm; padding: .25mm 1.5mm .25mm 8.6mm; margin-left: -.6mm; margin-right: -1mm; margin-bottom: 1mm; }
+ol.do > li.b::before { left: .6mm; top: .5mm; border-radius: .8mm; background: #3b82f6; color: #fff; }
 ol.do ul { margin: 1mm 0 0; }
+.legenda { display: flex; gap: 6mm; margin: 1mm 0 3mm; font-size: 9.5pt; }
+.legenda > div { flex: 1; display: flex; align-items: flex-start; gap: 2.5mm; }
+.legenda .mk { flex: none; width: 5.6mm; height: 5.6mm; display: grid; place-items: center; font-weight: 800; font-size: 9.5pt; }
+.legenda .mk.do { border-radius: 50%; background: #ece7df; color: #444; }
+.legenda .mk.bw { border-radius: .8mm; background: #3b82f6; color: #fff; }
 
 /* knoppen op het scherm en namen van blokken */
 .ui { font-weight: 700; background: var(--soft); border: 1px solid var(--line); border-radius: 1.4mm; padding: 0 1.3mm; white-space: nowrap; }
