@@ -9,7 +9,7 @@
 
 <!-- ============================ VOORBLAD ============================ -->
 <section class="sheet cover l1">
-  <div class="kicker">Technologie · brugklas · 5 lessen en een extra les</div>
+  <div class="kicker">Technologie · brugklas · 5 lessen</div>
   <h1>AI-robot</h1>
   <p class="lead">Je leert een computer kaarten herkennen. Daarna rijdt je robot op wat de camera ziet.</p>
 
@@ -43,7 +43,6 @@
     <div class="tile lpijl"><span>Les 3</span><b>Laat je AI pijlen tonen</b><em>Je micro:bit toont een pijl bij elke kaart.</em></div>
     <div class="tile l3"><span>Les 4</span><b>Koppel je AI aan de robot</b><em>Je robot rijdt op wat de camera ziet.</em></div>
     <div class="tile l4"><span>Les 5</span><b>Test, verbeter en laat zien</b><em>Je onderzoekt wanneer je AI fouten maakt.</em></div>
-    <div class="tile lcam"><span>Extra les 6</span><b>Laat je robot zelf kijken</b><em>De camera op de robot herkent je kaarten.</em></div>
   </div>
 
   <div class="fields">
@@ -89,7 +88,6 @@
     <tr class="lpijl"><td><span class="dot"></span>Les 3</td><td>Laat je AI pijlen tonen</td><td>je AI laten praten met een micro:bit</td></tr>
     <tr class="l3"><td><span class="dot"></span>Les 4</td><td>Koppel je AI aan de robot</td><td>je robot besturen met kaarten</td></tr>
     <tr class="l4"><td><span class="dot"></span>Les 5</td><td>Test, verbeter en laat zien</td><td>uitleggen waarom een AI fouten maakt</td></tr>
-    <tr class="lcam"><td><span class="dot"></span>Les 6</td><td>Laat je robot zelf kijken (extra)</td><td>de AI-camera op de robot gebruiken</td></tr>
   </table>
   <p class="small">Een les duurt 50 minuten. Ben je in een les niet klaar? Dan ga je de volgende les eerst verder waar je was. Les 5 heeft daar ruimte voor.</p>
 
@@ -793,143 +791,6 @@
     </ul>
   </div>
 
-</section>
-
-<section class="sheet start lcam">
-  <div class="lesson-head">
-    <div><div class="nr">Extra les 6</div><h2>Laat je robot zelf kijken</h2></div>
-    <div class="time">50 minuten</div>
-  </div>
-  <div class="goal">
-    <div><h4>Na deze les kun je</h4><ul><li>een AI-camera op de robot gebruiken</li><li>de camera je kaarten laten leren</li><li>de AI van de camera vergelijken met je Teachable Machine-AI</li></ul></div>
-    <div><h4>Dit heb je nodig</h4><ul><li>Maqueen met de HuskyLens 2-camera erop</li><li>USB-kabel en laptop</li><li>de vier kaarten en wat tape of boeken</li><li>de robot, <strong>zonder</strong> losse micro:bit</li></ul></div>
-  </div>
-
-  <div class="box how">
-    <h4>Zo werkt het</h4>
-    <p>Tot nu toe zat je AI op de <strong>laptop</strong>. De camera van de laptop keek, en de laptop stuurde een commando naar de robot. Nu zit de AI <strong>op de robot zelf</strong>: de camera van de robot kijkt en herkent de kaarten, en de micro:bit in de robot rijdt.</p>
-    <p>De camera leert anders dan Teachable Machine. Je trainde niet in een browser met een knop, maar je <strong>laat de camera de kaart zien</strong> en drukt op een knop. Daarna herkent de camera de kaart zelf. Je hebt geen laptop, geen zender en geen radio meer nodig.</p>
-  </div>
-
-  <div class="step"><span class="n">1</span><h3>Leer de camera je kaarten</h3><span class="min">12 min</span></div>
-  <ol class="do">
-    <li>Zet de camera aan, of vraag je docent of hij al aanstaat. Wacht tot het beginscherm er is.</li>
-    <li>Veeg over het scherm en kies de functie <span class="ui">Self-Learning Classification</span>. Dat is de functie waarmee je zelf kaarten leert.</li>
-    <li>Houd de kaart <strong>vooruit</strong> voor de camera, zo dat hij in het oranje kader past.</li>
-    <li>Druk op de <strong>Button-A</strong> boven op de camera. De camera leert de kaart en geeft hem <strong>ID1</strong>. Wil je dat het beter lukt? Houd de knop ingedrukt en beweeg de camera langzaam: iets schuin, dichterbij en verder weg.</li>
-    <li>Leer nu op dezelfde manier de kaart <strong>links</strong> (ID2), de kaart <strong>rechts</strong> (ID3) en de kaart <strong>stop</strong> (ID4). Doe het in deze volgorde.</li>
-    <li>Houd elke kaart nog een keer voor de camera. Staat er het goede ID op het scherm?</li>
-  </ol>
-  <div class="box warn">
-    <h4>Let op: de volgorde bepaalt het nummer</h4>
-    <p>De camera geeft de kaarten het nummer van de volgorde waarin je ze leerde. Dus eerst vooruit, dan links, dan rechts, dan stop. Leerde je ze door elkaar? Tik dan op <span class="ui">Forget ID</span> en begin opnieuw.</p>
-  </div>
-
-  <div class="box how">
-    <h4>Zo werkt het</h4>
-    <p>Een ID is een nummer dat de camera aan een kaart geeft. Je robot kijkt straks niet naar het woord, maar naar het nummer: ID1 = vooruit, ID2 = links, ID3 = rechts, ID4 = stop.</p>
-  </div>
-</section>
-
-<section class="sheet lcam">
-  <div class="step"><span class="n">2</span><h3>Programmeer de robot</h3><span class="min">15 min</span></div>
-  <ol class="do">
-    <li>Steek de USB-kabel in de micro:bit van de <strong>robot</strong>.</li>
-    <li>Ga naar <span class="url">makecode.microbit.org</span> en maak een nieuw project. Noem het <span class="typ">camera</span>.</li>
-    <li>Voeg twee uitbreidingen toe: <span class="ui">maqueenPlusV2</span> zoals in les 1, en de camera. Plak voor de camera deze link in het zoekvak: <span class="typ">https://github.com/DFRobot/pxt-DFRobot_HuskyLensV2</span> De uitbreiding heet <strong>huskylens2</strong>.</li>
-    <li class="b">Maak een variabele <span class="typ">kaart</span>. Daar bewaar je het nummer van de kaart in.</li>
-    <li class="b">Bouw dit programma na. De aanwijzingen staan eronder.</li>
-  </ol>
-  <figure class="blocks"><div class="pb">
-    <div class="ev">bij opstarten</div>
-    <div class="va in">initialiseer de Maqueen Plus robot</div>
-    <div class="va in">huskylens2 initialize via I2C until success</div>
-    <div class="va in">huskylens2 switch algorithm: self learning classification</div>
-    <div class="ba in">toon pictogram (smiley)</div>
-    <div class="ev">de hele tijd</div>
-    <div class="sr in">get self learning classification result</div>
-    <div class="lg in">als self learning classification detected? dan</div>
-    <div class="va in" style="margin-left:10mm">stel kaart in op self learning classification Id</div>
-    <div class="lg in">als kaart = 1 dan: beide motoren vooruit (70)</div>
-    <div class="lg in">anders als kaart = 2 dan: linkermotor stop, rechtermotor vooruit (70)</div>
-    <div class="lg in">anders als kaart = 3 dan: linkermotor vooruit (70), rechtermotor stop</div>
-    <div class="lg in">anders: beide motoren stop</div>
-    <div class="ev">als knop B wordt ingedrukt</div>
-    <div class="lg in">alle motoren stop, stel kaart in op 4</div>
-  </div><figcaption>Zo ziet je programma er ongeveer uit. De motorblokken zijn dezelfde als in les 1 en 4.</figcaption></figure>
-  <ol class="do" start="6" style="counter-reset: do 5">
-    <li class="b">Zet in <span class="blk">bij opstarten</span> het Maqueen-startblok en het startblok van de camera, de blok <span class="blk">switch algorithm</span> met <span class="ui">self learning classification</span> en de smiley. Dit begint de camera.</li>
-    <li class="b">Zet in <span class="blk">de hele tijd</span> eerst <span class="blk">get self learning classification result</span>. Dat vraagt de camera wat hij ziet.</li>
-    <li class="b">Zet daaronder <span class="blk">als self learning classification detected? dan</span>. Dat is waar als de camera een kaart ziet.</li>
-    <li class="b">Zet daarin <span class="blk">stel kaart in op</span> en kies <span class="blk">self learning classification Id</span>.</li>
-    <li class="b">Maak met <span class="blk">als … anders als</span> vier keuzes: ID 1 = beide motoren vooruit, ID 2 = alleen de rechtermotor, ID 3 = alleen de linkermotor, anders = stop. Gebruik dezelfde snelheid als in les 4.</li>
-    <li class="b">Zet de motorblokken uit <span class="ui">Maqueen Plus V2&amp;V3</span>. Gebruik <span class="blk">beide motoren</span>, <span class="blk">linker motor</span> en <span class="blk">rechter motor</span> net als in les 4.</li>
-    <li class="b">Maak een apart blok <span class="blk">wanneer knop B wordt ingedrukt</span> met <span class="blk">stop beide motoren</span>. Dat is je noodstop.</li>
-    <li>Klik op <span class="ui">Downloaden</span>.</li>
-  </ol>
-
-  <div class="box how">
-    <h4>Zo werkt het</h4>
-    <p>De camera vertelt de micro:bit welk nummer hij ziet. De micro:bit kijkt: is het 1, dan vooruit. Is het 2, dan draait alleen de rechtermotor, dus de robot gaat naar links. Ziet de camera niets? Dan blijft de robot doen wat hij deed. Wil je dat hij dan stopt? Pas het programma aan.</p>
-  </div>
-  <div class="box help">
-    <h4>Vastgelopen?</h4>
-    <dl class="fix">
-      <dt>De robot doet niets.</dt><dd>Staan beide startblokken (de Maqueen en de camera) in <span class="blk">bij opstarten</span>? Staat de camera aan, en zit de kabel van de camera goed vast? Staat de schakelaar op ON?</dd>
-      <dt>De camera ziet de kaart niet.</dt><dd>Houd de kaart rechtop, recht voor de camera, en niet te dichtbij. Zorg voor goed licht. Staat de camera nog in <span class="ui">Self-Learning Classification</span>?</dd>
-      <dt>De robot doet het verkeerde bij een kaart.</dt><dd>Kijk welk ID de camera bij die kaart laat zien. Klopt het niet met je programma? Leer de kaarten dan opnieuw in de goede volgorde.</dd>
-      <dt>De uitbreiding van de camera laadt niet.</dt><dd>Vraag je docent. Soms moet je de link als project importeren.</dd>
-    </dl>
-  </div>
-
-  <div class="step"><span class="n">3</span><h3>Rij het parcours</h3><span class="min">15 min</span></div>
-  <ol class="do">
-    <li>Leg op de grond een baan van ongeveer 30 cm breed, net als in les 5. Zet de kaarten <strong>rechtop</strong>, bijvoorbeeld tegen een boek of in een stukje klei, aan het begin en bij elke bocht. Zo ziet de camera ze recht voor zich.</li>
-    <li>Zet de robot aan het begin. Zet de schakelaar op <span class="ui">ON</span>. Houd een hand bij knop B voor de noodstop.</li>
-    <li>De robot rijdt zelf. Welke kaart de camera ziet, bepaalt wat hij doet.</li>
-    <li>Rijd het parcours drie keer. Vul de tabel in.</li>
-  </ol>
-  <div class="box write">
-    <h4>Schrijf op</h4>
-    <p><strong>14.</strong> Onze drie ritten met de camera. Gehaald betekent: de robot komt bij het eind zonder een rand te raken.</p>
-    <table class="fill">
-      <tr><th style="width:12%">Rit</th><th style="width:18%">Gehaald?</th><th>Wat ging er mis, en bij welke kaart?</th></tr>
-      <tr><td>1</td><td></td><td></td></tr>
-      <tr><td>2</td><td></td><td></td></tr>
-      <tr><td>3</td><td></td><td></td></tr>
-    </table>
-  </div>
-</section>
-
-<section class="sheet lcam">
-  <div class="box write">
-    <h4>Schrijf op</h4>
-    <p><strong>15.</strong> Vergelijk de twee AI’s die je gebruikte: Teachable Machine op de laptop (les 4 en 5) en de camera op de robot (deze les). Vul de tabel in.</p>
-    <table class="fill">
-      <tr><th style="width:32%"></th><th>Teachable Machine</th><th>AI-camera</th></tr>
-      <tr><td style="height:12mm"><strong>Hoe leerde de AI de kaarten?</strong></td><td></td><td></td></tr>
-      <tr><td style="height:12mm"><strong>Waar zit de AI?</strong></td><td></td><td></td></tr>
-      <tr><td style="height:12mm"><strong>Wat heb je nodig om te rijden?</strong></td><td></td><td></td></tr>
-      <tr><td style="height:12mm"><strong>Wat ging beter?</strong></td><td></td><td></td></tr>
-    </table>
-    <p><strong>16.</strong> Waar maakte de camera fouten? Wat denk je dat de oorzaak was? Denk aan licht, afstand of de hoek van de kaart.</p>
-    <div class="lines"><i></i><i></i><i></i></div>
-  </div>
-
-  <div class="box doe plus">
-    <h4><span>★ Tijd over? Extra opdracht</span><span class="gedaan">☐ gedaan</span></h4>
-    <p>Laat de robot stoppen als de camera geen kaart ziet. Leer de camera ook een vijfde kaart, bijvoorbeeld “achteruit”, en laat de robot daarop achteruit rijden. Gebruik uit <span class="ui">Maqueen Plus V2&amp;V3</span> de richting <span class="blk">achteruit</span>.</p>
-  </div>
-
-  <div class="box check">
-    <h4>Klaar met les 6?</h4>
-    <ul class="tick">
-      <li>De camera heeft alle vier de kaarten geleerd en toont het goede ID.</li>
-      <li>Onze robot rijdt zelf het parcours en volgt de kaarten.</li>
-      <li>We weten wat het verschil is tussen de AI op de laptop en de AI in de camera.</li>
-      <li>De schakelaar van de robot staat weer op OFF.</li>
-    </ul>
-  </div>
 </section>
 
 <!-- ============================ HULP ============================ -->

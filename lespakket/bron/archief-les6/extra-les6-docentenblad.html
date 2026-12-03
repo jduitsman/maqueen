@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>AI-robot – docentenhandleiding</title>
+<link rel="stylesheet" href="../stijl.css">
+<style>
+  h2.plain { margin-top: 7mm; }
+  h2.plain:first-of-type { margin-top: 0; }
+  .lead { font-size: 12pt; color: var(--muted); margin-bottom: 5mm; max-width: 160mm; }
+  td, th { font-size: 9.6pt; }
+  .kicker { font-size: 9.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 2mm; }
+  h1 { font-size: 26pt; letter-spacing: -.01em; margin-bottom: 3mm; }
+  /* lange tabellen mogen over twee bladzijden lopen, een rij blijft heel */
+  table { break-inside: auto; }
+  tr { break-inside: avoid; }
+  .flow3 { grid-template-columns: 1fr auto 1fr auto 1fr; max-width: 130mm; }
+</style>
+</head>
+<body>
+<section class="sheet">
+  <h2 class="plain">Extra les 6: de camera (HuskyLens 2)</h2>
+  <ul class="tick">
+    <li><strong>Wat het is.</strong> De HuskyLens 2 draait de AI zelf. Leerlingen leren de camera de kaarten met de functie <em>Self-Learning Classification</em>: kaart in het oranje kader, Button-A indrukken. De eerste kaart krijgt ID1, de tweede ID2, enzovoort. Het Teachable Machine-model wordt hierbij <strong>niet</strong> gebruikt: de camera kan zo’n model niet importeren (alleen YOLOv8n- en YOLO11n-modellen via het installatiepakket van DFRobot).</li>
+    <li><strong>Aansluiten.</strong> De camera praat via I2C met de micro:bit (adres 0x50, de Maqueen Plus V2 gebruikt 0x10). Controleer vooraf in de wiki van DFRobot (Hardware Setup, “Compatible Controllers” en “Power Board Wiring Guide”) hoe je de camera op de I2C-poort van de Maqueen Plus V2.1 aansluit en waar hij zijn stroom vandaan haalt. Ik heb de aansluiting niet kunnen controleren.</li>
+    <li><strong>MakeCode.</strong> De uitbreiding heet <span class="blk">huskylens2</span> en staat op <span class="blk">https://github.com/DFRobot/pxt-DFRobot_HuskyLensV2</span>. Werkt het toevoegen als uitbreiding niet, importeer de link dan als project. Meldingen over te weinig geheugen kunnen voorkomen als je de uitbreiding combineert met <span class="blk">maqueenPlusV2</span>, vooral met een nieuwe camera-firmware. Test dit vooraf met één set. DFRobot noemt versie 1.1.6 van de uitbreiding, de nieuwste in de repository is 1.2.0.</li>
+    <li><strong>Kaarten.</strong> Zet de kaarten rechtop op het parcours (tegen een boek of in klei). De camera kijkt vooruit. Kaarten plat op de grond zijn voor de camera schuin en worden slecht herkend. De kaarten met een eigen kleur zijn hier juist prettig: de camera leert vorm en kleur samen.</li>
+    <li><strong>Voordoen.</strong> Leer de camera één keer de kaarten in de goede volgorde en laat zien dat de ID’s op het scherm kloppen. Dat scheelt veel gezoek bij de teams.</li>
+  </ul>
+  <h3 class="plain">Les 6: robot met camera (HuskyLens 2)</h3>
+<pre>let kaart = 0
+input.onButtonPressed(Button.B, function () {
+    maqueenPlusV2.controlMotorStop(maqueenPlusV2.MyEnumMotor.AllMotor)
+    kaart = 4
+})
+maqueenPlusV2.I2CInit()
+huskylens2.I2CInit()
+huskylens2.switchAlgorithm(huskylens2.Algorithm.AlgorithmSelfLearningClassification)
+basic.showIcon(IconNames.Happy)
+basic.forever(function () {
+    huskylens2.getResultSelfLearningClassification()
+    if (huskylens2.availableSelfLearningClassification()) {
+        kaart = huskylens2.cachedSelfLearningClassificationResult(huskylens2.SelfLearningClassificationProperty.Id)
+        if (kaart == 1) {
+            maqueenPlusV2.controlMotor(maqueenPlusV2.MyEnumMotor.AllMotor, maqueenPlusV2.MyEnumDir.Forward, 70)
+        } else if (kaart == 2) {
+            maqueenPlusV2.controlMotorStop(maqueenPlusV2.MyEnumMotor.LeftMotor)
+            maqueenPlusV2.controlMotor(maqueenPlusV2.MyEnumMotor.RightMotor, maqueenPlusV2.MyEnumDir.Forward, 70)
+        } else if (kaart == 3) {
+            maqueenPlusV2.controlMotor(maqueenPlusV2.MyEnumMotor.LeftMotor, maqueenPlusV2.MyEnumDir.Forward, 70)
+            maqueenPlusV2.controlMotorStop(maqueenPlusV2.MyEnumMotor.RightMotor)
+        } else {
+            maqueenPlusV2.controlMotorStop(maqueenPlusV2.MyEnumMotor.AllMotor)
+        }
+    }
+})</pre>
+  <p>Gebaseerd op de broncode van de uitbreiding (<span class="blk">huskylens2</span> versie 1.2.0). Niet in de editor of op echte hardware getest. De waarde van <span class="blk">cachedSelfLearningClassificationResult</span> is van het type <em>any</em>. Geeft MakeCode daar een foutmelding op, zet dan de vergelijking direct in het <em>als</em>-blok.</p>
+
+
+<h2 class="plain">Gegevens die uit de handleiding zijn gehaald</h2>
+<table>
+    <tr><td>HuskyLens 2 (alleen extra les 6)</td><td>Eén camera per robot, met de bijbehorende kabel. Zie “Extra les 6: de camera” hieronder voor aansluiten, instellen en kans op problemen.</td></tr>
+    <tr class="lcam"><td><strong>6</strong></td><td>Extra: de camera leert de vier kaarten (Self-Learning Classification, Button-A), een programma met de huskylens2-uitbreiding laat de robot zelf de kaarten volgen. Parcours rijden en vergelijken met Teachable Machine.</td><td>Dit is een extra les voor teams die klaar zijn, of voor als je de camera’s hebt. Alleen de robot met camera is nodig, geen zender of laptop-AI. De kaarten moeten <strong>rechtop</strong> staan, anders ziet de camera ze schuin. Het ID hangt af van de volgorde waarin de camera de kaarten leerde. Staat het fout: Forget ID en opnieuw leren.</td></tr>
+    <tr><td>14</td><td>Eigen ritten. Let op of de leerling noemt bij welke kaart het misging.</td></tr>
+    <tr><td>15</td><td>Teachable Machine: leerlingen nemen voorbeelden op in de browser en trainen een model; de AI draait op de laptop, de robot krijgt het woord via USB en radio. Camera: de kaart wordt met een knop geleerd, de AI draait in de camera zelf en de robot rijdt zonder laptop. Beter: de camera hoeft geen laptop, Teachable Machine laat de balken met zekerheid zien en traint met veel meer voorbeelden.</td></tr>
+    <tr><td>16</td><td>Een concrete oorzaak: licht, afstand, hoek van de kaart, een kaart die schuin staat, of de kaarten in de verkeerde volgorde geleerd. Goed is elk antwoord dat de fout aan de voorbeelden of de omstandigheden koppelt.</td></tr>
+</table>
+</section>
+</body>
+</html>
