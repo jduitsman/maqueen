@@ -290,7 +290,7 @@
     <h4>Zo werkt het</h4>
     <p>In les 1 heb je de robot <strong>geprogrammeerd</strong>. Jij bedacht elke stap en de robot deed precies wat jij zei.</p>
     <p>Een AI werkt anders. Je laat hem heel veel <strong>voorbeelden</strong> zien en zegt erbij wat het is. De AI zoekt zelf uit waaraan hij het kan herkennen. Dat heet <strong>trainen</strong>. Wat je daarna hebt, heet een <strong>model</strong>.</p>
-    <p>Elk ding dat je AI moet herkennen heet een <strong>klasse</strong>. Jouw AI krijgt vier klassen: vooruit, links, rechts en stop.</p>
+    <p>Elk ding dat je AI moet herkennen heet een <strong>klasse</strong>. Jouw AI krijgt vijf klassen: <strong>neutraal</strong> (geen kaart in beeld), vooruit, links, rechts en stop.</p>
   </div>
 
   <div class="step"><span class="n">1</span><h3>Pak je kaarten</h3><span class="min">2 min</span></div>
@@ -300,16 +300,15 @@
     <li>Houd een kaart altijd rechtop, met het woord onderaan, zodat de pijl de goede kant op wijst.</li>
   </ol>
 
-  <div class="step"><span class="n">2</span><h3>Open Teachable Machine en maak vier klassen</h3><span class="min">6 min</span></div>
+  <div class="step"><span class="n">2</span><h3>Open Teachable Machine en maak vijf klassen</h3><span class="min">6 min</span></div>
   <ol class="do">
     <li>Ga naar <span class="url">https://teachablemachine.withgoogle.com/</span></li>
     <li>Klik op <span class="ui">Aan de slag</span>.</li>
     <li>Kies <span class="ui">Projectafbeelding</span>.</li>
     <li>Is de pagina in het Engels? Kies helemaal rechtsonder in het lijstje <span class="ui">Nederlands</span>.</li>
-    <li>Zie je een blauw vakje met uitleg? Sluit het met het kruisje. Je ziet <strong>Class 1</strong> en <strong>Class 2</strong>. Klik op het potloodje naast <strong>Class 1</strong>. Typ <span class="typ">vooruit</span> en druk op Enter.</li>
-    <li>Noem <strong>Class 2</strong> op dezelfde manier <span class="typ">links</span>.</li>
-    <li>Klik onderaan op <span class="ui">Een klasse toevoegen</span>. Noem die <span class="typ">rechts</span>.</li>
-    <li>Voeg nog een klasse toe. Noem die <span class="typ">stop</span>.</li>
+    <li>Zie je een blauw vakje met uitleg? Sluit het met het kruisje. Je ziet <strong>Class 1</strong> en <strong>Class 2</strong>. Klik op het potloodje naast <strong>Class 1</strong>. Typ <span class="typ">neutraal</span> en druk op Enter.</li>
+    <li>Noem <strong>Class 2</strong> op dezelfde manier <span class="typ">vooruit</span>.</li>
+    <li>Klik onderaan op <span class="ui">Een klasse toevoegen</span>. Noem die <span class="typ">links</span>. Voeg zo nog twee klassen toe: <span class="typ">rechts</span> en <span class="typ">stop</span>.</li>
   </ol>
   <div class="tmrij">
     <figure><img src="afbeeldingen/tm-1-startpagina.png" alt="Startpagina van Teachable Machine"><figcaption><b>1.</b> Klik op <i>Aan de slag</i></figcaption></figure>
@@ -318,13 +317,14 @@
   </div>
   <div class="box warn">
     <h4>Let op</h4>
-    <p>Typ de namen precies zo: alleen kleine letters, zonder spaties. Je micro:bit en je robot zoeken in les 3 en 4 naar precies deze woorden.</p>
+    <p>Typ de namen precies zo: alleen kleine letters, zonder spaties. Je micro:bit en je robot zoeken in les 3 en 4 naar precies deze woorden. <strong>Neutraal</strong> betekent: geen kaart in beeld. Dan blijft de robot staan.</p>
   </div>
 
   <div class="step"><span class="n">3</span><h3>Verzamel voorbeelden</h3><span class="min">10 min</span></div>
   <ol class="do">
-    <li>Klik bij <strong>vooruit</strong> op <span class="ui">Webcam</span>. Vraagt de browser of de camera gebruikt mag worden? Klik op <span class="ui">Toestaan</span>.</li>
-    <li>De een houdt de kaart met de pijl omhoog voor de camera.</li>
+    <li>Klik bij <strong>neutraal</strong> op <span class="ui">Webcam</span>. Vraagt de browser of de camera gebruikt mag worden? Klik op <span class="ui">Toestaan</span>.</li>
+    <li>Zorg dat alleen <strong>jouw gezicht</strong> in beeld is, <strong>zonder kaart</strong>. Houd de blauwe knop <span class="ui">Ingedrukt houden om op te nemen</span> ingedrukt tot er ongeveer <strong>100</strong> plaatjes zijn. Beweeg intussen een beetje: hoofd schuin, dichterbij, verder weg. Zo leert je AI: geen kaart betekent niets doen.</li>
+    <li>Klik nu bij <strong>vooruit</strong> op <span class="ui">Webcam</span>. De een houdt de kaart met de pijl omhoog voor de camera.</li>
     <li>De ander drukt op de blauwe knop <span class="ui">Ingedrukt houden om op te nemen</span> en laat niet los. Beweeg de kaart intussen langzaam: dichterbij, verder weg, een beetje schuin, naar links en naar rechts in beeld.</li>
     <li>Laat de knop los als het getal boven de plaatjes ongeveer <strong>100</strong> is.</li>
     <li>Doe hetzelfde bij <strong>links</strong>, bij <strong>rechts</strong> en bij <strong>stop</strong>, steeds met de goede kaart.</li>
@@ -333,7 +333,7 @@
 </section>
 
 <section class="sheet l2">
-  <figure class="shot"><img src="afbeeldingen/tm-opnemen.png" alt="Voorbeelden opnemen in Teachable Machine" style="width:138mm"><figcaption>Zo ziet opnemen eruit. Bij jou staat in het groene vlak je eigen camerabeeld. Rechts ernaast komen je voorbeelden te staan.</figcaption></figure>
+  <figure class="shot"><img src="afbeeldingen/tm-opnemen.png" alt="Voorbeelden opnemen in Teachable Machine" style="width:138mm"><figcaption>Zo ziet opnemen eruit. Bij jou staat in het grote vlak links je eigen camerabeeld. Rechts ernaast komen je voorbeelden te staan.</figcaption></figure>
 
   <div class="box how">
     <h4>Zo werkt het</h4>
@@ -355,17 +355,18 @@
 
   <div class="step"><span class="n">5</span><h3>Test je AI</h3><span class="min">10 min</span></div>
   <p>Rechts staat nu <span class="ui">Voorbeeld bekijken</span>. Daaronder zie je het camerabeeld en bij <strong>Uitvoer</strong> een balk per klasse. De balk laat zien hoe zeker je AI is, in procenten.</p>
-  <figure class="shot"><img src="afbeeldingen/tm-getraind.png" alt="Het getrainde model testen" style="width:120mm"><figcaption>Rechtsonder bij <strong>Uitvoer</strong>: deze AI is 100% zeker dat hij “vooruit” ziet. Bij jou staat in het camerabeeld jouw eigen kaart.</figcaption></figure>
+  <figure class="shot"><img src="afbeeldingen/tm-getraind.png" alt="Het getrainde model testen" style="width:116mm"><figcaption>Rechtsonder bij <strong>Uitvoer</strong>: deze AI is 100% zeker dat hij “vooruit” ziet. Bij jou staat in het camerabeeld jouw eigen kaart.</figcaption></figure>
 
   <div class="box write">
     <h4>Schrijf op</h4>
-    <p><strong>3.</strong> Doe deze zes tests. <em>Wat zegt je AI?</em> is de klasse met de langste balk. <em>Hoe zeker?</em> is het getal in die balk. Bij <em>Goed?</em> vul je ja of nee in.</p>
+    <p><strong>3.</strong> Doe deze zeven tests. <em>Wat zegt je AI?</em> is de klasse met de langste balk. <em>Hoe zeker?</em> is het getal in die balk. Bij <em>Goed?</em> vul je ja of nee in.</p>
     <table class="fill">
       <tr><th style="width:44%">Test</th><th>Wat zegt je AI?</th><th style="width:16%">Hoe zeker?</th><th style="width:13%">Goed?</th></tr>
       <tr><td>Kaart pijl omhoog</td><td></td><td></td><td></td></tr>
       <tr><td>Kaart pijl naar links</td><td></td><td></td><td></td></tr>
       <tr><td>Kaart pijl naar rechts</td><td></td><td></td><td></td></tr>
       <tr><td>Kaart stop</td><td></td><td></td><td></td></tr>
+      <tr><td>Geen kaart, alleen je gezicht</td><td></td><td></td><td></td></tr>
       <tr><td>Pijl omhoog, ver weg van de camera</td><td></td><td></td><td></td></tr>
       <tr><td>Pijl naar links, vastgehouden door wie dat bij het opnemen niet deed</td><td></td><td></td><td></td></tr>
     </table>
@@ -411,7 +412,7 @@
   <div class="box check">
     <h4>Klaar met les 2?</h4>
     <ul class="tick">
-      <li>Onze AI herkent alle vier de klassen.</li>
+      <li>Onze AI herkent alle vijf de klassen.</li>
       <li>We hebben het bestand dat eindigt op .tm bewaard.</li>
       <li>We hebben de link van ons model bewaard en opgeschreven.</li>
       <li>We kunnen uitleggen wat een klasse, een voorbeeld en een model zijn.</li>
@@ -780,7 +781,7 @@
   <div class="box doe plus">
     <h4><span>★ Tijd over? Kies een extra opdracht</span><span class="gedaan">vink af wat je deed</span></h4>
     <ul>
-      <li><strong>Achteruit.</strong> Maak een vijfde klasse <span class="typ">achteruit</span> met een eigen kaart. Voeg in je robotprogramma een stuk <span class="blk">anders als</span> toe met de richting <span class="blk">achteruit</span>.</li>
+      <li><strong>Achteruit.</strong> Maak een zesde klasse <span class="typ">achteruit</span> met een eigen kaart. Voeg in je robotprogramma een stuk <span class="blk">anders als</span> toe met de richting <span class="blk">achteruit</span>.</li>
       <li><strong>Lichten.</strong> Laat de rode lampjes voorop branden als de robot rijdt. Zoek in <span class="ui">Maqueen Plus V2&amp;V3</span> het blok voor de lampjes.</li>
       <li><strong>Handgebaren.</strong> Train een nieuw model met gebaren in plaats van kaarten: een vuist, een platte hand, wijzen naar links en naar rechts. Gebruik dezelfde namen voor de klassen.</li>
       <li><strong>Race.</strong> Daag een ander team uit op jullie parcours. Wie is het snelst zonder de tape te raken?</li>
@@ -955,7 +956,7 @@
   <h3 class="plain">Woordenlijst</h3>
   <table class="compact">
     <tr><td style="width:22%"><strong>AI</strong></td><td>Kunstmatige intelligentie: een computerprogramma dat iets heeft geleerd van voorbeelden.</td></tr>
-    <tr><td><strong>Klasse</strong></td><td>Een groep die je AI moet herkennen, zoals “vooruit” of “stop”.</td></tr>
+    <tr><td><strong>Klasse</strong></td><td>Een groep die je AI moet herkennen, zoals “vooruit”, “stop” of “neutraal” (geen kaart).</td></tr>
     <tr><td><strong>Voorbeelden</strong></td><td>De plaatjes waarmee je de AI traint. Ook wel trainingsdata genoemd.</td></tr>
     <tr><td><strong>Trainen</strong></td><td>De AI laten uitzoeken waaraan hij elke klasse kan herkennen.</td></tr>
     <tr><td><strong>Model</strong></td><td>Het resultaat van het trainen: de getrainde AI die je kunt gebruiken.</td></tr>
