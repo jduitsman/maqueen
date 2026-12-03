@@ -196,8 +196,8 @@ tr.lcam { --accent: #0b7285; --accent-soft: #dff3f6; }
 
 .tmrij2 { display: flex; align-items: flex-start; gap: 5mm; margin: 2mm 0 2.5mm; break-inside: avoid; }
 .tmrij2 figure { margin: 0; }
-.tmrij2 figure:first-child { flex: 0 0 50mm; }
-.tmrij2 figure:last-child { flex: 1; }
+.tmrij2 figure { flex: 1; }
+.tmrij2 figure:last-child { flex: 0 0 38mm; }
 .tmrij2 img { width: 100%; display: block; border: .3mm solid #cfd3dc; border-radius: 1.5mm; }
 .tmrij2 figcaption { font-size: 8.5pt; margin-top: 1mm; color: #555; }
 .tmrij2 figcaption b { color: #e02030; }
