@@ -257,3 +257,7 @@ body.ruim { font-size: 1.16rem; line-height: 1.6; }
 .ruim figure.shot img { max-height: 92mm; }
 .ruim figure.blocks img { max-height: 78mm; }
 .ruim figure.shot img { max-width: 148mm; }
+.kaartrij { display: flex; gap: 4mm; margin: 2mm 0 4mm; break-inside: avoid; }
+.kaartrij figure { flex: 1; margin: 0; }
+.ruim .kaartrij figure img { width: 100% !important; max-height: none; border-radius: 3mm; }
+.ruim figure.shot img[src*="tm-trainen"], .ruim figure.shot img[src*="tm-getraind"] { max-width: 165mm; }
