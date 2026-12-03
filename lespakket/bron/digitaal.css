@@ -1,0 +1,65 @@
+/* Digitale versie: geen papieren vellen, wel knoppen en invulvelden */
+@page { size: A4; margin: 12mm; }
+html { font-size: 17px; }
+body.digi { background: #eef1f7; margin: 0; }
+.top { position: sticky; top: 0; z-index: 10; background: #16213a; color: #fff; display: flex; gap: 14px; align-items: center; padding: 8px 14px; overflow-x: auto; }
+.top .merk { white-space: nowrap; font-size: 1.05rem; letter-spacing: .02em; }
+.top nav { display: flex; gap: 6px; }
+.top nav a { color: #fff; text-decoration: none; background: rgba(255,255,255,.14); padding: 8px 14px; border-radius: 999px; white-space: nowrap; font-weight: 700; font-size: .92rem; border: 2px solid transparent; }
+.top nav a:hover { background: rgba(255,255,255,.26); }
+.top nav a.actief { background: #fff; color: #16213a; }
+main { max-width: 820px; margin: 0 auto; padding: 14px 14px 60px; }
+@media screen {
+  body.digi .sheet, body.digi .sheet.start, body.digi .sheet.cover { width: auto; margin: 0 0 14px; padding: 22px 26px; border-radius: 18px; box-shadow: 0 1px 3px #0002; background: #fff; }
+}
+.cover { min-height: 0; display: block; }
+.tile { display: block; text-decoration: none; color: inherit; transition: transform .1s; }
+.tile:hover { transform: translateY(-2px); box-shadow: 0 4px 12px #0002; }
+.tiles { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.snel { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.knop { display: inline-block; background: #16213a; color: #fff; text-decoration: none; padding: 12px 18px; border-radius: 12px; font-weight: 700; }
+.knop:hover { background: #2b3a63; }
+.knop.groot { background: var(--accent, #2456e6); }
+.onder { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; }
+article[hidden] { display: none; }
+.inp { font: inherit; padding: 8px 10px; border: 2px solid var(--line); border-radius: 10px; min-width: 190px; }
+.inp.kort { min-width: 90px; width: 110px; }
+textarea.antw { width: 100%; font: inherit; border: 2px solid #b7aee6; border-radius: 10px; padding: 8px 10px; min-height: 84px; background: #fff; margin: 4px 0 8px; }
+input.antwveld { font: inherit; border: 0; border-bottom: 2px solid var(--ink); width: 8em; text-align: center; background: #fffbe8; }
+td[contenteditable] { background: #fffef4; min-width: 5em; }
+td[contenteditable]:focus { outline: 3px solid #b7aee6; }
+ul.tick li, .box.doe ul li { cursor: pointer; }
+ul.tick li.klaar::before, .box.doe ul li.klaar::before { content: "✓"; background: #1f9d62; border-color: #1f9d62; color: #fff; text-align: center; font-weight: 800; line-height: 4mm; }
+ul.tick li.klaar, .box.doe ul li.klaar { color: #5a6b60; }
+.box.doe ul li.klaar::before { background: none; color: #1f9d62; font-size: 1.2em; line-height: 1; }
+figure img { cursor: zoom-in; }
+.zoom { position: fixed; inset: 0; background: #000c; display: grid; place-items: center; z-index: 50; cursor: zoom-out; padding: 16px; }
+.zoom img { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
+.ruim figure img { max-height: none; }
+@media (max-width: 640px) {
+  html { font-size: 16px; }
+  .sheet { padding: 16px !important; }
+  .goal, .cols2 { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: 1fr; }
+  .flow .arrow { min-height: 22px; }
+  .flow .arrow svg { display: none; }
+  dl.fix { grid-template-columns: 1fr; }
+  .tmrij, .tmrij2, .kaartrij { flex-wrap: wrap; }
+  .tmrij figure, .tmrij2 figure { flex: 1 1 100% !important; }
+  .kaartrij figure { flex: 1 1 40%; }
+}
+@media (max-width: 700px) {
+  .ui, .blk, .typ, .url { white-space: normal; overflow-wrap: anywhere; }
+  .ruim .anno { width: 100% !important; max-width: 150mm; }
+  table { display: block; overflow-x: auto; }
+  .box.doe > h4 { flex-wrap: wrap; gap: 4px; }
+  .lesson-head { grid-template-columns: 1fr; }
+  pre { overflow-x: auto; }
+  .legenda { flex-direction: column; }
+  figure img { max-width: 100% !important; height: auto; }
+}
+@media print {
+  .top, .onder, .snel { display: none; }
+  article[hidden] { display: block; }
+  body.digi { background: #fff; }
+}
