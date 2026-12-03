@@ -107,6 +107,11 @@ ol.do ul { margin: 1mm 0 0; }
 .box.doe > h4 { color: #a35f00; font-size: 10.5pt; display: flex; justify-content: space-between; align-items: center; }
 .box.doe > h4 .gedaan { font-size: 8.5pt; letter-spacing: .04em; text-transform: none; font-weight: 700; }
 .box.doe p { font-size: 10.5pt; }
+.box.doe.plus { background: #e4f6f1; border-color: #0f8a72; }
+.box.doe.plus > h4 { color: #0b6b58; }
+.box.doe ul { list-style: none; padding-left: 0; }
+.box.doe ul li { padding-left: 6mm; position: relative; margin-bottom: 1.6mm; font-size: 10.5pt; }
+.box.doe ul li::before { content: "\2610"; position: absolute; left: 0; font-weight: 700; }
 .box.check { background: #fff; border: 1.5px solid var(--accent); border-left-width: 1.6mm; } .box.check > h4 { color: var(--accent); }
 dl.fix { margin: 0; display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: 1.2mm 4mm; }
 dl.fix dt { font-weight: 700; } dl.fix dd { margin: 0; }
